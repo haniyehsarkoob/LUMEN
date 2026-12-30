@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+
+<html lang="en" data-theme="light">
+
+<head>
+
+    <!-- =========================
+         BASIC SETTINGS
+    ========================== -->
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="theme-color"
+        content="#F7F2EA"
+    >
+
+    <meta
+        name="description"
+        content="LUMEN — The art of becoming. A mindful productivity and personal growth experience."
+    >
+
+    <meta
+        name="author"
+        content="Haniyeh Sarkoob"
+    >
+
+    <title>LUMEN — The Art of Becoming</title>
+
+
+    <!-- =========================
+         MAIN STYLESHEET
+    ========================== -->
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+
+<body class="welcome-page">
+
+
+    <!-- =========================
+         HEADER
+    ========================== -->
+
+    <header class="welcome-header">
+
+
+        <!-- BRAND -->
+
+        <a
+            href="index.html"
+            class="brand"
+            aria-label="LUMEN home"
+        >
+
+            <div class="brand-name">
+
+                LUMEN<span>.</span>
+
+            </div>
+
+            <div
+                class="brand-caption"
+                data-i18n="brandCaption"
+            >
+
+                THE ART OF BECOMING
+                HANIYEH SARKOOB
+
+            </div>
+
+        </a>
+
+
+        <!-- HEADER CONTROLS -->
+
+        <div class="header-controls">
+
+
+            <!-- LANGUAGE SWITCH -->
+
+            <div
+                class="language-switch"
+                role="group"
+                aria-label="Language"
+            >
+
+                <button
+                    type="button"
+                    class="language-btn active"
+                    data-language="en"
+                    aria-label="English"
+                    aria-pressed="true"
+                >
+
+                    EN
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="language-btn"
+                    data-language="fa"
+                    aria-label="فارسی"
+                    aria-pressed="false"
+                >
+
+                    FA
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="language-btn"
+                    data-language="ko"
+                    aria-label="한국어"
+                    aria-pressed="false"
+                >
+
+                    KO
+
+                </button>
+
+            </div>
+
+
+            <!-- LIGHT / DARK MODE -->
+
+            <button
+                type="button"
+                id="themeToggle"
+                class="theme-toggle"
+                aria-label="Switch to dark mode"
+                aria-pressed="false"
+                title="Change theme"
+            >
+
+                <span
+                    class="theme-icon"
+                    aria-hidden="true"
+                >
+
+                    ☾
+
+                </span>
+
+            </button>
+
+
+            <!-- HEADER BUTTON -->
+
+            <a
+                href="overview.html"
+                class="header-start"
+                data-i18n="getStarted"
+            >
+
+                Get started ↗
+
+            </a>
+
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================
+         MAIN CONTENT
+    ========================== -->
+
+    <main class="welcome-main">
+
+
+        <!-- =========================
+             HERO SECTION
+        ========================== -->
+
+        <section
+            class="hero"
+            aria-labelledby="heroTitle"
+        >
+
+
+            <!-- LEFT CONTENT -->
+
+            <div class="hero-content">
+
+
+                <!-- SMALL INTRODUCTION -->
+
+                <div class="eyebrow">
+
+                    <span
+                        class="eyebrow-line"
+                        aria-hidden="true"
+                    ></span>
+
+                    <span data-i18n="eyebrow">
+
+                        A LITTLE BETTER EVERY DAY
+
+                    </span>
+
+                </div>
+
+
+                <!-- MAIN TITLE -->
+
+                <h1
+                    class="hero-title"
+                    id="heroTitle"
+                >
+
+                    <span
+                        data-i18n="titleOne"
+                    >
+
+                        Small steps.
+
+                    </span>
+
+                    <span
+                        class="hero-accent"
+                        data-i18n="titleTwo"
+                    >
+
+                        Brighter days.
+
+                    </span>
+
+                </h1>
+
+
+                <!-- DESCRIPTION -->
+
+                <p
+                    class="hero-description"
+                    data-i18n="description"
+                >
+
+                    Build better habits, organize your goals
+                    and become the person you imagine.
+
+                </p>
+
+
+                <!-- MAIN ACTION -->
+
+                <a
+                    href="overview.html"
+                    class="primary-button"
+                >
+
+                    <span data-i18n="startJourney">
+
+                        Start your journey
+
+                    </span>
+
+                    <span aria-hidden="true">
+
+                        ↗
+
+                    </span>
+
+                </a>
+
+
+                <!-- SMALL MOTIVATIONAL NOTE -->
+
+                <div class="hero-note">
+
+                    <span
+                        class="note-dot"
+                        aria-hidden="true"
+                    ></span>
+
+                    <span data-i18n="heroNote">
+
+                        PROGRESS, NOT PERFECTION.
+
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- =========================
+                 RIGHT GRAPHIC
+            ========================== -->
+
+            <div
+                class="hero-visual"
+                aria-hidden="true"
+            >
+
+
+                <!-- BACKGROUND GLOW -->
+
+                <div class="visual-glow"></div>
+
+
+                <!-- ORBITAL LINES -->
+
+                <div class="orbit orbit-one"></div>
+
+                <div class="orbit orbit-two"></div>
+
+                <div class="orbit orbit-three"></div>
+
+                <div class="orbit orbit-four"></div>
+
+
+                <!-- FLOATING STARS -->
+
+                <span class="visual-star star-one">
+
+                    ✦
+
+                </span>
+
+                <span class="visual-star star-two">
+
+                    ✧
+
+                </span>
+
+                <span class="visual-star star-three">
+
+                    ✦
+
+                </span>
+
+
+                <!-- SMALL ORBITAL DOTS -->
+
+                <span class="orbit-dot dot-one"></span>
+
+                <span class="orbit-dot dot-two"></span>
+
+
+                <!-- MAIN SPHERE -->
+
+                <div class="visual-center">
+
+                    <div class="center-inner">
+
+                        <span class="center-letter">
+
+                            L
+
+                        </span>
+
+                        <span class="center-small">
+
+                            LUMEN
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FLOATING MOTIVATIONAL CARD -->
+
+                <div class="floating-card">
+
+                    <div class="floating-card-text">
+
+                        <span
+                            class="floating-caption"
+                            data-i18n="littleWin"
+                        >
+
+                            TODAY'S LITTLE WIN
+
+                        </span>
+
+                        <strong
+                            data-i18n="showedUp"
+                        >
+
+                            You showed up.
+
+                        </strong>
+
+                    </div>
+
+                    <span class="floating-check">
+
+                        ✓
+
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+        <!-- =========================
+             CREATOR SECTION
+        ========================== -->
+
+        <section
+            class="creator-section"
+            aria-labelledby="creatorTitle"
+        >
+
+
+            <!-- SECTION LABEL -->
+
+            <div class="creator-label">
+
+                <span class="creator-number">
+
+                    01 —
+
+                </span>
+
+                <span data-i18n="behindProject">
+
+                    BEHIND THE PROJECT
+
+                </span>
+
+            </div>
+
+
+            <!-- CREATOR INFORMATION -->
+
+            <div class="creator-content">
+
+                <h2
+                    id="creatorTitle"
+                    data-i18n="creatorTitle"
+                >
+
+                    Designed with purpose.
+
+                </h2>
+
+                <p data-i18n="creatorDescription">
+
+                    I’m Haniyeh Sarkoob, the designer and
+                    developer behind LUMEN. I created this
+                    space to combine technology, creativity
+                    and personal growth in one meaningful
+                    experience.
+
+                </p>
+
+            </div>
+
+
+            <!-- PERSONAL SIGNATURE -->
+
+            <div
+                class="creator-signature"
+                aria-label="Haniyeh Sarkoob"
+            >
+
+                <span>
+
+                    HS.
+
+                </span>
+
+                <small>
+
+                    HANIYEH SARKOOB
+
+                </small>
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer class="welcome-footer">
+
+        <span>
+
+            © <span id="currentYear">2026</span> LUMEN
+
+        </span>
+
+        <span data-i18n="footerText">
+
+            Made with intention.
+
+        </span>
+
+    </footer>
+
+
+    <!-- =========================
+         JAVASCRIPT FILES
+    ========================== -->
+
+    <script src="main.js"></script>
+
+    <script src="app.js"></script>
+
+
+    <!-- =========================
+         PAGE INTERACTION
+    ========================== -->
+
+    <script>
+
+        "use strict";
+
+
+        /* =========================
+           AUTOMATIC YEAR
+        ========================== */
+
+        const yearElement =
+            document.getElementById(
+                "currentYear"
+            );
+
+        if (yearElement) {
+
+            yearElement.textContent =
+                new Date().getFullYear();
+
+        }
+
+
+        /* =========================
+           INTERACTIVE GRAPHIC
+        ========================== */
+
+        const heroVisual =
+            document.querySelector(
+                ".hero-visual"
+            );
+
+
+        if (heroVisual) {
+
+            heroVisual.addEventListener(
+                "pointermove",
+                function (event) {
+
+                    if (
+                        event.pointerType !== "mouse"
+                    ) {
+
+                        return;
+
+                    }
+
+                    const rectangle =
+                        heroVisual.getBoundingClientRect();
+
+
+                    const centerX =
+                        rectangle.left +
+                        rectangle.width / 2;
+
+                    const centerY =
+                        rectangle.top +
+                        rectangle.height / 2;
+
+
+                    const moveX =
+                        (event.clientX - centerX) /
+                        18;
+
+                    const moveY =
+                        (event.clientY - centerY) /
+                        18;
+
+
+                    heroVisual.style.setProperty(
+                        "--mouse-x",
+                        `${moveX}px`
+                    );
+
+                    heroVisual.style.setProperty(
+                        "--mouse-y",
+                        `${moveY}px`
+                    );
+
+                }
+            );
+
+
+            heroVisual.addEventListener(
+                "pointerleave",
+                function () {
+
+                    heroVisual.style.setProperty(
+                        "--mouse-x",
+                        "0px"
+                    );
+
+                    heroVisual.style.setProperty(
+                        "--mouse-y",
+                        "0px"
+                    );
+
+                }
+            );
+
+        }
+
+    </script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,4299 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Insights | LUMEN</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Vazirmatn:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap"
+      rel="stylesheet">
+
+
+<style>
+
+/* ===================================
+   01. COLOR PALETTE
+=================================== */
+
+:root {
+
+    --bg: #F7F2EA;
+
+    --sidebar: #F0E7DB;
+
+    --surface: #FFF9F2;
+
+    --soft: #F2E8DC;
+
+    --primary: #59283D;
+
+    --secondary: #A76B7A;
+
+    --accent: #C88F96;
+
+    --text: #59283D;
+
+    --muted: #967C78;
+
+    --border: #E8DCD0;
+
+    --empty: #EFE3D8;
+
+    --shadow:
+        0 15px 40px rgba(89,40,61,.07);
+
+}
+
+html[data-theme="dark"] {
+
+    --bg: #1D141A;
+
+    --sidebar: #261922;
+
+    --surface: #2C1D27;
+
+    --soft: #35232E;
+
+    --primary: #F1D9D7;
+
+    --secondary: #D7A2AE;
+
+    --accent: #C88F96;
+
+    --text: #F1D9D7;
+
+    --muted: #B49A9D;
+
+    --border: #49323E;
+
+    --empty: #49323E;
+
+    --shadow:
+        0 15px 40px rgba(0,0,0,.2);
+
+}
+
+
+/* ===================================
+   02. RESET
+=================================== */
+
+* {
+
+    box-sizing: border-box;
+
+    margin: 0;
+
+    padding: 0;
+
+}
+
+html {
+
+    scroll-behavior: smooth;
+
+}
+
+body {
+
+    min-height: 100vh;
+
+    background: var(--bg);
+
+    color: var(--text);
+
+    font-family: "Manrope", sans-serif;
+
+    transition:
+        background .35s ease,
+        color .35s ease;
+
+}
+
+html[lang="fa"] body {
+
+    font-family: "Vazirmatn", sans-serif;
+
+}
+
+html[lang="ko"] body {
+
+    font-family: "Noto Sans KR", sans-serif;
+
+}
+
+button,
+input {
+
+    font: inherit;
+
+}
+
+button {
+
+    cursor: pointer;
+
+}
+
+a {
+
+    text-decoration: none;
+
+    color: inherit;
+
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+
+    outline: 2px solid var(--accent);
+
+    outline-offset: 3px;
+
+}
+
+
+/* ===================================
+   03. APP LAYOUT
+=================================== */
+
+.app {
+
+    display: grid;
+
+    grid-template-columns: 255px minmax(0,1fr);
+
+    min-height: 100vh;
+
+}
+
+.sidebar {
+
+    position: sticky;
+
+    top: 0;
+
+    height: 100vh;
+
+    padding: 35px 22px 24px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    background: var(--sidebar);
+
+    border-inline-end: 1px solid var(--border);
+
+}
+
+.brand {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin-bottom: 48px;
+
+}
+
+.brand-icon {
+
+    width: 43px;
+
+    height: 43px;
+
+    display: grid;
+
+    place-items: center;
+
+    background: #59283D;
+
+    color: #F7F2EA;
+
+    border-radius: 50%;
+
+    font-size: 24px;
+
+    transition: transform .6s ease;
+
+}
+
+.brand:hover .brand-icon {
+
+    transform: rotate(90deg) scale(1.1);
+
+}
+
+.brand-name {
+
+    display: block;
+
+    font-family: Georgia,serif;
+
+    font-size: 26px;
+
+    font-weight: bold;
+
+    letter-spacing: -1px;
+
+}
+
+.brand-subtitle {
+
+    display: block;
+
+    color: var(--muted);
+
+    font-size: 9px;
+
+    margin-top: 5px;
+
+    letter-spacing: 1px;
+
+}
+
+.nav {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+
+}
+
+.nav-link {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    min-height: 48px;
+
+    padding: 0 15px;
+
+    border-radius: 12px;
+
+    color: var(--muted);
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    transition: .3s ease;
+
+}
+
+.nav-link:hover {
+
+    background: var(--surface);
+
+    color: var(--primary);
+
+    transform: translateX(4px);
+
+}
+
+.nav-link.active {
+
+    background: #59283D;
+
+    color: #FFFFFF;
+
+}
+
+.nav-icon {
+
+    width: 22px;
+
+    text-align: center;
+
+    font-size: 20px;
+
+}
+
+.sidebar-bottom {
+
+    margin-top: auto;
+
+}
+
+.sidebar-quote {
+
+    padding: 18px 12px;
+
+    margin-bottom: 25px;
+
+    border-top: 1px solid var(--border);
+
+    color: var(--muted);
+
+    font-family: Georgia,serif;
+
+    font-style: italic;
+
+    font-size: 14px;
+
+    line-height: 1.7;
+
+}
+
+.profile {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+}
+
+.profile-avatar {
+
+    width: 43px;
+
+    height: 43px;
+
+    display: grid;
+
+    place-items: center;
+
+    border-radius: 50%;
+
+    background: #E7C9C8;
+
+    color: #59283D;
+
+    font-weight: 800;
+
+}
+
+.profile strong {
+
+    display: block;
+
+    font-size: 13px;
+
+}
+
+.profile small {
+
+    color: var(--muted);
+
+    font-size: 10px;
+
+}
+
+.main {
+
+    width: 100%;
+
+    max-width: 1500px;
+
+    min-width: 0;
+
+    margin-inline: auto;
+
+    padding: 35px 55px 65px;
+
+}
+
+
+/* ===================================
+   04. TOPBAR
+=================================== */
+
+.topbar {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    margin-bottom: 55px;
+
+}
+
+.breadcrumb {
+
+    color: var(--muted);
+
+    font-size: 13px;
+
+}
+
+.breadcrumb strong {
+
+    color: var(--primary);
+
+}
+
+.top-controls {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+}
+
+.language-switch {
+
+    display: flex;
+
+    gap: 4px;
+
+    padding: 5px;
+
+    border: 1px solid var(--border);
+
+    background: var(--surface);
+
+    border-radius: 12px;
+
+}
+
+.language-button {
+
+    border: 0;
+
+    background: transparent;
+
+    color: var(--muted);
+
+    padding: 8px 11px;
+
+    border-radius: 8px;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+}
+
+.language-button.active {
+
+    background: var(--primary);
+
+    color: var(--bg);
+
+}
+
+.theme-button,
+.menu-button {
+
+    width: 43px;
+
+    height: 43px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 12px;
+
+    background: var(--surface);
+
+    color: var(--primary);
+
+    font-size: 19px;
+
+    transition: transform .3s ease;
+
+}
+
+.theme-button:hover {
+
+    transform: rotate(15deg);
+
+}
+
+.menu-button {
+
+    display: none;
+
+}
+
+
+/* ===================================
+   05. HERO
+=================================== */
+
+.hero {
+
+    position: relative;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 30px;
+
+    margin-bottom: 45px;
+
+}
+
+.eyebrow {
+
+    color: var(--secondary);
+
+    font-family: "DM Mono",monospace;
+
+    font-size: 11px;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 15px;
+
+}
+
+.hero-title {
+
+    font-family:
+        "Playfair Display",Georgia,serif;
+
+    font-size: clamp(42px,5.2vw,75px);
+
+    line-height: 1.12;
+
+    font-weight: 400;
+
+    letter-spacing: -2px;
+
+    margin-bottom: 17px;
+
+}
+
+.hero-title span {
+
+    display: block;
+
+    color: var(--secondary);
+
+    font-style: italic;
+
+}
+
+html[lang="fa"] .hero-title,
+html[lang="ko"] .hero-title {
+
+    font-family: inherit;
+
+    letter-spacing: 0;
+
+    font-weight: 600;
+
+}
+
+.hero-description {
+
+    max-width: 500px;
+
+    color: var(--muted);
+
+    font-size: 14px;
+
+    line-height: 1.8;
+
+}
+
+.hero-decoration {
+
+    position: relative;
+
+    flex-shrink: 0;
+
+    width: 135px;
+
+    height: 135px;
+
+    display: grid;
+
+    place-items: center;
+
+}
+
+.hero-decoration::before,
+.hero-decoration::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 125px;
+
+    height: 125px;
+
+    border: 1px solid var(--accent);
+
+    border-radius: 50%;
+
+    opacity: .45;
+
+}
+
+.hero-decoration::before {
+
+    transform: rotate(35deg) scaleY(.55);
+
+}
+
+.hero-decoration::after {
+
+    transform: rotate(-35deg) scaleY(.55);
+
+}
+
+.hero-decoration span {
+
+    font-size: 55px;
+
+    color: var(--secondary);
+
+    animation: breathe 4s ease-in-out infinite;
+
+}
+
+@keyframes breathe {
+
+    0%,100% {
+
+        transform: scale(1);
+
+    }
+
+    50% {
+
+        transform: scale(1.15);
+
+    }
+
+}
+
+
+/* ===================================
+   06. STATISTICS
+=================================== */
+
+.stats-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3,minmax(0,1fr));
+
+    gap: 20px;
+
+    margin-bottom: 40px;
+
+}
+
+.stat-card {
+
+    position: relative;
+
+    overflow: hidden;
+
+    min-height: 145px;
+
+    padding: 24px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 18px;
+
+    background: var(--surface);
+
+    transition: .35s ease;
+
+}
+
+.stat-card:hover {
+
+    transform: translateY(-5px);
+
+    box-shadow: var(--shadow);
+
+}
+
+.stat-label {
+
+    display: block;
+
+    color: var(--muted);
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+}
+
+.stat-value {
+
+    display: block;
+
+    margin-top: 12px;
+
+    color: var(--primary);
+
+    font-family: Georgia,serif;
+
+    font-size: 40px;
+
+}
+
+.stat-icon {
+
+    position: absolute;
+
+    inset-inline-end: 23px;
+
+    top: 23px;
+
+    width: 43px;
+
+    height: 43px;
+
+    display: grid;
+
+    place-items: center;
+
+    background: var(--soft);
+
+    border-radius: 13px;
+
+    color: var(--secondary);
+
+    font-size: 22px;
+
+}
+
+.stat-note {
+
+    color: var(--secondary);
+
+    font-size: 11px;
+
+}
+
+
+/* ===================================
+   07. SHARED CARD DESIGN
+=================================== */
+
+.card {
+
+    padding: 28px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    border-radius: 20px;
+
+    transition: background .35s ease;
+
+}
+
+.card-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: flex-start;
+
+    gap: 20px;
+
+    margin-bottom: 25px;
+
+}
+
+.card-title {
+
+    font-family:
+        "Playfair Display",Georgia,serif;
+
+    font-size: 30px;
+
+    font-weight: 500;
+
+}
+
+html[lang="fa"] .card-title,
+html[lang="ko"] .card-title {
+
+    font-family: inherit;
+
+    font-weight: 700;
+
+    font-size: 25px;
+
+}
+
+.card-description {
+
+    color: var(--muted);
+
+    font-size: 13px;
+
+    line-height: 1.7;
+
+    margin-top: 7px;
+
+}
+
+.card-badge {
+
+    padding: 8px 12px;
+
+    border-radius: 9px;
+
+    background: var(--soft);
+
+    color: var(--secondary);
+
+    font-family: "DM Mono",monospace;
+
+    font-size: 12px;
+
+    white-space: nowrap;
+
+}
+
+
+/* ===================================
+   08. HABIT TRACKER
+=================================== */
+
+.habit-card {
+
+    margin-bottom: 25px;
+
+}
+
+.habit-editor {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 28px;
+
+}
+
+.habit-input {
+
+    width: min(100%,340px);
+
+    min-width: 0;
+
+    padding: 13px 15px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 10px;
+
+    background: var(--bg);
+
+    color: var(--text);
+
+    outline: none;
+
+}
+
+.habit-input:focus {
+
+    border-color: var(--accent);
+
+}
+
+.small-button {
+
+    padding: 12px 18px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: #59283D;
+
+    color: #FFFFFF;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    transition: .3s ease;
+
+}
+
+.small-button:hover {
+
+    background: #74384F;
+
+    transform: translateY(-3px);
+
+}
+
+.habit-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(10,minmax(0,1fr));
+
+    gap: 12px;
+
+}
+
+.day-cell {
+
+    position: relative;
+
+    aspect-ratio: 1;
+
+    min-width: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 4px;
+
+    border: 1px solid transparent;
+
+    border-radius: 13px;
+
+    background: var(--empty);
+
+    color: var(--muted);
+
+    transition:
+        transform .25s ease,
+        background .3s ease,
+        color .3s ease,
+        box-shadow .3s ease;
+
+    animation: cellEntrance .4s ease both;
+
+}
+
+@keyframes cellEntrance {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(10px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+.day-cell:hover {
+
+    transform: translateY(-5px) scale(1.05);
+
+    border-color: var(--accent);
+
+    box-shadow: 0 8px 20px rgba(89,40,61,.12);
+
+}
+
+.day-cell.completed {
+
+    background: var(--secondary);
+
+    color: #FFFFFF;
+
+}
+
+.day-cell.today {
+
+    outline: 2px solid var(--accent);
+
+    outline-offset: 3px;
+
+}
+
+.day-number {
+
+    font-family: "DM Mono",monospace;
+
+    font-size: 14px;
+
+}
+
+.day-date {
+
+    font-size: 9px;
+
+    opacity: .85;
+
+}
+
+.day-check {
+
+    position: absolute;
+
+    inset-inline-end: 6px;
+
+    top: 4px;
+
+    font-size: 10px;
+
+}
+
+.habit-footer {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    margin-top: 28px;
+
+}
+
+.legend {
+
+    display: flex;
+
+    gap: 18px;
+
+    flex-wrap: wrap;
+
+}
+
+.legend-item {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+}
+
+.legend-color {
+
+    width: 13px;
+
+    height: 13px;
+
+    border-radius: 4px;
+
+}
+
+.legend-color.done {
+
+    background: var(--secondary);
+
+}
+
+.legend-color.not-done {
+
+    background: var(--empty);
+
+    border: 1px solid var(--border);
+
+}
+
+.legend-color.today-color {
+
+    border: 2px solid var(--accent);
+
+}
+
+.reset-button {
+
+    border: 0;
+
+    background: transparent;
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+    padding: 8px;
+
+}
+
+.reset-button:hover {
+
+    color: var(--secondary);
+
+}
+
+
+/* ===================================
+   09. LOWER DASHBOARD
+=================================== */
+
+.analytics-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        1.45fr 1fr;
+
+    gap: 25px;
+
+    margin-bottom: 25px;
+
+}
+
+
+/* WEEKLY CHART */
+
+.chart {
+
+    height: 235px;
+
+    display: flex;
+
+    align-items: flex-end;
+
+    gap: 14px;
+
+    padding-top: 25px;
+
+    border-bottom: 1px solid var(--border);
+
+}
+
+.chart-column {
+
+    flex: 1;
+
+    height: 100%;
+
+    min-width: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: flex-end;
+
+    align-items: center;
+
+    gap: 10px;
+
+}
+
+.chart-bar {
+
+    width: min(100%,38px);
+
+    height: 0;
+
+    min-height: 5px;
+
+    border-radius: 7px 7px 0 0;
+
+    background: var(--accent);
+
+    transition:
+        height .9s cubic-bezier(.2,.8,.2,1),
+        background .3s ease;
+
+}
+
+.chart-column:hover .chart-bar {
+
+    background: var(--secondary);
+
+}
+
+.chart-column.today .chart-bar {
+
+    background: #59283D;
+
+}
+
+html[data-theme="dark"]
+.chart-column.today .chart-bar {
+
+    background: #D7A2AE;
+
+}
+
+.chart-day {
+
+    color: var(--muted);
+
+    font-size: 11px;
+
+    white-space: nowrap;
+
+}
+
+.chart-value {
+
+    color: var(--secondary);
+
+    font-family: "DM Mono",monospace;
+
+    font-size: 10px;
+
+}
+
+.chart-note {
+
+    margin-top: 20px;
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+    line-height: 1.7;
+
+}
+
+
+/* CONSISTENCY RING */
+
+.ring-content {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 12px 0 5px;
+
+}
+
+.ring {
+
+    position: relative;
+
+    width: 185px;
+
+    height: 185px;
+
+}
+
+.ring svg {
+
+    width: 100%;
+
+    height: 100%;
+
+    transform: rotate(-90deg);
+
+}
+
+.ring-background {
+
+    fill: none;
+
+    stroke: var(--empty);
+
+    stroke-width: 11;
+
+}
+
+.ring-progress {
+
+    fill: none;
+
+    stroke: var(--secondary);
+
+    stroke-width: 11;
+
+    stroke-linecap: round;
+
+    stroke-dasharray: 502.65;
+
+    stroke-dashoffset: 502.65;
+
+    transition:
+        stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1);
+
+}
+
+.ring-center {
+
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+}
+
+.ring-center strong {
+
+    font-family: Georgia,serif;
+
+    font-size: 43px;
+
+}
+
+.ring-center span {
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+    margin-top: 5px;
+
+}
+
+.ring-caption {
+
+    text-align: center;
+
+    color: var(--muted);
+
+    font-size: 13px;
+
+    line-height: 1.7;
+
+    margin-top: 20px;
+
+}
+
+
+/* ===================================
+   10. GOALS SUMMARY
+=================================== */
+
+.goals-summary {
+
+    margin-bottom: 25px;
+
+}
+
+.goal-row {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0,1fr) 150px 48px;
+
+    align-items: center;
+
+    gap: 18px;
+
+    padding: 16px 0;
+
+    border-bottom: 1px solid var(--border);
+
+}
+
+.goal-row:last-child {
+
+    border-bottom: 0;
+
+}
+
+.goal-name {
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    overflow-wrap: anywhere;
+
+}
+
+.goal-track {
+
+    height: 7px;
+
+    border-radius: 20px;
+
+    background: var(--empty);
+
+    overflow: hidden;
+
+}
+
+.goal-fill {
+
+    width: 0;
+
+    height: 100%;
+
+    background: var(--secondary);
+
+    border-radius: inherit;
+
+    transition: width .8s ease;
+
+}
+
+.goal-percent {
+
+    text-align: end;
+
+    color: var(--secondary);
+
+    font-family: "DM Mono",monospace;
+
+    font-size: 12px;
+
+}
+
+.empty-goals {
+
+    color: var(--muted);
+
+    padding: 20px 0;
+
+    font-size: 14px;
+
+}
+
+
+/* ===================================
+   11. MOTIVATION
+=================================== */
+
+.motivation {
+
+    position: relative;
+
+    overflow: hidden;
+
+    padding: 35px;
+
+    min-height: 185px;
+
+    display: flex;
+
+    align-items: center;
+
+    border-radius: 23px;
+
+    background: #59283D;
+
+    color: #F7F2EA;
+
+}
+
+.motivation-content {
+
+    position: relative;
+
+    z-index: 2;
+
+    max-width: 650px;
+
+}
+
+.motivation small {
+
+    display: block;
+
+    color: #D7A2AE;
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 15px;
+
+}
+
+.motivation h2 {
+
+    font-family: Georgia,serif;
+
+    font-size: clamp(24px,3vw,36px);
+
+    line-height: 1.4;
+
+    font-weight: 400;
+
+    margin-bottom: 12px;
+
+}
+
+.motivation p {
+
+    color: #D7BFC4;
+
+    font-size: 13px;
+
+    line-height: 1.7;
+
+}
+
+.motivation-star {
+
+    position: absolute;
+
+    inset-inline-end: 35px;
+
+    color: #D7A2AE;
+
+    font-size: 125px;
+
+    opacity: .25;
+
+    animation: breathe 5s ease-in-out infinite;
+
+}
+
+
+/* ===================================
+   12. NOTIFICATION
+=================================== */
+
+.toast {
+
+    position: fixed;
+
+    z-index: 150;
+
+    bottom: 25px;
+
+    inset-inline-end: 25px;
+
+    padding: 15px 22px;
+
+    border-radius: 12px;
+
+    background: #59283D;
+
+    color: #FFFFFF;
+
+    font-size: 13px;
+
+    opacity: 0;
+
+    transform: translateY(15px);
+
+    pointer-events: none;
+
+    transition: .3s ease;
+
+}
+
+.toast.show {
+
+    opacity: 1;
+
+    transform: translateY(0);
+
+}
+
+
+/* ===================================
+   13. ENTRANCE ANIMATIONS
+=================================== */
+
+.reveal {
+
+    animation: entrance .7s ease both;
+
+}
+
+.delay-1 {
+
+    animation-delay: .1s;
+
+}
+
+.delay-2 {
+
+    animation-delay: .2s;
+
+}
+
+.delay-3 {
+
+    animation-delay: .3s;
+
+}
+
+@keyframes entrance {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(22px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+
+/* ===================================
+   14. RESPONSIVE
+=================================== */
+
+@media (max-width:1100px) {
+
+    .main {
+
+        padding-inline: 35px;
+
+    }
+
+    .habit-grid {
+
+        gap: 8px;
+
+    }
+
+}
+
+@media (max-width:950px) {
+
+    .app {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .sidebar {
+
+        position: fixed;
+
+        inset-block: 0;
+
+        inset-inline-start: 0;
+
+        z-index: 100;
+
+        width: 255px;
+
+        transform: translateX(-105%);
+
+        transition: transform .35s ease;
+
+    }
+
+    html[dir="rtl"] .sidebar {
+
+        transform: translateX(105%);
+
+    }
+
+    .sidebar.open {
+
+        transform: translateX(0);
+
+    }
+
+    .menu-button {
+
+        display: inline-block;
+
+    }
+
+}
+
+@media (max-width:700px) {
+
+    .main {
+
+        padding: 22px 18px 40px;
+
+    }
+
+    .topbar {
+
+        margin-bottom: 35px;
+
+    }
+
+    .breadcrumb {
+
+        display: none;
+
+    }
+
+    .top-controls {
+
+        width: 100%;
+
+    }
+
+    .menu-button {
+
+        margin-inline-end: auto;
+
+    }
+
+    .hero {
+
+        margin-bottom: 30px;
+
+    }
+
+    .hero-title {
+
+        font-size: 43px;
+
+    }
+
+    .hero-decoration {
+
+        display: none;
+
+    }
+
+    .stats-grid {
+
+        grid-template-columns: 1fr;
+
+        gap: 12px;
+
+        margin-bottom: 30px;
+
+    }
+
+    .stat-card {
+
+        min-height: 110px;
+
+        padding: 18px;
+
+    }
+
+    .stat-value {
+
+        font-size: 32px;
+
+    }
+
+    .card {
+
+        padding: 20px;
+
+    }
+
+    .habit-grid {
+
+        grid-template-columns:
+            repeat(5,minmax(0,1fr));
+
+        gap: 10px;
+
+    }
+
+    .analytics-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .goal-row {
+
+        grid-template-columns:
+            minmax(0,1fr) 80px 38px;
+
+        gap: 10px;
+
+    }
+
+    .motivation {
+
+        padding: 25px;
+
+    }
+
+    .motivation-star {
+
+        opacity: .15;
+
+    }
+
+}
+
+@media (prefers-reduced-motion:reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        animation-duration: .01ms !important;
+
+        transition-duration: .01ms !important;
+
+        scroll-behavior: auto !important;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+<div class="app">
+
+
+    <!-- ==========================
+         SIDEBAR
+    =========================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <a href="index.html" class="brand">
+
+            <span class="brand-icon">✳</span>
+
+            <div>
+
+                <span class="brand-name">
+                    LUMEN.
+                </span>
+
+                <span class="brand-subtitle"
+                      data-i18n="brand">
+
+                    DESIGN YOUR DAY
+
+                </span>
+
+            </div>
+
+        </a>
+
+
+        <nav class="nav">
+
+            <a href="overview.html"
+               class="nav-link">
+
+                <span class="nav-icon">⌂</span>
+
+                <span data-i18n="overview">
+                    Overview
+                </span>
+
+            </a>
+
+            <a href="tasks.html"
+               class="nav-link">
+
+                <span class="nav-icon">✓</span>
+
+                <span data-i18n="tasks">
+                    Tasks
+                </span>
+
+            </a>
+
+            <a href="planner.html"
+               class="nav-link">
+
+                <span class="nav-icon">▦</span>
+
+                <span data-i18n="planner">
+                    Planner
+                </span>
+
+            </a>
+
+            <a href="focus.html"
+               class="nav-link">
+
+                <span class="nav-icon">◷</span>
+
+                <span data-i18n="focus">
+                    Focus
+                </span>
+
+            </a>
+
+            <a href="goals.html"
+               class="nav-link">
+
+                <span class="nav-icon">◎</span>
+
+                <span data-i18n="goals">
+                    Goals
+                </span>
+
+            </a>
+
+            <a href="insights.html"
+               class="nav-link active"
+               aria-current="page">
+
+                <span class="nav-icon">▥</span>
+
+                <span data-i18n="insights">
+                    Insights
+                </span>
+
+            </a>
+
+            <a href="journal.html"
+               class="nav-link">
+
+                <span class="nav-icon">✎</span>
+
+                <span data-i18n="journal">
+                    Journal
+                </span>
+
+            </a>
+
+            <a href="settings.html"
+               class="nav-link">
+
+                <span class="nav-icon">⚙</span>
+
+                <span data-i18n="settings">
+                    Settings
+                </span>
+
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <p class="sidebar-quote"
+               data-i18n="sidebarQuote">
+
+                Progress, not perfection.
+
+            </p>
+
+            <div class="profile">
+
+                <div class="profile-avatar">
+                    HS
+                </div>
+
+                <div>
+
+                    <strong>
+                        Haniyeh Sarkoob
+                    </strong>
+
+                    <small data-i18n="workspace">
+                        Personal workspace
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ==========================
+         MAIN CONTENT
+    =========================== -->
+
+    <main class="main">
+
+
+        <!-- TOPBAR -->
+
+        <header class="topbar reveal">
+
+            <div class="breadcrumb">
+
+                LUMEN /
+
+                <strong data-i18n="insights">
+                    Insights
+                </strong>
+
+            </div>
+
+            <div class="top-controls">
+
+                <button class="menu-button"
+                        id="menuToggle"
+                        aria-label="Menu"
+                        aria-expanded="false">
+
+                    ☰
+
+                </button>
+
+                <div class="language-switch">
+
+                    <button class="language-button"
+                            data-lang="en">
+
+                        EN
+
+                    </button>
+
+                    <button class="language-button"
+                            data-lang="fa">
+
+                        FA
+
+                    </button>
+
+                    <button class="language-button"
+                            data-lang="ko">
+
+                        KO
+
+                    </button>
+
+                </div>
+
+                <button class="theme-button"
+                        id="themeToggle"
+                        aria-label="Change theme">
+
+                    ☾
+
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- HERO -->
+
+        <section class="hero reveal delay-1">
+
+            <div>
+
+                <p class="eyebrow"
+                   data-i18n="eyebrow">
+
+                    YOUR PROGRESS / 07
+
+                </p>
+
+                <h1 class="hero-title">
+
+                    <span style="color:var(--primary);
+                                 font-style:normal;"
+                          data-i18n="hero1">
+
+                        Small steps.
+
+                    </span>
+
+                    <span data-i18n="hero2">
+
+                        Beautiful progress.
+
+                    </span>
+
+                </h1>
+
+                <p class="hero-description"
+                   data-i18n="heroDescription">
+
+                    Discover how your small daily
+                    actions create meaningful change.
+
+                </p>
+
+            </div>
+
+            <div class="hero-decoration">
+
+                <span>✳</span>
+
+            </div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+
+        <section class="stats-grid reveal delay-2">
+
+            <article class="stat-card">
+
+                <span class="stat-label"
+                      data-i18n="consistency">
+
+                    Consistency
+
+                </span>
+
+                <strong class="stat-value"
+                        id="consistency">
+
+                    0%
+
+                </strong>
+
+                <span class="stat-note"
+                      data-i18n="last30">
+
+                    Last 30 days
+
+                </span>
+
+                <span class="stat-icon">↗</span>
+
+            </article>
+
+            <article class="stat-card">
+
+                <span class="stat-label"
+                      data-i18n="currentStreak">
+
+                    Current streak
+
+                </span>
+
+                <strong class="stat-value"
+                        id="currentStreak">
+
+                    00
+
+                </strong>
+
+                <span class="stat-note"
+                      data-i18n="daysInRow">
+
+                    Days in a row
+
+                </span>
+
+                <span class="stat-icon">✳</span>
+
+            </article>
+
+            <article class="stat-card">
+
+                <span class="stat-label"
+                      data-i18n="completedDays">
+
+                    Completed days
+
+                </span>
+
+                <strong class="stat-value"
+                        id="completedDays">
+
+                    0/30
+
+                </strong>
+
+                <span class="stat-note"
+                      data-i18n="activeDays">
+
+                    Active days
+
+                </span>
+
+                <span class="stat-icon">✓</span>
+
+            </article>
+
+        </section>
+
+
+        <!-- 30 DAY HABIT -->
+
+        <section class="card habit-card reveal delay-3">
+
+            <div class="card-header">
+
+                <div>
+
+                    <h2 class="card-title"
+                        data-i18n="habitTitle">
+
+                        The 30-day habit
+
+                    </h2>
+
+                    <p class="card-description"
+                       data-i18n="habitDescription">
+
+                        Show up for yourself,
+                        one day at a time.
+
+                    </p>
+
+                </div>
+
+                <span class="card-badge"
+                      id="habitCount">
+
+                    0 / 30
+
+                </span>
+
+            </div>
+
+
+            <!-- HABIT NAME -->
+
+            <div class="habit-editor">
+
+                <input type="text"
+                       id="habitName"
+                       class="habit-input"
+                       maxlength="80"
+                       aria-label="Habit name"
+                       data-placeholder="habitPlaceholder"
+                       placeholder="e.g. Study Korean for one hour">
+
+                <button class="small-button"
+                        id="saveHabit"
+                        data-i18n="save">
+
+                    Save
+
+                </button>
+
+            </div>
+
+
+            <!-- DAYS GENERATED BY JS -->
+
+            <div class="habit-grid"
+                 id="habitGrid">
+
+            </div>
+
+
+            <!-- LEGEND -->
+
+            <div class="habit-footer">
+
+                <div class="legend">
+
+                    <div class="legend-item">
+
+                        <span class="legend-color done">
+                        </span>
+
+                        <span data-i18n="completed">
+
+                            Completed
+
+                        </span>
+
+                    </div>
+
+                    <div class="legend-item">
+
+                        <span class="legend-color not-done">
+                        </span>
+
+                        <span data-i18n="notCompleted">
+
+                            Not completed
+
+                        </span>
+
+                    </div>
+
+                    <div class="legend-item">
+
+                        <span class="legend-color today-color">
+                        </span>
+
+                        <span data-i18n="today">
+
+                            Today
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <button class="reset-button"
+                        id="resetHabit"
+                        data-i18n="reset">
+
+                    Reset visible days
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ANALYTICS -->
+
+        <section class="analytics-grid reveal">
+
+            <!-- WEEKLY ACTIVITY -->
+
+            <article class="card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h2 class="card-title"
+                            data-i18n="weeklyTitle">
+
+                            Weekly activity
+
+                        </h2>
+
+                        <p class="card-description"
+                           data-i18n="weeklyDescription">
+
+                            Your consistency over
+                            the last seven days.
+
+                        </p>
+
+                    </div>
+
+                    <span class="card-badge"
+                          id="weeklyCount">
+
+                        0 / 7
+
+                    </span>
+
+                </div>
+
+                <div class="chart"
+                     id="weeklyChart"
+                     aria-label="Weekly activity">
+
+                </div>
+
+                <p class="chart-note"
+                   data-i18n="chartNote">
+
+                    Each filled bar represents
+                    one completed day.
+
+                </p>
+
+            </article>
+
+
+            <!-- CONSISTENCY RING -->
+
+            <article class="card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h2 class="card-title"
+                            data-i18n="bestStreak">
+
+                            Best streak
+
+                        </h2>
+
+                        <p class="card-description"
+                           data-i18n="bestDescription">
+
+                            Your longest recorded
+                            chain of consistency.
+
+                        </p>
+
+                    </div>
+
+                    <span class="card-badge"
+                          id="bestStreakBadge">
+
+                        0
+
+                    </span>
+
+                </div>
+
+                <div class="ring-content">
+
+                    <div class="ring">
+
+                        <svg viewBox="0 0 180 180">
+
+                            <circle
+                                class="ring-background"
+                                cx="90"
+                                cy="90"
+                                r="80">
+
+                            </circle>
+
+                            <circle
+                                class="ring-progress"
+                                id="ringProgress"
+                                cx="90"
+                                cy="90"
+                                r="80">
+
+                            </circle>
+
+                        </svg>
+
+                        <div class="ring-center">
+
+                            <strong id="ringValue">
+
+                                0%
+
+                            </strong>
+
+                            <span data-i18n="consistency">
+
+                                Consistency
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <p class="ring-caption"
+                       data-i18n="ringCaption">
+
+                        Every day you show up
+                        is a step forward.
+
+                    </p>
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- GOALS SUMMARY -->
+
+        <section class="card goals-summary reveal">
+
+            <div class="card-header">
+
+                <div>
+
+                    <h2 class="card-title"
+                        data-i18n="goalsSummary">
+
+                        Goals at a glance
+
+                    </h2>
+
+                    <p class="card-description"
+                       data-i18n="goalsDescription">
+
+                        A closer look at the goals
+                        you're working toward.
+
+                    </p>
+
+                </div>
+
+                <a href="goals.html"
+                   class="card-badge"
+                   data-i18n="viewGoals">
+
+                    View goals
+
+                </a>
+
+            </div>
+
+            <div id="goalsSummaryList">
+
+            </div>
+
+        </section>
+
+
+        <!-- MOTIVATION -->
+
+        <section class="motivation reveal">
+
+            <div class="motivation-content">
+
+                <small data-i18n="reminder">
+
+                    A LITTLE REMINDER
+
+                </small>
+
+                <h2 data-i18n="quoteTitle">
+
+                    You are becoming the person
+                    you once dreamed of being.
+
+                </h2>
+
+                <p data-i18n="quoteDescription">
+
+                    Trust the quiet progress
+                    that nobody else can see.
+
+                </p>
+
+            </div>
+
+            <span class="motivation-star">
+
+                ✳
+
+            </span>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<div class="toast"
+     id="toast"
+     role="status">
+
+</div>
+
+
+<script>
+
+/* ===================================
+   01. TRANSLATIONS
+=================================== */
+
+const translations = {
+
+    en: {
+
+        brand: "DESIGN YOUR DAY",
+
+        overview: "Overview",
+        tasks: "Tasks",
+        planner: "Planner",
+        focus: "Focus",
+        goals: "Goals",
+        insights: "Insights",
+        journal: "Journal",
+        settings: "Settings",
+
+        sidebarQuote:
+            "Progress, not perfection.",
+
+        workspace:
+            "Personal workspace",
+
+        eyebrow:
+            "YOUR PROGRESS / 07",
+
+        hero1:
+            "Small steps.",
+
+        hero2:
+            "Beautiful progress.",
+
+        heroDescription:
+            "Discover how your small daily actions create meaningful change.",
+
+        consistency:
+            "Consistency",
+
+        last30:
+            "Last 30 days",
+
+        currentStreak:
+            "Current streak",
+
+        daysInRow:
+            "Days in a row",
+
+        completedDays:
+            "Completed days",
+
+        activeDays:
+            "Active days",
+
+        habitTitle:
+            "The 30-day habit",
+
+        habitDescription:
+            "Show up for yourself, one day at a time.",
+
+        habitPlaceholder:
+            "e.g. Study Korean for one hour",
+
+        save:
+            "Save",
+
+        completed:
+            "Completed",
+
+        notCompleted:
+            "Not completed",
+
+        today:
+            "Today",
+
+        reset:
+            "Reset visible days",
+
+        weeklyTitle:
+            "Weekly activity",
+
+        weeklyDescription:
+            "Your consistency over the last seven days.",
+
+        chartNote:
+            "Each filled bar represents one completed day.",
+
+        bestStreak:
+            "Best streak",
+
+        bestDescription:
+            "Your longest recorded chain of consistency.",
+
+        ringCaption:
+            "Every day you show up is a step forward.",
+
+        goalsSummary:
+            "Goals at a glance",
+
+        goalsDescription:
+            "A closer look at the goals you're working toward.",
+
+        viewGoals:
+            "View goals",
+
+        emptyGoals:
+            "No goals yet. Create one to start tracking.",
+
+        reminder:
+            "A LITTLE REMINDER",
+
+        quoteTitle:
+            "You are becoming the person you once dreamed of being.",
+
+        quoteDescription:
+            "Trust the quiet progress that nobody else can see.",
+
+        habitSaved:
+            "Habit name saved.",
+
+        dayCompleted:
+            "Another step forward.",
+
+        dayRemoved:
+            "Day unmarked.",
+
+        resetConfirm:
+            "Reset all 30 visible days?",
+
+        resetDone:
+            "Visible days have been reset.",
+
+        demo1Title:
+            "Reach TOPIK Level 5",
+
+        demo2Title:
+            "Build my scholarship portfolio",
+
+        demo3Title:
+            "Study consistently for 30 days"
+
+    },
+
+
+    fa: {
+
+        brand:
+            "روزت رو طراحی کن",
+
+        overview: "نمای کلی",
+        tasks: "وظایف",
+        planner: "برنامه‌ریز",
+        focus: "تمرکز",
+        goals: "اهداف",
+        insights: "تحلیل پیشرفت",
+        journal: "دفتر روزانه",
+        settings: "تنظیمات",
+
+        sidebarQuote:
+            "پیشرفت مهم‌تر از بی‌نقص بودنه.",
+
+        workspace:
+            "فضای شخصی",
+
+        eyebrow:
+            "پیشرفت تو / ۰۷",
+
+        hero1:
+            "قدم‌های کوچک.",
+
+        hero2:
+            "پیشرفت زیبا.",
+
+        heroDescription:
+            "ببین چطور کارهای کوچیک روزانه‌ات تغییرات بزرگ و ارزشمندی می‌سازن.",
+
+        consistency:
+            "میزان استمرار",
+
+        last30:
+            "۳۰ روز اخیر",
+
+        currentStreak:
+            "زنجیره فعلی",
+
+        daysInRow:
+            "روز متوالی",
+
+        completedDays:
+            "روزهای انجام‌شده",
+
+        activeDays:
+            "روزهای فعال",
+
+        habitTitle:
+            "عادت ۳۰ روزه",
+
+        habitDescription:
+            "هر روز، حتی با یک قدم کوچیک، به خودت متعهد بمون.",
+
+        habitPlaceholder:
+            "مثلاً یک ساعت مطالعه زبان کره‌ای",
+
+        save:
+            "ذخیره",
+
+        completed:
+            "انجام‌شده",
+
+        notCompleted:
+            "انجام‌نشده",
+
+        today:
+            "امروز",
+
+        reset:
+            "پاک‌کردن روزهای نمایشی",
+
+        weeklyTitle:
+            "فعالیت هفتگی",
+
+        weeklyDescription:
+            "میزان استمرار تو در هفت روز اخیر.",
+
+        chartNote:
+            "هر ستون رنگی نشون‌دهنده یک روز انجام‌شده است.",
+
+        bestStreak:
+            "بهترین زنجیره",
+
+        bestDescription:
+            "طولانی‌ترین تعداد روزهای متوالی ثبت‌شده.",
+
+        ringCaption:
+            "هر روزی که ادامه می‌دی، یک قدم به جلوئه.",
+
+        goalsSummary:
+            "نگاهی به اهداف",
+
+        goalsDescription:
+            "نگاهی دقیق‌تر به هدف‌هایی که برای رسیدن بهشون تلاش می‌کنی.",
+
+        viewGoals:
+            "مشاهده اهداف",
+
+        emptyGoals:
+            "هنوز هدفی ثبت نشده. یک هدف بساز و شروع کن.",
+
+        reminder:
+            "یه یادآوری کوچیک",
+
+        quoteTitle:
+            "داری تبدیل می‌شی به همون آدمی که یه زمانی آرزو داشتی باشی.",
+
+        quoteDescription:
+            "به پیشرفت آرومی که شاید هیچ‌کس جز خودت نمی‌بینه، اعتماد کن.",
+
+        habitSaved:
+            "نام عادت ذخیره شد.",
+
+        dayCompleted:
+            "یک قدم دیگه به جلو.",
+
+        dayRemoved:
+            "علامت این روز برداشته شد.",
+
+        resetConfirm:
+            "تمام علامت‌های ۳۰ روز نمایشی پاک بشن؟",
+
+        resetDone:
+            "علامت‌های روزهای نمایشی پاک شدن.",
+
+        demo1Title:
+            "رسیدن به سطح ۵ آزمون TOPIK",
+
+        demo2Title:
+            "ساخت پورتفولیوی بورسیه",
+
+        demo3Title:
+            "۳۰ روز مطالعه مستمر"
+
+    },
+
+
+    ko: {
+
+        brand:
+            "나의 하루를 디자인하다",
+
+        overview: "개요",
+        tasks: "할 일",
+        planner: "플래너",
+        focus: "집중",
+        goals: "목표",
+        insights: "진행 분석",
+        journal: "일기",
+        settings: "설정",
+
+        sidebarQuote:
+            "완벽함보다 중요한 것은 꾸준한 성장입니다.",
+
+        workspace:
+            "개인 작업 공간",
+
+        eyebrow:
+            "나의 성장 / 07",
+
+        hero1:
+            "작은 발걸음.",
+
+        hero2:
+            "아름다운 성장.",
+
+        heroDescription:
+            "매일의 작은 행동이 어떻게 의미 있는 변화를 만드는지 확인해 보세요.",
+
+        consistency:
+            "꾸준함",
+
+        last30:
+            "최근 30일",
+
+        currentStreak:
+            "현재 연속 기록",
+
+        daysInRow:
+            "연속 일수",
+
+        completedDays:
+            "완료한 날",
+
+        activeDays:
+            "활동한 날",
+
+        habitTitle:
+            "30일 습관 만들기",
+
+        habitDescription:
+            "하루에 한 걸음씩 꾸준히 나아가세요.",
+
+        habitPlaceholder:
+            "예: 한국어 한 시간 공부하기",
+
+        save:
+            "저장",
+
+        completed:
+            "완료",
+
+        notCompleted:
+            "미완료",
+
+        today:
+            "오늘",
+
+        reset:
+            "표시된 날짜 초기화",
+
+        weeklyTitle:
+            "주간 활동",
+
+        weeklyDescription:
+            "최근 7일 동안의 꾸준함을 확인하세요.",
+
+        chartNote:
+            "색칠된 막대 하나는 완료한 하루를 의미합니다.",
+
+        bestStreak:
+            "최고 연속 기록",
+
+        bestDescription:
+            "지금까지 기록된 가장 긴 연속 활동 기간입니다.",
+
+        ringCaption:
+            "매일의 작은 실천이 앞으로 나아가는 힘이 됩니다.",
+
+        goalsSummary:
+            "목표 한눈에 보기",
+
+        goalsDescription:
+            "현재 노력하고 있는 목표를 확인해 보세요.",
+
+        viewGoals:
+            "목표 보기",
+
+        emptyGoals:
+            "아직 목표가 없습니다. 새로운 목표를 만들어 보세요.",
+
+        reminder:
+            "작은 알림",
+
+        quoteTitle:
+            "당신은 한때 꿈꾸던 사람이 되어 가고 있습니다.",
+
+        quoteDescription:
+            "아무도 보지 못하는 조용한 성장도 믿어 보세요.",
+
+        habitSaved:
+            "습관 이름을 저장했습니다.",
+
+        dayCompleted:
+            "또 한 걸음 앞으로 나아갔어요.",
+
+        dayRemoved:
+            "날짜 표시를 해제했습니다.",
+
+        resetConfirm:
+            "표시된 30일의 기록을 초기화할까요?",
+
+        resetDone:
+            "표시된 날짜를 초기화했습니다.",
+
+        demo1Title:
+            "TOPIK 5급 달성하기",
+
+        demo2Title:
+            "장학금 포트폴리오 만들기",
+
+        demo3Title:
+            "30일 동안 꾸준히 공부하기"
+
+    }
+
+};
+
+
+/* ===================================
+   02. STORAGE
+=================================== */
+
+const HABIT_KEY = "lumen_habit_tracker";
+
+const LANGUAGE_KEY = "lumen_language";
+
+const THEME_KEY = "lumen_theme";
+
+const GOALS_KEY = "lumen_goals";
+
+
+function readStorage(key,fallback) {
+
+    try {
+
+        const value = localStorage.getItem(key);
+
+        return value === null
+            ? fallback
+            : value;
+
+    } catch(error) {
+
+        return fallback;
+
+    }
+
+}
+
+
+function writeStorage(key,value) {
+
+    try {
+
+        localStorage.setItem(key,value);
+
+        return true;
+
+    } catch(error) {
+
+        console.warn("Storage unavailable.");
+
+        return false;
+
+    }
+
+}
+
+
+function loadHabit() {
+
+    try {
+
+        const data = JSON.parse(
+            readStorage(HABIT_KEY,"{}")
+        );
+
+        return {
+
+            name:
+                typeof data.name === "string"
+                    ? data.name
+                    : "",
+
+            days:
+                data.days
+                && typeof data.days === "object"
+                    ? data.days
+                    : {}
+
+        };
+
+    } catch(error) {
+
+        return {
+
+            name: "",
+
+            days: {}
+
+        };
+
+    }
+
+}
+
+
+let habit = loadHabit();
+
+let currentLanguage =
+    readStorage(LANGUAGE_KEY,"en");
+
+let currentTheme =
+    readStorage(THEME_KEY,"light");
+
+let toastTimer = null;
+
+let counterFrames = new WeakMap();
+
+
+if (!translations[currentLanguage]) {
+
+    currentLanguage = "en";
+
+}
+
+if (!["light","dark"].includes(currentTheme)) {
+
+    currentTheme = "light";
+
+}
+
+
+/* ===================================
+   03. DOM ELEMENTS
+=================================== */
+
+const habitGrid =
+    document.getElementById("habitGrid");
+
+const habitName =
+    document.getElementById("habitName");
+
+const consistencyElement =
+    document.getElementById("consistency");
+
+const currentStreakElement =
+    document.getElementById("currentStreak");
+
+const completedDaysElement =
+    document.getElementById("completedDays");
+
+const habitCount =
+    document.getElementById("habitCount");
+
+const weeklyCount =
+    document.getElementById("weeklyCount");
+
+const weeklyChart =
+    document.getElementById("weeklyChart");
+
+const ringProgress =
+    document.getElementById("ringProgress");
+
+const ringValue =
+    document.getElementById("ringValue");
+
+const bestStreakBadge =
+    document.getElementById("bestStreakBadge");
+
+const goalsSummaryList =
+    document.getElementById("goalsSummaryList");
+
+const themeToggle =
+    document.getElementById("themeToggle");
+
+const menuToggle =
+    document.getElementById("menuToggle");
+
+const sidebar =
+    document.getElementById("sidebar");
+
+const toast =
+    document.getElementById("toast");
+
+
+/* ===================================
+   04. HELPERS
+=================================== */
+
+function t(key) {
+
+    return translations[currentLanguage][key]
+        ?? translations.en[key]
+        ?? key;
+
+}
+
+
+function escapeHTML(value) {
+
+    const div = document.createElement("div");
+
+    div.textContent = String(value ?? "");
+
+    return div.innerHTML;
+
+}
+
+
+function saveData() {
+
+    return writeStorage(
+
+        HABIT_KEY,
+
+        JSON.stringify(habit)
+
+    );
+
+}
+
+
+/* LOCAL DATE — NO UTC SHIFT */
+
+function dateKey(date) {
+
+    const year = date.getFullYear();
+
+    const month =
+        String(date.getMonth()+1)
+            .padStart(2,"0");
+
+    const day =
+        String(date.getDate())
+            .padStart(2,"0");
+
+    return `${year}-${month}-${day}`;
+
+}
+
+
+function getDateOffset(offset) {
+
+    const date = new Date();
+
+    date.setHours(12,0,0,0);
+
+    date.setDate(date.getDate()+offset);
+
+    return date;
+
+}
+
+
+function getLastDates(count) {
+
+    return Array.from(
+
+        {length:count},
+
+        (_,index) =>
+
+            getDateOffset(index-count+1)
+
+    );
+
+}
+
+
+function locale() {
+
+    return {
+
+        en: "en-US",
+
+        fa: "fa-IR",
+
+        ko: "ko-KR"
+
+    }[currentLanguage];
+
+}
+
+
+function formatDate(date) {
+
+    return new Intl.DateTimeFormat(
+
+        locale(),
+
+        {
+
+            month: "short",
+
+            day: "numeric"
+
+        }
+
+    ).format(date);
+
+}
+
+
+function formatWeekday(date) {
+
+    return new Intl.DateTimeFormat(
+
+        locale(),
+
+        {
+
+            weekday: "short"
+
+        }
+
+    ).format(date);
+
+}
+
+
+/* ===================================
+   05. LANGUAGE SYSTEM
+=================================== */
+
+function setLanguage(language,persist=true) {
+
+    if (!translations[language]) return;
+
+    currentLanguage = language;
+
+    document.documentElement.lang = language;
+
+    document.documentElement.dir =
+        language === "fa" ? "rtl" : "ltr";
+
+    document.querySelectorAll(
+        "[data-i18n]"
+    ).forEach(element => {
+
+        element.textContent =
+            t(element.dataset.i18n);
+
+    });
+
+    document.querySelectorAll(
+        "[data-placeholder]"
+    ).forEach(element => {
+
+        element.placeholder =
+            t(element.dataset.placeholder);
+
+    });
+
+    document.querySelectorAll(
+        ".language-button"
+    ).forEach(button => {
+
+        const active =
+            button.dataset.lang === language;
+
+        button.classList.toggle(
+            "active",active
+        );
+
+        button.setAttribute(
+            "aria-pressed",
+            String(active)
+        );
+
+    });
+
+    document.title =
+        t("insights") + " | LUMEN";
+
+    if (persist) {
+
+        writeStorage(
+            LANGUAGE_KEY,language
+        );
+
+    }
+
+    renderAll();
+
+}
+
+
+document.querySelectorAll(
+    ".language-button"
+).forEach(button => {
+
+    button.addEventListener(
+
+        "click",
+
+        () => setLanguage(button.dataset.lang)
+
+    );
+
+});
+
+
+/* ===================================
+   06. THEME SYSTEM
+=================================== */
+
+function setTheme(theme,persist=true) {
+
+    if (!["light","dark"].includes(theme)) {
+
+        return;
+
+    }
+
+    currentTheme = theme;
+
+    document.documentElement.dataset.theme =
+        theme;
+
+    themeToggle.textContent =
+        theme === "dark" ? "☀" : "☾";
+
+    themeToggle.setAttribute(
+
+        "aria-pressed",
+
+        String(theme === "dark")
+
+    );
+
+    if (persist) {
+
+        writeStorage(THEME_KEY,theme);
+
+    }
+
+}
+
+
+themeToggle.addEventListener(
+
+    "click",
+
+    () => {
+
+        setTheme(
+
+            currentTheme === "light"
+                ? "dark"
+                : "light"
+
+        );
+
+    }
+
+);
+
+
+/* ===================================
+   07. HABIT GRID
+=================================== */
+
+function renderHabitGrid() {
+
+    const dates = getLastDates(30);
+
+    const todayKey = dateKey(new Date());
+
+    habitGrid.innerHTML = "";
+
+    dates.forEach((date,index) => {
+
+        const key = dateKey(date);
+
+        const completed =
+            habit.days[key] === true;
+
+        const isToday =
+            key === todayKey;
+
+        const button =
+            document.createElement("button");
+
+        button.type = "button";
+
+        button.className =
+            "day-cell"
+            + (completed ? " completed" : "")
+            + (isToday ? " today" : "");
+
+        button.dataset.date = key;
+
+        button.style.animationDelay =
+            Math.min(index*.025,.5) + "s";
+
+        button.setAttribute(
+
+            "aria-pressed",
+
+            String(completed)
+
+        );
+
+        button.setAttribute(
+
+            "aria-label",
+
+            formatDate(date)
+            + " — "
+            + t(completed
+                ? "completed"
+                : "notCompleted")
+
+        );
+
+        button.innerHTML = `
+
+            <span class="day-number">
+
+                ${String(index+1)
+                    .padStart(2,"0")}
+
+            </span>
+
+            <span class="day-date">
+
+                ${escapeHTML(formatDate(date))}
+
+            </span>
+
+            ${completed
+                ? '<span class="day-check">✓</span>'
+                : ""}
+
+        `;
+
+        habitGrid.appendChild(button);
+
+    });
+
+}
+
+
+habitGrid.addEventListener(
+
+    "click",
+
+    event => {
+
+        const button =
+            event.target.closest("[data-date]");
+
+        if (!button) return;
+
+        const key = button.dataset.date;
+
+        if (habit.days[key] === true) {
+
+            delete habit.days[key];
+
+            showToast(t("dayRemoved"));
+
+        } else {
+
+            habit.days[key] = true;
+
+            showToast(t("dayCompleted"));
+
+        }
+
+        saveData();
+
+        renderAll();
+
+    }
+
+);
+
+
+/* ===================================
+   08. STATISTICS
+=================================== */
+
+function getStatistics() {
+
+    const dates = getLastDates(30);
+
+    const completed = dates.filter(
+
+        date =>
+            habit.days[dateKey(date)] === true
+
+    ).length;
+
+    const percentage =
+        Math.round((completed/30)*100);
+
+
+    /* CURRENT STREAK */
+
+    let currentStreak = 0;
+
+    let offset =
+        habit.days[dateKey(new Date())]
+            ? 0
+            : -1;
+
+    for (let i=0;i<30;i++) {
+
+        const date = getDateOffset(offset-i);
+
+        if (habit.days[dateKey(date)] === true) {
+
+            currentStreak++;
+
+        } else {
+
+            break;
+
+        }
+
+    }
+
+
+    /* BEST STREAK */
+
+    let bestStreak = 0;
+
+    let runningStreak = 0;
+
+    dates.forEach(date => {
+
+        if (habit.days[dateKey(date)] === true) {
+
+            runningStreak++;
+
+            bestStreak = Math.max(
+
+                bestStreak,
+
+                runningStreak
+
+            );
+
+        } else {
+
+            runningStreak = 0;
+
+        }
+
+    });
+
+    return {
+
+        completed,
+
+        percentage,
+
+        currentStreak,
+
+        bestStreak
+
+    };
+
+}
+
+
+/* ANIMATED COUNTERS */
+
+function animateCounter(element,target,suffix="") {
+
+    const previous =
+        counterFrames.get(element);
+
+    if (previous) {
+
+        cancelAnimationFrame(previous);
+
+    }
+
+    const start =
+        Number(element.dataset.value || 0);
+
+    const startTime = performance.now();
+
+    const duration = 650;
+
+    function frame(now) {
+
+        const fraction = Math.min(
+
+            (now-startTime)/duration,
+
+            1
+
+        );
+
+        const eased =
+            1-Math.pow(1-fraction,3);
+
+        const value = Math.round(
+
+            start+(target-start)*eased
+
+        );
+
+        element.dataset.value = value;
+
+        element.textContent =
+            value + suffix;
+
+        if (fraction < 1) {
+
+            counterFrames.set(
+
+                element,
+
+                requestAnimationFrame(frame)
+
+            );
+
+        }
+
+    }
+
+    counterFrames.set(
+
+        element,
+
+        requestAnimationFrame(frame)
+
+    );
+
+}
+
+
+function renderStatistics() {
+
+    const stats = getStatistics();
+
+    animateCounter(
+
+        consistencyElement,
+
+        stats.percentage,
+
+        "%"
+
+    );
+
+    animateCounter(
+
+        currentStreakElement,
+
+        stats.currentStreak
+
+    );
+
+    animateCounter(
+
+        completedDaysElement,
+
+        stats.completed,
+
+        "/30"
+
+    );
+
+    habitCount.textContent =
+
+        stats.completed + " / 30";
+
+    bestStreakBadge.textContent =
+
+        String(stats.bestStreak)
+            .padStart(2,"0");
+
+    ringValue.textContent =
+
+        stats.percentage + "%";
+
+
+    /* SVG CIRCLE */
+
+    const circumference = 2*Math.PI*80;
+
+    const offset = circumference
+        * (1-stats.percentage/100);
+
+    ringProgress.style.strokeDashoffset =
+
+        String(offset);
+
+}
+
+
+/* ===================================
+   09. WEEKLY CHART
+=================================== */
+
+function renderWeeklyChart() {
+
+    const dates = getLastDates(7);
+
+    const todayKey = dateKey(new Date());
+
+    let total = 0;
+
+    weeklyChart.innerHTML = "";
+
+    dates.forEach(date => {
+
+        const key = dateKey(date);
+
+        const completed =
+            habit.days[key] === true;
+
+        if (completed) total++;
+
+        const column =
+            document.createElement("div");
+
+        column.className =
+            "chart-column"
+            + (key === todayKey ? " today" : "");
+
+        column.title =
+            formatDate(date)
+            + " — "
+            + t(completed
+                ? "completed"
+                : "notCompleted");
+
+        column.innerHTML = `
+
+            <span class="chart-value">
+
+                ${completed ? "100%" : "0%"}
+
+            </span>
+
+            <div class="chart-bar"
+                 data-height="${completed ? 82 : 3}">
+
+            </div>
+
+            <span class="chart-day">
+
+                ${escapeHTML(
+                    formatWeekday(date)
+                )}
+
+            </span>
+
+        `;
+
+        weeklyChart.appendChild(column);
+
+    });
+
+    weeklyCount.textContent =
+
+        total + " / 7";
+
+    requestAnimationFrame(() => {
+
+        weeklyChart.querySelectorAll(
+            ".chart-bar"
+        ).forEach(bar => {
+
+            bar.style.height =
+
+                bar.dataset.height + "%";
+
+        });
+
+    });
+
+}
+
+
+/* ===================================
+   10. GOALS INTEGRATION
+=================================== */
+
+function loadGoals() {
+
+    try {
+
+        const data = JSON.parse(
+
+            readStorage(GOALS_KEY,"[]")
+
+        );
+
+        return Array.isArray(data)
+            ? data
+            : [];
+
+    } catch(error) {
+
+        return [];
+
+    }
+
+}
+
+
+function renderGoalsSummary() {
+
+    const goals = loadGoals();
+
+    goalsSummaryList.innerHTML = "";
+
+    if (goals.length === 0) {
+
+        goalsSummaryList.innerHTML = `
+
+            <p class="empty-goals">
+
+                ${escapeHTML(t("emptyGoals"))}
+
+            </p>
+
+        `;
+
+        return;
+
+    }
+
+    goals.slice(0,5).forEach(goal => {
+
+        const numericProgress =
+            Number(goal.progress);
+
+        const progress =
+            Number.isFinite(numericProgress)
+                ? Math.max(
+                    0,
+                    Math.min(
+                        100,
+                        Math.round(numericProgress)
+                    )
+                )
+                : 0;
+
+        const translatedKey =
+            goal.demoKey
+                ? goal.demoKey + "Title"
+                : "";
+
+        const title =
+            translatedKey
+            && translations.en[translatedKey]
+                ? t(translatedKey)
+                : goal.title || "";
+
+        const row =
+            document.createElement("div");
+
+        row.className = "goal-row";
+
+        row.innerHTML = `
+
+            <span class="goal-name">
+
+                ${escapeHTML(title)}
+
+            </span>
+
+            <div class="goal-track">
+
+                <div class="goal-fill"
+                     data-progress="${progress}">
+
+                </div>
+
+            </div>
+
+            <span class="goal-percent">
+
+                ${progress}%
+
+            </span>
+
+        `;
+
+        goalsSummaryList.appendChild(row);
+
+    });
+
+    requestAnimationFrame(() => {
+
+        goalsSummaryList.querySelectorAll(
+            ".goal-fill"
+        ).forEach(fill => {
+
+            fill.style.width =
+
+                fill.dataset.progress + "%";
+
+        });
+
+    });
+
+}
+
+
+/* ===================================
+   11. SAVE HABIT NAME
+=================================== */
+
+document.getElementById(
+    "saveHabit"
+).addEventListener(
+
+    "click",
+
+    () => {
+
+        habit.name =
+            habitName.value.trim();
+
+        if (saveData()) {
+
+            showToast(t("habitSaved"));
+
+        }
+
+    }
+
+);
+
+
+habitName.addEventListener(
+
+    "keydown",
+
+    event => {
+
+        if (event.key === "Enter") {
+
+            event.preventDefault();
+
+            document.getElementById(
+                "saveHabit"
+            ).click();
+
+        }
+
+    }
+
+);
+
+
+/* ===================================
+   12. RESET TRACKER
+=================================== */
+
+document.getElementById(
+    "resetHabit"
+).addEventListener(
+
+    "click",
+
+    () => {
+
+        const confirmed =
+
+            window.confirm(t("resetConfirm"));
+
+        if (!confirmed) return;
+
+        getLastDates(30).forEach(date => {
+
+            delete habit.days[dateKey(date)];
+
+        });
+
+        saveData();
+
+        renderAll();
+
+        showToast(t("resetDone"));
+
+    }
+
+);
+
+
+/* ===================================
+   13. NOTIFICATIONS
+=================================== */
+
+function showToast(message) {
+
+    clearTimeout(toastTimer);
+
+    toast.textContent = message;
+
+    toast.classList.add("show");
+
+    toastTimer = setTimeout(
+
+        () => {
+
+            toast.classList.remove("show");
+
+        },
+
+        2500
+
+    );
+
+}
+
+
+/* ===================================
+   14. MOBILE MENU
+=================================== */
+
+menuToggle.addEventListener(
+
+    "click",
+
+    event => {
+
+        event.stopPropagation();
+
+        const open =
+            sidebar.classList.toggle("open");
+
+        menuToggle.setAttribute(
+
+            "aria-expanded",
+
+            String(open)
+
+        );
+
+    }
+
+);
+
+
+sidebar.addEventListener(
+
+    "click",
+
+    event => event.stopPropagation()
+
+);
+
+
+document.addEventListener(
+
+    "click",
+
+    () => {
+
+        sidebar.classList.remove("open");
+
+        menuToggle.setAttribute(
+
+            "aria-expanded",
+
+            "false"
+
+        );
+
+    }
+
+);
+
+
+/* ===================================
+   15. RENDER EVERYTHING
+=================================== */
+
+function renderAll() {
+
+    renderHabitGrid();
+
+    renderStatistics();
+
+    renderWeeklyChart();
+
+    renderGoalsSummary();
+
+}
+
+
+/* ===================================
+   16. SYNCHRONIZE OTHER TABS
+=================================== */
+
+window.addEventListener(
+
+    "storage",
+
+    event => {
+
+        if (event.key === LANGUAGE_KEY) {
+
+            setLanguage(
+
+                event.newValue || "en",
+
+                false
+
+            );
+
+        }
+
+        if (event.key === THEME_KEY) {
+
+            setTheme(
+
+                event.newValue || "light",
+
+                false
+
+            );
+
+        }
+
+        if (event.key === HABIT_KEY) {
+
+            habit = loadHabit();
+
+            habitName.value = habit.name;
+
+            renderAll();
+
+        }
+
+        if (event.key === GOALS_KEY) {
+
+            renderGoalsSummary();
+
+        }
+
+    }
+
+);
+
+
+/* ===================================
+   17. INITIALIZE
+=================================== */
+
+habitName.value = habit.name;
+
+setTheme(currentTheme);
+
+setLanguage(currentLanguage);
+
+</script>
+
+</body>
+
+</html>

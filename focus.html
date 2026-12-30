@@ -1,0 +1,3801 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>LUMEN | Focus</title>
+
+<link rel="preconnect"
+      href="https://fonts.googleapis.com">
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&family=Vazirmatn:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600&display=swap"
+      rel="stylesheet">
+
+<script>
+try {
+
+    const theme =
+        localStorage.getItem("lumen_theme");
+
+    const language =
+        localStorage.getItem("lumen_language");
+
+    if (theme === "dark") {
+        document.documentElement.dataset.theme = "dark";
+    }
+
+    if (["en","fa","ko"].includes(language)) {
+
+        document.documentElement.lang = language;
+
+        document.documentElement.dir =
+            language === "fa" ? "rtl" : "ltr";
+    }
+
+} catch (error) {}
+</script>
+
+
+<style>
+
+/* ===================================
+   01. COLORS
+=================================== */
+
+:root {
+
+    --bg: #F7F2EA;
+    --sidebar: #FBF7F1;
+    --card: #FFFDF9;
+    --soft: #F0E4DB;
+    --rose: #EBD9D6;
+
+    --primary: #59283D;
+    --secondary: #8E5363;
+    --accent: #C88F96;
+
+    --text: #392C31;
+    --muted: #8E7C80;
+    --border: #E9DED6;
+
+    --shadow:
+        0 15px 40px rgba(89,40,61,.06);
+}
+
+html[data-theme="dark"] {
+
+    --bg: #191318;
+    --sidebar: #21171E;
+    --card: #281C24;
+    --soft: #34242E;
+    --rose: #442C38;
+
+    --primary: #E8B5C4;
+    --secondary: #D399AB;
+    --accent: #C88F96;
+
+    --text: #F4E9ED;
+    --muted: #B39CA6;
+    --border: #40303A;
+
+    --shadow:
+        0 15px 40px rgba(0,0,0,.2);
+}
+
+
+/* ===================================
+   02. RESET
+=================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+
+    background: var(--bg);
+    color: var(--text);
+
+    font-family: "Manrope", sans-serif;
+
+    transition:
+        background .35s ease,
+        color .35s ease;
+}
+
+html[lang="fa"] body {
+    font-family: "Vazirmatn", sans-serif;
+}
+
+html[lang="ko"] body {
+    font-family: "Noto Sans KR", sans-serif;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+a:focus-visible {
+
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+
+/* ===================================
+   03. LAYOUT
+=================================== */
+
+.focus-shell {
+
+    display: grid;
+
+    grid-template-columns:
+        255px minmax(0,1fr);
+
+    min-height: 100vh;
+}
+
+.focus-sidebar {
+
+    position: sticky;
+
+    top: 0;
+
+    height: 100vh;
+
+    display: flex;
+
+    flex-direction: column;
+
+    padding: 38px 23px;
+
+    background: var(--sidebar);
+
+    border-inline-end:
+        1px solid var(--border);
+}
+
+.focus-main {
+
+    width: 100%;
+
+    max-width: 1500px;
+
+    margin: 0 auto;
+
+    padding: 38px 48px 55px;
+
+    min-width: 0;
+}
+
+
+/* ===================================
+   04. LOGO
+=================================== */
+
+.focus-brand {
+
+    display: inline-flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    width: max-content;
+
+    margin: 0 0 55px 10px;
+}
+
+.focus-brand-name {
+
+    font-family:
+        "Playfair Display", serif;
+
+    font-size: 37px;
+
+    font-weight: 600;
+
+    letter-spacing: -2px;
+
+    color: var(--primary);
+
+    transition: .4s ease;
+}
+
+.focus-brand:hover .focus-brand-name {
+
+    color: var(--accent);
+
+    transform:
+        translateY(-4px) scale(1.05);
+}
+
+.focus-brand-sub {
+
+    font-family: "DM Mono", monospace;
+
+    font-size: 9px;
+
+    letter-spacing: 3px;
+
+    color: var(--muted);
+}
+
+.focus-nav-label {
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    color: var(--muted);
+
+    margin: 0 0 16px 13px;
+}
+
+
+/* ===================================
+   05. SIDEBAR
+=================================== */
+
+.focus-nav {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 7px;
+}
+
+.focus-nav a {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    padding: 13px 15px;
+
+    border-radius: 12px;
+
+    color: var(--muted);
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    transition: .25s ease;
+}
+
+.focus-nav a:hover {
+
+    background: var(--soft);
+
+    color: var(--primary);
+
+    transform: translateX(4px);
+}
+
+html[dir="rtl"] .focus-nav a:hover {
+
+    transform: translateX(-4px);
+}
+
+.focus-nav a.active {
+
+    background: #59283D;
+
+    color: #FFFFFF;
+
+    box-shadow:
+        0 8px 20px rgba(89,40,61,.17);
+}
+
+.focus-nav svg {
+
+    width: 18px;
+
+    height: 18px;
+
+    fill: none;
+
+    stroke: currentColor;
+
+    stroke-width: 1.5;
+
+    stroke-linecap: round;
+
+    stroke-linejoin: round;
+
+    flex-shrink: 0;
+}
+
+.focus-sidebar-bottom {
+
+    margin-top: auto;
+
+    padding: 20px 10px 0;
+
+    border-top: 1px solid var(--border);
+}
+
+.focus-sidebar-bottom p {
+
+    font-size: 11px;
+
+    color: var(--muted);
+
+    line-height: 1.9;
+}
+
+.focus-sidebar-bottom strong {
+
+    color: var(--primary);
+}
+
+
+/* ===================================
+   06. TOPBAR
+=================================== */
+
+.focus-topbar {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 20px;
+
+    margin-bottom: 65px;
+}
+
+.focus-breadcrumb {
+
+    font-size: 12px;
+
+    color: var(--muted);
+
+    font-weight: 600;
+}
+
+.focus-breadcrumb span {
+
+    color: var(--primary);
+
+    margin-inline-start: 7px;
+}
+
+.focus-controls {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+}
+
+.focus-languages {
+
+    display: flex;
+
+    gap: 3px;
+
+    padding: 4px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 30px;
+
+    background: var(--card);
+}
+
+.focus-languages button {
+
+    border: none;
+
+    background: transparent;
+
+    color: var(--muted);
+
+    border-radius: 25px;
+
+    padding: 7px 10px;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    transition: .25s ease;
+}
+
+.focus-languages button.active {
+
+    background: var(--primary);
+
+    color: var(--bg);
+}
+
+.focus-theme {
+
+    width: 39px;
+
+    height: 39px;
+
+    display: grid;
+
+    place-items: center;
+
+    border: 1px solid var(--border);
+
+    border-radius: 50%;
+
+    background: var(--card);
+
+    color: var(--primary);
+
+    transition: .3s ease;
+}
+
+.focus-theme:hover {
+
+    transform: rotate(20deg);
+
+    background: var(--soft);
+}
+
+.focus-theme svg {
+
+    width: 17px;
+
+    height: 17px;
+
+    fill: none;
+
+    stroke: currentColor;
+
+    stroke-width: 1.5;
+
+    stroke-linecap: round;
+}
+
+
+/* ===================================
+   07. HERO
+=================================== */
+
+.focus-hero {
+
+    margin-bottom: 38px;
+
+    animation:
+        fadeUp .7s ease both;
+}
+
+.focus-eyebrow {
+
+    color: var(--secondary);
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 13px;
+}
+
+.focus-hero h1 {
+
+    font-family:
+        "Playfair Display", serif;
+
+    font-size: clamp(40px,5vw,65px);
+
+    line-height: 1.15;
+
+    font-weight: 400;
+
+    color: var(--primary);
+
+    letter-spacing: -2px;
+}
+
+html[lang="fa"] .focus-hero h1,
+html[lang="ko"] .focus-hero h1 {
+
+    font-family: inherit;
+
+    font-weight: 600;
+
+    letter-spacing: 0;
+}
+
+.focus-hero p {
+
+    margin-top: 13px;
+
+    font-size: 14px;
+
+    color: var(--muted);
+
+    line-height: 1.8;
+}
+
+
+/* ===================================
+   08. MAIN GRID
+=================================== */
+
+.focus-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0,1.55fr)
+        minmax(280px,1fr);
+
+    gap: 25px;
+
+    align-items: start;
+}
+
+.focus-left,
+.focus-right {
+
+    display: grid;
+
+    gap: 25px;
+}
+
+.focus-card {
+
+    background: var(--card);
+
+    border: 1px solid var(--border);
+
+    border-radius: 24px;
+
+    box-shadow: var(--shadow);
+
+    padding: 28px;
+
+    animation:
+        fadeUp .75s ease both;
+}
+
+
+/* ===================================
+   09. TIMER CARD
+=================================== */
+
+.timer-card {
+
+    position: relative;
+
+    overflow: hidden;
+
+    min-height: 550px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+}
+
+.timer-card::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 350px;
+
+    height: 350px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            var(--rose),
+            transparent 70%
+        );
+
+    opacity: .35;
+
+    filter: blur(35px);
+
+    pointer-events: none;
+}
+
+.timer-card > * {
+
+    position: relative;
+
+    z-index: 1;
+}
+
+
+/* ===================================
+   10. MODE BUTTONS
+=================================== */
+
+.timer-modes {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 5px;
+
+    background: var(--soft);
+
+    border-radius: 30px;
+
+    margin-bottom: 30px;
+}
+
+.timer-modes button {
+
+    border: none;
+
+    background: transparent;
+
+    color: var(--secondary);
+
+    padding: 10px 16px;
+
+    border-radius: 25px;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    transition: .3s ease;
+}
+
+.timer-modes button.active {
+
+    background: #59283D;
+
+    color: #FFFFFF;
+
+    box-shadow:
+        0 7px 15px rgba(89,40,61,.2);
+}
+
+.timer-modes button:hover:not(.active) {
+
+    background: var(--card);
+}
+
+
+/* ===================================
+   11. ANIMATED TIMER
+=================================== */
+
+.timer-circle {
+
+    position: relative;
+
+    width: min(290px,100%);
+
+    aspect-ratio: 1;
+
+    margin: 5px auto 28px;
+
+    display: grid;
+
+    place-items: center;
+}
+
+.timer-circle svg {
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    transform: rotate(-90deg);
+
+    overflow: visible;
+}
+
+.timer-track {
+
+    fill: none;
+
+    stroke: var(--soft);
+
+    stroke-width: 4;
+}
+
+.timer-progress {
+
+    fill: none;
+
+    stroke: var(--secondary);
+
+    stroke-width: 4;
+
+    stroke-linecap: round;
+
+    stroke-dasharray: 628.318;
+
+    stroke-dashoffset: 0;
+
+    transition:
+        stroke-dashoffset .35s linear,
+        stroke .35s ease;
+}
+
+.timer-inner-ring {
+
+    fill: none;
+
+    stroke: var(--accent);
+
+    stroke-width: .8;
+
+    opacity: .4;
+}
+
+.timer-center {
+
+    text-align: center;
+}
+
+.timer-time {
+
+    direction: ltr;
+
+    font-family:
+        "Playfair Display", serif;
+
+    font-size: clamp(48px,7vw,72px);
+
+    color: var(--primary);
+
+    font-variant-numeric: tabular-nums;
+
+    letter-spacing: -2px;
+
+    line-height: 1;
+}
+
+.timer-label {
+
+    margin-top: 15px;
+
+    color: var(--muted);
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: 3px;
+}
+
+.timer-circle.running {
+
+    animation:
+        timerBreath 3s ease-in-out infinite;
+}
+
+@keyframes timerBreath {
+
+    0%,100% {
+        filter: drop-shadow(
+            0 0 3px transparent
+        );
+    }
+
+    50% {
+        filter: drop-shadow(
+            0 0 9px var(--accent)
+        );
+    }
+}
+
+
+/* ===================================
+   12. TIMER BUTTONS
+=================================== */
+
+.timer-actions {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 13px;
+
+    width: 100%;
+
+    max-width: 390px;
+}
+
+.timer-primary {
+
+    flex: 1;
+
+    min-height: 54px;
+
+    border: none;
+
+    border-radius: 15px;
+
+    background: #59283D;
+
+    color: #FFFFFF;
+
+    font-weight: 700;
+
+    font-size: 14px;
+
+    box-shadow:
+        0 10px 25px rgba(89,40,61,.2);
+
+    transition: .3s ease;
+}
+
+.timer-primary:hover {
+
+    background: #8E5363;
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 15px 30px rgba(89,40,61,.3);
+}
+
+.timer-secondary {
+
+    width: 54px;
+
+    height: 54px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 15px;
+
+    background: var(--card);
+
+    color: var(--secondary);
+
+    font-size: 22px;
+
+    transition: .3s ease;
+}
+
+.timer-secondary:hover {
+
+    background: var(--soft);
+
+    transform: translateY(-3px);
+}
+
+.timer-status {
+
+    margin-top: 22px;
+
+    font-size: 12px;
+
+    color: var(--muted);
+
+    text-align: center;
+}
+
+
+/* ===================================
+   13. CARD HEADERS
+=================================== */
+
+.focus-card-header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    margin-bottom: 24px;
+}
+
+.focus-card-header h2 {
+
+    font-size: 18px;
+
+    font-weight: 700;
+
+    color: var(--primary);
+}
+
+.focus-card-header p {
+
+    font-size: 12px;
+
+    color: var(--muted);
+
+    margin-top: 6px;
+}
+
+.focus-card-tag {
+
+    font-family: "DM Mono", monospace;
+
+    color: var(--secondary);
+
+    background: var(--soft);
+
+    padding: 7px 10px;
+
+    border-radius: 20px;
+
+    font-size: 10px;
+}
+
+
+/* ===================================
+   14. SETTINGS
+=================================== */
+
+.focus-settings {
+
+    background: var(--soft);
+}
+
+.focus-setting-row {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 15px;
+
+    margin-bottom: 14px;
+}
+
+.focus-setting-row label {
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    color: var(--text);
+}
+
+.focus-setting-row input {
+
+    width: 85px;
+
+    padding: 10px;
+
+    border-radius: 10px;
+
+    border: 1px solid var(--border);
+
+    background: var(--card);
+
+    color: var(--primary);
+
+    outline: none;
+
+    direction: ltr;
+
+    text-align: center;
+}
+
+.focus-setting-row input:focus {
+
+    border-color: var(--accent);
+}
+
+.focus-apply {
+
+    width: 100%;
+
+    margin-top: 8px;
+
+    padding: 13px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    background: var(--primary);
+
+    color: var(--bg);
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    transition: .25s ease;
+}
+
+.focus-apply:hover {
+
+    opacity: .8;
+
+    transform: translateY(-2px);
+}
+
+
+/* ===================================
+   15. STATISTICS
+=================================== */
+
+.focus-stats {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2,minmax(0,1fr));
+
+    gap: 12px;
+}
+
+.focus-stat {
+
+    background: var(--bg);
+
+    border: 1px solid var(--border);
+
+    border-radius: 15px;
+
+    padding: 17px;
+}
+
+.focus-stat small {
+
+    color: var(--muted);
+
+    font-size: 11px;
+}
+
+.focus-stat strong {
+
+    display: block;
+
+    margin-top: 10px;
+
+    font-family:
+        "Playfair Display", serif;
+
+    color: var(--primary);
+
+    font-size: 34px;
+
+    font-weight: 400;
+
+    direction: ltr;
+
+    text-align: start;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.focus-stat span {
+
+    display: block;
+
+    margin-top: 7px;
+
+    color: var(--secondary);
+
+    font-size: 11px;
+}
+
+
+/* ===================================
+   16. MOTIVATION
+=================================== */
+
+.focus-motivation {
+
+    position: relative;
+
+    overflow: hidden;
+
+    min-height: 230px;
+
+    border-radius: 24px;
+
+    padding: 30px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #59283D,
+            #774052
+        );
+
+    color: #FFFFFF;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+}
+
+.focus-motivation::before,
+.focus-motivation::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 230px;
+
+    height: 230px;
+
+    border: 1px solid rgba(255,255,255,.13);
+
+    border-radius: 50%;
+
+    inset-inline-end: -90px;
+
+    bottom: -100px;
+
+    pointer-events: none;
+}
+
+.focus-motivation::after {
+
+    width: 195px;
+
+    height: 195px;
+
+    bottom: -115px;
+}
+
+.focus-motivation small {
+
+    position: relative;
+
+    z-index: 1;
+
+    color: #E8C9D2;
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 16px;
+}
+
+.focus-motivation h3 {
+
+    position: relative;
+
+    z-index: 1;
+
+    max-width: 320px;
+
+    font-family:
+        "Playfair Display", serif;
+
+    font-size: 31px;
+
+    font-weight: 400;
+
+    line-height: 1.4;
+}
+
+html[lang="fa"] .focus-motivation h3,
+html[lang="ko"] .focus-motivation h3 {
+
+    font-family: inherit;
+
+    font-size: 24px;
+}
+
+.focus-motivation p {
+
+    position: relative;
+
+    z-index: 1;
+
+    color: #E8C9D2;
+
+    font-size: 12px;
+
+    margin-top: 15px;
+}
+
+
+/* ===================================
+   17. SESSION HISTORY
+=================================== */
+
+.focus-history {
+
+    min-height: 250px;
+}
+
+.focus-history-list {
+
+    display: grid;
+
+    gap: 10px;
+}
+
+.focus-history-item {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    padding: 15px;
+
+    background: var(--bg);
+
+    border: 1px solid var(--border);
+
+    border-radius: 14px;
+
+    animation:
+        fadeUp .35s ease both;
+}
+
+.focus-history-item strong {
+
+    color: var(--primary);
+
+    font-size: 13px;
+}
+
+.focus-history-item p {
+
+    color: var(--muted);
+
+    font-size: 11px;
+
+    margin-top: 5px;
+}
+
+.focus-history-item time {
+
+    color: var(--secondary);
+
+    font-family: "DM Mono", monospace;
+
+    font-size: 12px;
+
+    direction: ltr;
+}
+
+.focus-empty {
+
+    display: grid;
+
+    place-items: center;
+
+    text-align: center;
+
+    min-height: 150px;
+
+    border: 1px dashed var(--border);
+
+    border-radius: 15px;
+
+    color: var(--muted);
+
+    padding: 20px;
+}
+
+.focus-empty-icon {
+
+    font-family:
+        "Playfair Display", serif;
+
+    font-size: 42px;
+
+    color: var(--accent);
+
+    margin-bottom: 8px;
+}
+
+.focus-empty h3 {
+
+    color: var(--primary);
+
+    font-size: 15px;
+
+    margin-bottom: 8px;
+}
+
+.focus-empty p {
+
+    font-size: 12px;
+
+    line-height: 1.8;
+}
+
+
+/* ===================================
+   18. NOTIFICATION
+=================================== */
+
+.focus-toast {
+
+    position: fixed;
+
+    bottom: 25px;
+
+    inset-inline-end: 25px;
+
+    z-index: 100;
+
+    max-width: 350px;
+
+    background: #59283D;
+
+    color: #FFFFFF;
+
+    padding: 15px 22px;
+
+    border-radius: 14px;
+
+    box-shadow:
+        0 15px 40px rgba(0,0,0,.25);
+
+    font-size: 13px;
+
+    opacity: 0;
+
+    transform: translateY(15px);
+
+    pointer-events: none;
+
+    transition: .3s ease;
+}
+
+.focus-toast.show {
+
+    opacity: 1;
+
+    transform: translateY(0);
+}
+
+
+/* ===================================
+   19. ANIMATIONS
+=================================== */
+
+@keyframes fadeUp {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(18px);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+    }
+}
+
+
+/* ===================================
+   20. RESPONSIVE
+=================================== */
+
+@media(max-width:1100px) {
+
+    .focus-shell {
+
+        grid-template-columns:
+            215px minmax(0,1fr);
+    }
+
+    .focus-main {
+
+        padding: 30px;
+    }
+
+    .focus-grid {
+
+        grid-template-columns: 1fr;
+    }
+
+    .focus-right {
+
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .focus-motivation {
+
+        grid-column: 1 / -1;
+    }
+}
+
+@media(max-width:760px) {
+
+    .focus-shell {
+
+        display: block;
+    }
+
+    .focus-sidebar {
+
+        position: relative;
+
+        height: auto;
+
+        padding: 20px 15px;
+
+        border-inline-end: none;
+
+        border-bottom:
+            1px solid var(--border);
+    }
+
+    .focus-brand {
+
+        margin: 0 0 18px 5px;
+    }
+
+    .focus-brand-name {
+
+        font-size: 30px;
+    }
+
+    .focus-nav-label,
+    .focus-sidebar-bottom {
+
+        display: none;
+    }
+
+    .focus-nav {
+
+        flex-direction: row;
+
+        overflow-x: auto;
+
+        padding-bottom: 5px;
+    }
+
+    .focus-nav a {
+
+        flex-shrink: 0;
+
+        padding: 10px 13px;
+    }
+
+    .focus-main {
+
+        padding: 24px 16px 40px;
+    }
+
+    .focus-topbar {
+
+        margin-bottom: 42px;
+    }
+
+    .focus-card {
+
+        padding: 20px;
+    }
+
+    .timer-card {
+
+        min-height: 480px;
+    }
+
+    .focus-right {
+
+        grid-template-columns: 1fr;
+    }
+
+    .focus-motivation h3 {
+
+        font-size: 26px;
+    }
+}
+
+@media(max-width:400px) {
+
+    .focus-breadcrumb {
+
+        display: none;
+    }
+
+    .focus-topbar {
+
+        justify-content: flex-end;
+    }
+
+    .timer-modes button {
+
+        padding: 9px 10px;
+
+        font-size: 11px;
+    }
+
+    .focus-languages button {
+
+        padding: 6px 8px;
+    }
+
+    .focus-stats {
+
+        gap: 8px;
+    }
+
+    .focus-stat {
+
+        padding: 12px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        animation-duration: .01ms !important;
+
+        transition-duration: .01ms !important;
+    }
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+<div class="focus-shell">
+
+    <!-- =========================
+         SIDEBAR
+    ========================== -->
+
+    <aside class="focus-sidebar">
+
+        <a href="index.html"
+           class="focus-brand">
+
+            <span class="focus-brand-name">
+
+                LUMEN.
+
+            </span>
+
+            <span class="focus-brand-sub">
+
+                FIND YOUR LIGHT
+
+            </span>
+
+        </a>
+
+        <div class="focus-nav-label"
+             data-f="workspace">
+
+            WORKSPACE
+
+        </div>
+
+        <nav class="focus-nav">
+
+            <a href="overview.html">
+
+                <svg viewBox="0 0 24 24">
+
+                    <rect x="3" y="3"
+                          width="7" height="9" rx="1"/>
+
+                    <rect x="14" y="3"
+                          width="7" height="5" rx="1"/>
+
+                    <rect x="14" y="12"
+                          width="7" height="9" rx="1"/>
+
+                    <rect x="3" y="16"
+                          width="7" height="5" rx="1"/>
+
+                </svg>
+
+                <span data-f="overview">
+                    Overview
+                </span>
+
+            </a>
+
+            <a href="tasks.html">
+
+                <svg viewBox="0 0 24 24">
+
+                    <rect x="4" y="4"
+                          width="16" height="16" rx="3"/>
+
+                    <path d="m8 12 3 3 5-6"/>
+
+                </svg>
+
+                <span data-f="tasks">
+                    Tasks
+                </span>
+
+            </a>
+
+            <a href="planner.html">
+
+                <svg viewBox="0 0 24 24">
+
+                    <rect x="3" y="5"
+                          width="18" height="16" rx="3"/>
+
+                    <path d="M16 3v4M8 3v4M3 10h18"/>
+
+                </svg>
+
+                <span data-f="planner">
+                    Planner
+                </span>
+
+            </a>
+
+            <a href="focus.html"
+               class="active"
+               aria-current="page">
+
+                <svg viewBox="0 0 24 24">
+
+                    <circle cx="12" cy="12" r="9"/>
+
+                    <circle cx="12" cy="12" r="5"/>
+
+                    <circle cx="12" cy="12" r="1"/>
+
+                </svg>
+
+                <span data-f="focus">
+                    Focus
+                </span>
+
+            </a>
+
+            <a href="goals.html">
+
+                <svg viewBox="0 0 24 24">
+
+                    <path d="M12 21V10"/>
+
+                    <path d="M12 14c-6 0-8-4-8-9 5 0 8 3 8 7"/>
+
+                    <path d="M12 17c0-6 3-10 8-11 0 6-2 10-8 11"/>
+
+                </svg>
+
+                <span data-f="goals">
+                    Goals
+                </span>
+
+            </a>
+
+            <a href="insights.html">
+
+                <svg viewBox="0 0 24 24">
+
+                    <path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>
+
+                </svg>
+
+                <span data-f="insights">
+                    Insights
+                </span>
+
+            </a>
+
+            <a href="journal.html">
+
+                <svg viewBox="0 0 24 24">
+
+                    <path d="M4 4c4-1 6 0 8 2 2-2 4-3 8-2v15c-4-1-6 0-8 2-2-2-4-3-8-2z"/>
+
+                    <path d="M12 6v15"/>
+
+                </svg>
+
+                <span data-f="journal">
+                    Journal
+                </span>
+
+            </a>
+
+            <a href="settings.html">
+
+                <svg viewBox="0 0 24 24">
+
+                    <circle cx="12" cy="12" r="3"/>
+
+                    <path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>
+
+                </svg>
+
+                <span data-f="settings">
+                    Settings
+                </span>
+
+            </a>
+
+        </nav>
+
+        <div class="focus-sidebar-bottom">
+
+            <p data-f="createdBy">
+
+                Designed & developed by
+
+            </p>
+
+            <strong>
+
+                Haniyeh Sarkoob
+
+            </strong>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =========================
+         MAIN
+    ========================== -->
+
+    <main class="focus-main">
+
+        <!-- TOPBAR -->
+
+        <header class="focus-topbar">
+
+            <div class="focus-breadcrumb">
+
+                LUMEN /
+
+                <span data-f="focus">
+
+                    Focus
+
+                </span>
+
+            </div>
+
+            <div class="focus-controls">
+
+                <div class="focus-languages">
+
+                    <button type="button"
+                            data-flang="en">
+
+                        EN
+
+                    </button>
+
+                    <button type="button"
+                            data-flang="fa">
+
+                        FA
+
+                    </button>
+
+                    <button type="button"
+                            data-flang="ko">
+
+                        KO
+
+                    </button>
+
+                </div>
+
+                <button class="focus-theme"
+                        id="focusTheme"
+                        type="button"
+                        aria-label="Change theme">
+
+                    <svg viewBox="0 0 24 24">
+
+                        <path d="M20.9 13.35A9 9 0 1 1 10.65 3.1a7 7 0 0 0 10.25 10.25z"/>
+
+                    </svg>
+
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- HERO -->
+
+        <section class="focus-hero">
+
+            <div class="focus-eyebrow"
+                 data-f="eyebrow">
+
+                BE PRESENT. BE INTENTIONAL.
+
+            </div>
+
+            <h1 data-f="heroTitle">
+
+                Find your focus.
+
+            </h1>
+
+            <p data-f="heroDescription">
+
+                A quiet space for your brightest ideas.
+
+            </p>
+
+        </section>
+
+
+        <!-- MAIN GRID -->
+
+        <div class="focus-grid">
+
+            <div class="focus-left">
+
+                <!-- TIMER -->
+
+                <section class="focus-card timer-card">
+
+                    <div class="timer-modes">
+
+                        <button type="button"
+                                class="active"
+                                data-mode="focus"
+                                data-f="focusMode">
+
+                            Focus
+
+                        </button>
+
+                        <button type="button"
+                                data-mode="short"
+                                data-f="shortBreak">
+
+                            Short break
+
+                        </button>
+
+                        <button type="button"
+                                data-mode="long"
+                                data-f="longBreak">
+
+                            Long break
+
+                        </button>
+
+                    </div>
+
+
+                    <div class="timer-circle"
+                         id="timerCircle">
+
+                        <svg viewBox="0 0 240 240">
+
+                            <circle
+                                class="timer-track"
+                                cx="120"
+                                cy="120"
+                                r="100"/>
+
+                            <circle
+                                class="timer-inner-ring"
+                                cx="120"
+                                cy="120"
+                                r="88"/>
+
+                            <circle
+                                class="timer-progress"
+                                id="timerProgress"
+                                cx="120"
+                                cy="120"
+                                r="100"/>
+
+                        </svg>
+
+                        <div class="timer-center">
+
+                            <div class="timer-time"
+                                 id="timerTime"
+                                 role="timer">
+
+                                25:00
+
+                            </div>
+
+                            <div class="timer-label"
+                                 id="timerLabel">
+
+                                FOCUS TIME
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="timer-actions">
+
+                        <button class="timer-secondary"
+                                id="timerReset"
+                                type="button"
+                                title="Reset"
+                                aria-label="Reset">
+
+                            ↻
+
+                        </button>
+
+                        <button class="timer-primary"
+                                id="timerStart"
+                                type="button">
+
+                            Start focus
+
+                        </button>
+
+                        <button class="timer-secondary"
+                                id="timerSkip"
+                                type="button"
+                                title="Skip"
+                                aria-label="Skip">
+
+                            ››
+
+                        </button>
+
+                    </div>
+
+                    <p class="timer-status"
+                       id="timerStatus">
+
+                        Ready when you are.
+
+                    </p>
+
+                </section>
+
+
+                <!-- HISTORY -->
+
+                <section class="focus-card focus-history">
+
+                    <div class="focus-card-header">
+
+                        <div>
+
+                            <h2 data-f="history">
+
+                                Session history
+
+                            </h2>
+
+                            <p data-f="historyDescription">
+
+                                Every focused moment counts.
+
+                            </p>
+
+                        </div>
+
+                        <span class="focus-card-tag">
+
+                            HISTORY
+
+                        </span>
+
+                    </div>
+
+                    <div class="focus-history-list"
+                         id="focusHistory">
+
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <div class="focus-right">
+
+                <!-- SETTINGS -->
+
+                <section class="focus-card focus-settings">
+
+                    <div class="focus-card-header">
+
+                        <div>
+
+                            <h2 data-f="settingsTitle">
+
+                                Session settings
+
+                            </h2>
+
+                            <p data-f="settingsDescription">
+
+                                Make your own rhythm.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="focus-setting-row">
+
+                        <label for="focusMinutes"
+                               data-f="focusDuration">
+
+                            Focus duration
+
+                        </label>
+
+                        <input type="number"
+                               id="focusMinutes"
+                               min="1"
+                               max="180"
+                               value="25">
+
+                    </div>
+
+                    <div class="focus-setting-row">
+
+                        <label for="shortMinutes"
+                               data-f="shortDuration">
+
+                            Short break
+
+                        </label>
+
+                        <input type="number"
+                               id="shortMinutes"
+                               min="1"
+                               max="60"
+                               value="5">
+
+                    </div>
+
+                    <div class="focus-setting-row">
+
+                        <label for="longMinutes"
+                               data-f="longDuration">
+
+                            Long break
+
+                        </label>
+
+                        <input type="number"
+                               id="longMinutes"
+                               min="1"
+                               max="90"
+                               value="15">
+
+                    </div>
+
+                    <button class="focus-apply"
+                            id="focusApply"
+                            type="button"
+                            data-f="applySettings">
+
+                        Apply settings
+
+                    </button>
+
+                </section>
+
+
+                <!-- STATISTICS -->
+
+                <section class="focus-card">
+
+                    <div class="focus-card-header">
+
+                        <div>
+
+                            <h2 data-f="todayFocus">
+
+                                Today's focus
+
+                            </h2>
+
+                            <p id="focusDate">
+
+                            </p>
+
+                        </div>
+
+                        <span class="focus-card-tag">
+
+                            TODAY
+
+                        </span>
+
+                    </div>
+
+                    <div class="focus-stats">
+
+                        <div class="focus-stat">
+
+                            <small data-f="totalFocus">
+
+                                Total focus
+
+                            </small>
+
+                            <strong id="focusTotal">
+
+                                00:00
+
+                            </strong>
+
+                            <span data-f="hoursMinutes">
+
+                                Hours : Minutes
+
+                            </span>
+
+                        </div>
+
+                        <div class="focus-stat">
+
+                            <small data-f="completedSessions">
+
+                                Sessions
+
+                            </small>
+
+                            <strong id="focusSessions">
+
+                                00
+
+                            </strong>
+
+                            <span data-f="completed">
+
+                                Completed
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- MOTIVATION -->
+
+                <section class="focus-motivation">
+
+                    <small data-f="reminder">
+
+                        A QUIET REMINDER
+
+                    </small>
+
+                    <h3 data-f="quote">
+
+                        Where attention goes,
+                        growth follows.
+
+                    </h3>
+
+                    <p data-f="quoteDescription">
+
+                        One moment at a time.
+
+                    </p>
+
+                </section>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<div class="focus-toast"
+     id="focusToast"
+     role="status">
+
+</div>
+
+
+<script>
+
+/* ===================================
+   01. TRANSLATIONS
+=================================== */
+
+const focusTranslations = {
+
+    en: {
+
+        workspace: "WORKSPACE",
+        overview: "Overview",
+        tasks: "Tasks",
+        planner: "Planner",
+        focus: "Focus",
+        goals: "Goals",
+        insights: "Insights",
+        journal: "Journal",
+        settings: "Settings",
+
+        createdBy: "Designed & developed by",
+
+        eyebrow: "BE PRESENT. BE INTENTIONAL.",
+
+        heroTitle: "Find your focus.",
+
+        heroDescription:
+            "A quiet space for your brightest ideas.",
+
+        focusMode: "Focus",
+        shortBreak: "Short break",
+        longBreak: "Long break",
+
+        focusTime: "FOCUS TIME",
+        breakTime: "BREAK TIME",
+
+        startFocus: "Start focus",
+        startBreak: "Start break",
+
+        pause: "Pause",
+        resume: "Resume",
+
+        ready: "Ready when you are.",
+        running: "Stay present. Keep going.",
+        paused: "Take your time.",
+
+        history: "Session history",
+
+        historyDescription:
+            "Every focused moment counts.",
+
+        settingsTitle: "Session settings",
+
+        settingsDescription:
+            "Make your own rhythm.",
+
+        focusDuration: "Focus duration",
+        shortDuration: "Short break",
+        longDuration: "Long break",
+
+        applySettings: "Apply settings",
+
+        todayFocus: "Today's focus",
+        totalFocus: "Total focus",
+        hoursMinutes: "Hours : Minutes",
+
+        completedSessions: "Sessions",
+        completed: "Completed",
+
+        reminder: "A QUIET REMINDER",
+
+        quote:
+            "Where attention goes, growth follows.",
+
+        quoteDescription:
+            "One moment at a time.",
+
+        emptyTitle:
+            "Your focus journey starts here.",
+
+        emptyDescription:
+            "Complete a focus session to see it here.",
+
+        focusComplete:
+            "Focus session completed.",
+
+        breakComplete:
+            "Break finished. Ready for the next step?",
+
+        settingsSaved:
+            "Your timer settings have been saved.",
+
+        invalidSettings:
+            "Enter a valid duration for each timer.",
+
+        stopBeforeSettings:
+            "Pause the timer before changing settings.",
+
+        resetMessage:
+            "Timer reset.",
+
+        skipped:
+            "Moved to the next session.",
+
+        completedFocus:
+            "Completed focus session"
+    },
+
+    fa: {
+
+        workspace: "فضای کاری",
+        overview: "نمای کلی",
+        tasks: "کارها",
+        planner: "برنامه‌ریزی",
+        focus: "تمرکز",
+        goals: "اهداف",
+        insights: "آمار و تحلیل",
+        journal: "دفتر روزانه",
+        settings: "تنظیمات",
+
+        createdBy: "طراحی و توسعه توسط",
+
+        eyebrow: "در لحظه باش. هدفمند پیش برو.",
+
+        heroTitle: "تمرکزت را پیدا کن.",
+
+        heroDescription:
+            "فضایی آرام برای بهترین ایده‌های تو.",
+
+        focusMode: "تمرکز",
+        shortBreak: "استراحت کوتاه",
+        longBreak: "استراحت طولانی",
+
+        focusTime: "زمان تمرکز",
+        breakTime: "زمان استراحت",
+
+        startFocus: "شروع تمرکز",
+        startBreak: "شروع استراحت",
+
+        pause: "توقف",
+        resume: "ادامه",
+
+        ready: "هر وقت آماده بودی شروع کن.",
+        running: "در لحظه بمان و ادامه بده.",
+        paused: "با آرامش پیش برو.",
+
+        history: "تاریخچه جلسات",
+
+        historyDescription:
+            "هر لحظه تمرکز ارزشمند است.",
+
+        settingsTitle: "تنظیمات جلسه",
+
+        settingsDescription:
+            "ریتم خودت را بساز.",
+
+        focusDuration: "زمان تمرکز",
+        shortDuration: "استراحت کوتاه",
+        longDuration: "استراحت طولانی",
+
+        applySettings: "اعمال تنظیمات",
+
+        todayFocus: "تمرکز امروز",
+        totalFocus: "مجموع تمرکز",
+        hoursMinutes: "ساعت : دقیقه",
+
+        completedSessions: "جلسات",
+        completed: "تکمیل‌شده",
+
+        reminder: "یک یادآوری آرام",
+
+        quote:
+            "جایی که توجهت می‌رود، رشد شکل می‌گیرد.",
+
+        quoteDescription:
+            "هر بار یک قدم.",
+
+        emptyTitle:
+            "مسیر تمرکز تو از اینجا شروع می‌شود.",
+
+        emptyDescription:
+            "یک جلسه تمرکز را کامل کن تا اینجا نمایش داده شود.",
+
+        focusComplete:
+            "جلسه تمرکز کامل شد.",
+
+        breakComplete:
+            "استراحت تمام شد. برای مرحله بعد آماده‌ای؟",
+
+        settingsSaved:
+            "تنظیمات تایمر ذخیره شد.",
+
+        invalidSettings:
+            "برای هر تایمر یک زمان معتبر وارد کن.",
+
+        stopBeforeSettings:
+            "قبل از تغییر تنظیمات، تایمر را متوقف کن.",
+
+        resetMessage:
+            "تایمر بازنشانی شد.",
+
+        skipped:
+            "به مرحله بعد رفتی.",
+
+        completedFocus:
+            "جلسه تمرکز تکمیل‌شده"
+    },
+
+    ko: {
+
+        workspace: "작업 공간",
+        overview: "전체 보기",
+        tasks: "할 일",
+        planner: "플래너",
+        focus: "집중",
+        goals: "목표",
+        insights: "통계",
+        journal: "일기",
+        settings: "설정",
+
+        createdBy: "디자인 및 개발",
+
+        eyebrow: "현재에 집중하고 의도적으로 나아가세요.",
+
+        heroTitle: "집중을 찾아보세요.",
+
+        heroDescription:
+            "빛나는 아이디어를 위한 조용한 공간.",
+
+        focusMode: "집중",
+        shortBreak: "짧은 휴식",
+        longBreak: "긴 휴식",
+
+        focusTime: "집중 시간",
+        breakTime: "휴식 시간",
+
+        startFocus: "집중 시작",
+        startBreak: "휴식 시작",
+
+        pause: "일시 정지",
+        resume: "계속하기",
+
+        ready: "준비되면 시작하세요.",
+        running: "지금 이 순간에 집중하세요.",
+        paused: "천천히 다시 시작하세요.",
+
+        history: "집중 기록",
+
+        historyDescription:
+            "집중한 모든 순간은 소중합니다.",
+
+        settingsTitle: "세션 설정",
+
+        settingsDescription:
+            "나만의 리듬을 만들어 보세요.",
+
+        focusDuration: "집중 시간",
+        shortDuration: "짧은 휴식",
+        longDuration: "긴 휴식",
+
+        applySettings: "설정 적용",
+
+        todayFocus: "오늘의 집중",
+        totalFocus: "총 집중 시간",
+        hoursMinutes: "시간 : 분",
+
+        completedSessions: "세션",
+        completed: "완료됨",
+
+        reminder: "조용한 응원의 말",
+
+        quote:
+            "집중하는 곳에서 성장이 시작됩니다.",
+
+        quoteDescription:
+            "한 번에 한 걸음씩.",
+
+        emptyTitle:
+            "집중의 여정이 여기서 시작됩니다.",
+
+        emptyDescription:
+            "집중 세션을 완료하면 여기에 표시됩니다.",
+
+        focusComplete:
+            "집중 세션을 완료했습니다.",
+
+        breakComplete:
+            "휴식이 끝났습니다. 다시 시작할까요?",
+
+        settingsSaved:
+            "타이머 설정이 저장되었습니다.",
+
+        invalidSettings:
+            "올바른 시간을 입력하세요.",
+
+        stopBeforeSettings:
+            "설정을 변경하기 전에 타이머를 일시 정지하세요.",
+
+        resetMessage:
+            "타이머가 초기화되었습니다.",
+
+        skipped:
+            "다음 세션으로 이동했습니다.",
+
+        completedFocus:
+            "완료된 집중 세션"
+    }
+};
+
+
+/* ===================================
+   02. STORAGE
+=================================== */
+
+const focusStorage = {
+
+    get(key,fallback) {
+
+        try {
+
+            const value =
+                localStorage.getItem(key);
+
+            return value
+                ? JSON.parse(value)
+                : fallback;
+
+        } catch(error) {
+
+            return fallback;
+        }
+    },
+
+    set(key,value) {
+
+        try {
+
+            localStorage.setItem(
+                key,
+                JSON.stringify(value)
+            );
+
+            return true;
+
+        } catch(error) {
+
+            return false;
+        }
+    }
+};
+
+const FOCUS_SETTINGS_KEY =
+    "lumen_focus_settings";
+
+const FOCUS_HISTORY_KEY =
+    "lumen_focus_history";
+
+
+/* ===================================
+   03. ELEMENTS
+=================================== */
+
+const focusElements = {
+
+    theme:
+        document.getElementById("focusTheme"),
+
+    circle:
+        document.getElementById("timerCircle"),
+
+    progress:
+        document.getElementById("timerProgress"),
+
+    time:
+        document.getElementById("timerTime"),
+
+    label:
+        document.getElementById("timerLabel"),
+
+    start:
+        document.getElementById("timerStart"),
+
+    reset:
+        document.getElementById("timerReset"),
+
+    skip:
+        document.getElementById("timerSkip"),
+
+    status:
+        document.getElementById("timerStatus"),
+
+    focusMinutes:
+        document.getElementById("focusMinutes"),
+
+    shortMinutes:
+        document.getElementById("shortMinutes"),
+
+    longMinutes:
+        document.getElementById("longMinutes"),
+
+    apply:
+        document.getElementById("focusApply"),
+
+    total:
+        document.getElementById("focusTotal"),
+
+    sessions:
+        document.getElementById("focusSessions"),
+
+    date:
+        document.getElementById("focusDate"),
+
+    history:
+        document.getElementById("focusHistory"),
+
+    toast:
+        document.getElementById("focusToast")
+};
+
+
+/* ===================================
+   04. STATE
+=================================== */
+
+let focusLanguage =
+    document.documentElement.lang || "en";
+
+if (!["en","fa","ko"].includes(focusLanguage)) {
+
+    focusLanguage = "en";
+}
+
+const defaultFocusSettings = {
+
+    focus: 25,
+
+    short: 5,
+
+    long: 15
+};
+
+let focusSettings =
+    focusStorage.get(
+        FOCUS_SETTINGS_KEY,
+        defaultFocusSettings
+    );
+
+if (
+    !focusSettings ||
+    !["focus","short","long"].every(
+        key =>
+            Number.isInteger(focusSettings[key]) &&
+            focusSettings[key] > 0
+    )
+) {
+
+    focusSettings = {
+        ...defaultFocusSettings
+    };
+}
+
+let focusHistory =
+    focusStorage.get(
+        FOCUS_HISTORY_KEY,
+        []
+    );
+
+if (!Array.isArray(focusHistory)) {
+
+    focusHistory = [];
+}
+
+let currentMode = "focus";
+
+let totalSeconds =
+    focusSettings.focus * 60;
+
+let remainingSeconds =
+    totalSeconds;
+
+let timerState = "idle";
+
+let timerDeadline = null;
+
+let timerInterval = null;
+
+let completedCycle = 0;
+
+let toastTimeout = null;
+
+let currentStatusKey = "ready";
+
+const circleLength =
+    2 * Math.PI * 100;
+
+focusElements.progress.style.strokeDasharray =
+    circleLength;
+
+const focusLocales = {
+
+    en: "en-US",
+
+    fa: "fa-IR",
+
+    ko: "ko-KR"
+};
+
+
+/* ===================================
+   05. HELPERS
+=================================== */
+
+function focusTranslate(key) {
+
+    return (
+        focusTranslations[focusLanguage][key]
+        ||
+        focusTranslations.en[key]
+        ||
+        key
+    );
+}
+
+function focusDateKey(date) {
+
+    const year =
+        date.getFullYear();
+
+    const month =
+        String(date.getMonth()+1)
+            .padStart(2,"0");
+
+    const day =
+        String(date.getDate())
+            .padStart(2,"0");
+
+    return `${year}-${month}-${day}`;
+}
+
+function focusFormatTime(seconds) {
+
+    const safeSeconds =
+        Math.max(0,Math.ceil(seconds));
+
+    const minutes =
+        Math.floor(safeSeconds/60);
+
+    const remainder =
+        safeSeconds % 60;
+
+    return (
+        String(minutes).padStart(2,"0")
+        +
+        ":"
+        +
+        String(remainder).padStart(2,"0")
+    );
+}
+
+function focusFormatHours(seconds) {
+
+    const minutes =
+        Math.floor(seconds/60);
+
+    const hours =
+        Math.floor(minutes/60);
+
+    const remainingMinutes =
+        minutes % 60;
+
+    return (
+        String(hours).padStart(2,"0")
+        +
+        ":"
+        +
+        String(remainingMinutes).padStart(2,"0")
+    );
+}
+
+function focusCreateId() {
+
+    if (
+        window.crypto &&
+        typeof window.crypto.randomUUID
+            === "function"
+    ) {
+
+        return window.crypto.randomUUID();
+    }
+
+    return (
+        Date.now().toString(36)
+        +
+        Math.random().toString(36).slice(2)
+    );
+}
+
+function focusSetStatus(key) {
+
+    currentStatusKey = key;
+
+    focusElements.status.textContent =
+        focusTranslate(key);
+}
+
+function focusShowToast(message) {
+
+    clearTimeout(toastTimeout);
+
+    focusElements.toast.textContent =
+        message;
+
+    focusElements.toast.classList.add("show");
+
+    toastTimeout = setTimeout(() => {
+
+        focusElements.toast.classList.remove("show");
+
+    },3000);
+}
+
+
+/* ===================================
+   06. LANGUAGE
+=================================== */
+
+function focusSetLanguage(language) {
+
+    if (!["en","fa","ko"].includes(language)) {
+
+        return;
+    }
+
+    focusLanguage = language;
+
+    document.documentElement.lang =
+        language;
+
+    document.documentElement.dir =
+        language === "fa"
+            ? "rtl"
+            : "ltr";
+
+    document.title =
+        "LUMEN | " + focusTranslate("focus");
+
+    try {
+
+        localStorage.setItem(
+            "lumen_language",
+            language
+        );
+
+    } catch(error) {}
+
+    document
+        .querySelectorAll("[data-f]")
+        .forEach(element => {
+
+            element.textContent =
+                focusTranslate(element.dataset.f);
+        });
+
+    document
+        .querySelectorAll("[data-flang]")
+        .forEach(button => {
+
+            const active =
+                button.dataset.flang === language;
+
+            button.classList.toggle(
+                "active",
+                active
+            );
+
+            button.setAttribute(
+                "aria-pressed",
+                String(active)
+            );
+        });
+
+    focusRenderTimer();
+
+    focusRenderStats();
+
+    focusRenderHistory();
+
+    focusSetStatus(currentStatusKey);
+
+    focusElements.reset.title =
+        focusElements.reset.ariaLabel =
+            language === "fa"
+                ? "بازنشانی"
+                : language === "ko"
+                    ? "초기화"
+                    : "Reset";
+
+    focusElements.skip.title =
+        focusElements.skip.ariaLabel =
+            language === "fa"
+                ? "مرحله بعد"
+                : language === "ko"
+                    ? "다음"
+                    : "Skip";
+}
+
+document
+    .querySelectorAll("[data-flang]")
+    .forEach(button => {
+
+        button.addEventListener("click",() => {
+
+            focusSetLanguage(
+                button.dataset.flang
+            );
+        });
+    });
+
+
+/* ===================================
+   07. THEME
+=================================== */
+
+function focusRenderTheme() {
+
+    const dark =
+        document.documentElement.dataset.theme
+        === "dark";
+
+    focusElements.theme.innerHTML = dark
+
+        ? `<svg viewBox="0 0 24 24">
+
+               <circle cx="12" cy="12" r="4"/>
+
+               <path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>
+
+           </svg>`
+
+        : `<svg viewBox="0 0 24 24">
+
+               <path d="M20.9 13.35A9 9 0 1 1 10.65 3.1a7 7 0 0 0 10.25 10.25z"/>
+
+           </svg>`;
+}
+
+focusElements.theme.addEventListener(
+    "click",
+    () => {
+
+        const current =
+            document.documentElement.dataset.theme;
+
+        const next =
+            current === "dark"
+                ? "light"
+                : "dark";
+
+        document.documentElement.dataset.theme =
+            next;
+
+        try {
+
+            localStorage.setItem(
+                "lumen_theme",
+                next
+            );
+
+        } catch(error) {}
+
+        focusRenderTheme();
+    }
+);
+
+
+/* ===================================
+   08. RENDER TIMER
+=================================== */
+
+function focusRenderTimer() {
+
+    focusElements.time.textContent =
+        focusFormatTime(remainingSeconds);
+
+    const ratio =
+        totalSeconds > 0
+
+            ? Math.max(
+                0,
+                Math.min(
+                    1,
+                    remainingSeconds / totalSeconds
+                )
+            )
+
+            : 0;
+
+    focusElements.progress.style.strokeDashoffset =
+        circleLength * (1-ratio);
+
+    focusElements.label.textContent =
+        focusTranslate(
+
+            currentMode === "focus"
+
+                ? "focusTime"
+
+                : "breakTime"
+        );
+
+    focusElements.circle.classList.toggle(
+
+        "running",
+
+        timerState === "running"
+    );
+
+    let buttonText;
+
+    if (timerState === "running") {
+
+        buttonText = "pause";
+
+    } else if (timerState === "paused") {
+
+        buttonText = "resume";
+
+    } else {
+
+        buttonText =
+            currentMode === "focus"
+
+                ? "startFocus"
+
+                : "startBreak";
+    }
+
+    focusElements.start.textContent =
+        focusTranslate(buttonText);
+
+    document
+        .querySelectorAll("[data-mode]")
+        .forEach(button => {
+
+            const active =
+                button.dataset.mode === currentMode;
+
+            button.classList.toggle(
+                "active",
+                active
+            );
+
+            button.setAttribute(
+                "aria-pressed",
+                String(active)
+            );
+        });
+}
+
+
+/* ===================================
+   09. MODE
+=================================== */
+
+function focusChangeMode(mode) {
+
+    if (!["focus","short","long"].includes(mode)) {
+
+        return;
+    }
+
+    clearInterval(timerInterval);
+
+    timerInterval = null;
+
+    timerDeadline = null;
+
+    currentMode = mode;
+
+    totalSeconds =
+        focusSettings[mode] * 60;
+
+    remainingSeconds =
+        totalSeconds;
+
+    timerState = "idle";
+
+    focusSetStatus("ready");
+
+    focusRenderTimer();
+}
+
+document
+    .querySelectorAll("[data-mode]")
+    .forEach(button => {
+
+        button.addEventListener(
+            "click",
+            () => {
+
+                if (
+                    button.dataset.mode !== currentMode
+                ) {
+
+                    focusChangeMode(
+                        button.dataset.mode
+                    );
+                }
+            }
+        );
+    });
+
+
+/* ===================================
+   10. START / PAUSE
+=================================== */
+
+function focusStartTimer() {
+
+    if (timerState === "running") {
+
+        focusPauseTimer();
+
+        return;
+    }
+
+    if (remainingSeconds <= 0) {
+
+        return;
+    }
+
+    timerDeadline =
+        Date.now()
+        +
+        remainingSeconds * 1000;
+
+    timerState = "running";
+
+    focusSetStatus("running");
+
+    focusRenderTimer();
+
+    clearInterval(timerInterval);
+
+    timerInterval =
+        setInterval(focusTick,200);
+}
+
+function focusPauseTimer() {
+
+    if (timerState !== "running") {
+
+        return;
+    }
+
+    remainingSeconds =
+        Math.max(
+            0,
+            Math.ceil(
+                (timerDeadline-Date.now())/1000
+            )
+        );
+
+    if (remainingSeconds === 0) {
+
+        focusCompleteTimer();
+
+        return;
+    }
+
+    clearInterval(timerInterval);
+
+    timerInterval = null;
+
+    timerDeadline = null;
+
+    timerState = "paused";
+
+    focusSetStatus("paused");
+
+    focusRenderTimer();
+}
+
+function focusTick() {
+
+    if (timerState !== "running") {
+
+        return;
+    }
+
+    remainingSeconds =
+        Math.max(
+            0,
+            Math.ceil(
+                (timerDeadline-Date.now())/1000
+            )
+        );
+
+    focusRenderTimer();
+
+    if (remainingSeconds <= 0) {
+
+        focusCompleteTimer();
+    }
+}
+
+focusElements.start.addEventListener(
+
+    "click",
+
+    focusStartTimer
+);
+
+
+/* ===================================
+   11. COMPLETE SESSION
+=================================== */
+
+function focusCompleteTimer() {
+
+    if (timerState !== "running") {
+
+        return;
+    }
+
+    clearInterval(timerInterval);
+
+    timerInterval = null;
+
+    timerDeadline = null;
+
+    timerState = "idle";
+
+    remainingSeconds = 0;
+
+    if (currentMode === "focus") {
+
+        completedCycle++;
+
+        const now = new Date();
+
+        const record = {
+
+            id: focusCreateId(),
+
+            date: focusDateKey(now),
+
+            completedAt: now.toISOString(),
+
+            durationSeconds: totalSeconds,
+
+            mode: "focus"
+        };
+
+        const previousHistory =
+            [...focusHistory];
+
+        focusHistory.push(record);
+
+        const saved =
+            focusStorage.set(
+                FOCUS_HISTORY_KEY,
+                focusHistory
+            );
+
+        if (!saved) {
+
+            focusHistory =
+                previousHistory;
+
+            focusShowToast(
+
+                focusLanguage === "fa"
+
+                    ? "جلسه کامل شد اما ذخیره اطلاعات انجام نشد."
+
+                    : focusLanguage === "ko"
+
+                        ? "세션은 완료되었지만 저장되지 않았습니다."
+
+                        : "Session completed, but could not be saved."
+            );
+
+        } else {
+
+            focusShowToast(
+                focusTranslate("focusComplete")
+            );
+        }
+
+        focusRenderStats();
+
+        focusRenderHistory();
+
+        const nextMode =
+            completedCycle % 4 === 0
+
+                ? "long"
+
+                : "short";
+
+        focusChangeMode(nextMode);
+
+    } else {
+
+        focusShowToast(
+            focusTranslate("breakComplete")
+        );
+
+        focusChangeMode("focus");
+    }
+}
+
+
+/* ===================================
+   12. RESET
+=================================== */
+
+focusElements.reset.addEventListener(
+
+    "click",
+
+    () => {
+
+        focusChangeMode(currentMode);
+
+        focusShowToast(
+            focusTranslate("resetMessage")
+        );
+    }
+);
+
+
+/* ===================================
+   13. SKIP
+=================================== */
+
+focusElements.skip.addEventListener(
+
+    "click",
+
+    () => {
+
+        let nextMode;
+
+        if (currentMode === "focus") {
+
+            nextMode =
+                (completedCycle+1) % 4 === 0
+
+                    ? "long"
+
+                    : "short";
+
+        } else {
+
+            nextMode = "focus";
+        }
+
+        focusChangeMode(nextMode);
+
+        focusShowToast(
+            focusTranslate("skipped")
+        );
+    }
+);
+
+
+/* ===================================
+   14. CUSTOM SETTINGS
+=================================== */
+
+function focusRenderSettings() {
+
+    focusElements.focusMinutes.value =
+        focusSettings.focus;
+
+    focusElements.shortMinutes.value =
+        focusSettings.short;
+
+    focusElements.longMinutes.value =
+        focusSettings.long;
+}
+
+focusElements.apply.addEventListener(
+
+    "click",
+
+    () => {
+
+        if (timerState === "running") {
+
+            focusShowToast(
+                focusTranslate("stopBeforeSettings")
+            );
+
+            return;
+        }
+
+        const focus =
+            Number(
+                focusElements.focusMinutes.value
+            );
+
+        const short =
+            Number(
+                focusElements.shortMinutes.value
+            );
+
+        const long =
+            Number(
+                focusElements.longMinutes.value
+            );
+
+        const valid =
+
+            Number.isInteger(focus) &&
+            Number.isInteger(short) &&
+            Number.isInteger(long) &&
+
+            focus >= 1 &&
+            focus <= 180 &&
+
+            short >= 1 &&
+            short <= 60 &&
+
+            long >= 1 &&
+            long <= 90;
+
+        if (!valid) {
+
+            focusShowToast(
+                focusTranslate("invalidSettings")
+            );
+
+            return;
+        }
+
+        focusSettings = {
+
+            focus,
+
+            short,
+
+            long
+        };
+
+        const saved =
+            focusStorage.set(
+                FOCUS_SETTINGS_KEY,
+                focusSettings
+            );
+
+        focusChangeMode(currentMode);
+
+        if (saved) {
+
+            focusShowToast(
+                focusTranslate("settingsSaved")
+            );
+
+        } else {
+
+            focusShowToast(
+
+                focusLanguage === "fa"
+
+                    ? "تنظیمات برای این بار اعمال شد، اما ذخیره نشد."
+
+                    : focusLanguage === "ko"
+
+                        ? "설정이 적용되었지만 저장되지 않았습니다."
+
+                        : "Settings applied, but could not be saved."
+            );
+        }
+    }
+);
+
+
+/* ===================================
+   15. TODAY STATISTICS
+=================================== */
+
+function focusRenderStats() {
+
+    const now = new Date();
+
+    const today =
+        focusDateKey(now);
+
+    const todaySessions =
+        focusHistory.filter(
+
+            item => item.date === today
+        );
+
+    const total =
+        todaySessions.reduce(
+
+            (sum,item) =>
+
+                sum + Number(
+                    item.durationSeconds || 0
+                ),
+
+            0
+        );
+
+    focusElements.total.textContent =
+        focusFormatHours(total);
+
+    focusElements.sessions.textContent =
+        String(todaySessions.length)
+            .padStart(2,"0");
+
+    focusElements.date.textContent =
+        new Intl.DateTimeFormat(
+
+            focusLocales[focusLanguage],
+
+            {
+                weekday: "long",
+
+                month: "long",
+
+                day: "numeric"
+            }
+
+        ).format(now);
+}
+
+
+/* ===================================
+   16. SESSION HISTORY
+=================================== */
+
+function focusRenderHistory() {
+
+    focusElements.history.innerHTML = "";
+
+    const recent =
+        [...focusHistory]
+            .sort(
+
+                (a,b) =>
+
+                    new Date(b.completedAt)
+                    -
+                    new Date(a.completedAt)
+            )
+            .slice(0,10);
+
+    if (recent.length === 0) {
+
+        const empty =
+            document.createElement("div");
+
+        empty.className = "focus-empty";
+
+        const content =
+            document.createElement("div");
+
+        const icon =
+            document.createElement("div");
+
+        icon.className =
+            "focus-empty-icon";
+
+        icon.textContent = "✧";
+
+        const title =
+            document.createElement("h3");
+
+        title.textContent =
+            focusTranslate("emptyTitle");
+
+        const description =
+            document.createElement("p");
+
+        description.textContent =
+            focusTranslate("emptyDescription");
+
+        content.append(
+
+            icon,
+
+            title,
+
+            description
+        );
+
+        empty.appendChild(content);
+
+        focusElements.history.appendChild(empty);
+
+        return;
+    }
+
+    recent.forEach(session => {
+
+        const item =
+            document.createElement("article");
+
+        item.className =
+            "focus-history-item";
+
+        const information =
+            document.createElement("div");
+
+        const title =
+            document.createElement("strong");
+
+        title.textContent =
+            focusTranslate("completedFocus");
+
+        const description =
+            document.createElement("p");
+
+        description.textContent =
+            new Intl.DateTimeFormat(
+
+                focusLocales[focusLanguage],
+
+                {
+                    dateStyle: "medium",
+
+                    timeStyle: "short"
+                }
+
+            ).format(
+
+                new Date(session.completedAt)
+            );
+
+        const time =
+            document.createElement("time");
+
+        time.dateTime =
+            session.completedAt;
+
+        time.textContent =
+            focusFormatTime(
+                session.durationSeconds
+            );
+
+        information.append(
+
+            title,
+
+            description
+        );
+
+        item.append(
+
+            information,
+
+            time
+        );
+
+        focusElements.history.appendChild(item);
+    });
+}
+
+
+/* ===================================
+   17. BROWSER TAB TITLE
+=================================== */
+
+function focusUpdateTabTitle() {
+
+    if (timerState === "running") {
+
+        document.title =
+
+            focusFormatTime(remainingSeconds)
+
+            + " · LUMEN";
+
+    } else {
+
+        document.title =
+
+            "LUMEN | "
+
+            + focusTranslate("focus");
+    }
+}
+
+setInterval(focusUpdateTabTitle,1000);
+
+
+/* ===================================
+   18. REFRESH WHEN TAB RETURNS
+=================================== */
+
+document.addEventListener(
+
+    "visibilitychange",
+
+    () => {
+
+        if (!document.hidden) {
+
+            focusTick();
+
+            focusRenderStats();
+        }
+    }
+);
+
+
+/* ===================================
+   19. INITIALIZATION
+=================================== */
+
+focusRenderSettings();
+
+focusSetLanguage(focusLanguage);
+
+focusRenderTheme();
+
+focusRenderTimer();
+
+focusRenderStats();
+
+focusRenderHistory();
+
+</script>
+
+</body>
+</html>

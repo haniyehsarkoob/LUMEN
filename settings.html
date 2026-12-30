@@ -1,0 +1,3288 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Settings | LUMEN</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* ===================================
+   LUMEN — DESIGN SYSTEM
+=================================== */
+
+:root{
+
+ --bg:#f7f2ea;
+ --sidebar:#efe5d9;
+ --card:#fffcf8;
+ --soft:#ebdad1;
+
+ --primary:#59283d;
+ --accent:#8e5363;
+ --rose:#c88f96;
+
+ --text:#38282c;
+ --muted:#8b7775;
+ --border:#e8d6c8;
+
+ --danger:#b95164;
+
+ --shadow:0 12px 35px rgba(89,40,61,.07);
+
+}
+
+body.dark{
+
+ --bg:#211b22;
+ --sidebar:#292029;
+ --card:#302630;
+ --soft:#3b2b35;
+
+ --primary:#edb9c9;
+ --accent:#d59aab;
+ --rose:#bc7e94;
+
+ --text:#f7e9eb;
+ --muted:#bca5ac;
+ --border:#493743;
+
+ --danger:#f18a9b;
+
+ --shadow:0 12px 35px rgba(0,0,0,.2);
+
+}
+
+*{
+ box-sizing:border-box;
+ margin:0;
+ padding:0;
+}
+
+html{
+ scroll-behavior:smooth;
+}
+
+body{
+
+ background:var(--bg);
+ color:var(--text);
+
+ font-family:"DM Sans",sans-serif;
+
+ transition:
+ background .35s,
+ color .35s;
+
+}
+
+html[lang="fa"] body{
+
+ font-family:"Vazirmatn",sans-serif;
+
+}
+
+button,input{
+
+ font:inherit;
+
+}
+
+button{
+
+ cursor:pointer;
+
+}
+
+a{
+
+ text-decoration:none;
+ color:inherit;
+
+}
+
+/* ===================================
+   SIDEBAR
+=================================== */
+
+.sidebar{
+
+ position:fixed;
+
+ inset-inline-start:0;
+
+ top:0;
+
+ width:240px;
+
+ height:100vh;
+
+ background:var(--sidebar);
+
+ padding:30px 18px;
+
+ display:flex;
+
+ flex-direction:column;
+
+ z-index:20;
+
+ transition:.35s;
+
+}
+
+.brand{
+
+ color:var(--primary);
+
+ font-family:Georgia,serif;
+
+ font-size:29px;
+
+ letter-spacing:4px;
+
+ margin:0 10px 5px;
+
+}
+
+.brand span{
+
+ color:var(--rose);
+
+}
+
+.brand-sub{
+
+ font-size:9px;
+
+ letter-spacing:2px;
+
+ color:var(--muted);
+
+ margin:0 10px 45px;
+
+}
+
+.nav{
+
+ display:flex;
+
+ flex-direction:column;
+
+ gap:8px;
+
+}
+
+.nav a{
+
+ padding:13px 15px;
+
+ border-radius:12px;
+
+ color:var(--muted);
+
+ font-size:14px;
+
+ transition:.25s;
+
+}
+
+.nav a:hover{
+
+ background:var(--soft);
+
+ color:var(--primary);
+
+ transform:translateX(4px);
+
+}
+
+.nav a.active{
+
+ background:var(--primary);
+
+ color:var(--card);
+
+ box-shadow:var(--shadow);
+
+}
+
+.profile{
+
+ margin-top:auto;
+
+ display:flex;
+
+ align-items:center;
+
+ gap:12px;
+
+ padding:12px 6px;
+
+}
+
+.profile-icon{
+
+ width:42px;
+
+ height:42px;
+
+ border-radius:50%;
+
+ display:grid;
+
+ place-items:center;
+
+ background:var(--soft);
+
+ color:var(--primary);
+
+ font-family:Georgia;
+
+ font-size:23px;
+
+ transition:.6s;
+
+}
+
+.profile:hover .profile-icon{
+
+ transform:rotate(360deg) scale(1.12);
+
+ background:var(--primary);
+
+ color:var(--card);
+
+}
+
+.profile strong{
+
+ display:block;
+
+ font-size:12px;
+
+}
+
+.profile small{
+
+ font-size:9px;
+
+ color:var(--muted);
+
+}
+
+/* ===================================
+   MAIN LAYOUT
+=================================== */
+
+.main{
+
+ margin-inline-start:240px;
+
+ padding:36px 4%;
+
+ max-width:1800px;
+
+}
+
+.topbar{
+
+ display:flex;
+
+ justify-content:space-between;
+
+ align-items:center;
+
+ gap:15px;
+
+ margin-bottom:45px;
+
+}
+
+.breadcrumb{
+
+ font-size:13px;
+
+ color:var(--muted);
+
+}
+
+.breadcrumb b{
+
+ color:var(--primary);
+
+}
+
+.controls{
+
+ display:flex;
+
+ gap:10px;
+
+ align-items:center;
+
+}
+
+.control{
+
+ background:var(--card);
+
+ border:1px solid var(--border);
+
+ color:var(--primary);
+
+ padding:9px 15px;
+
+ border-radius:30px;
+
+ transition:.25s;
+
+}
+
+.control:hover{
+
+ border-color:var(--rose);
+
+ transform:translateY(-2px);
+
+}
+
+.menu-btn{
+
+ display:none;
+
+}
+
+/* ===================================
+   TYPOGRAPHY
+=================================== */
+
+h1,h2,h3{
+
+ font-family:"Playfair Display",Georgia,serif;
+
+ color:var(--primary);
+
+ font-weight:500;
+
+}
+
+html[lang="fa"] h1,
+html[lang="fa"] h2,
+html[lang="fa"] h3{
+
+ font-family:"Vazirmatn",sans-serif;
+
+}
+
+.eyebrow{
+
+ color:var(--accent);
+
+ font-size:10px;
+
+ letter-spacing:3px;
+
+ margin-bottom:12px;
+
+}
+
+/* ===================================
+   HERO
+=================================== */
+
+.hero{
+
+ position:relative;
+
+ overflow:hidden;
+
+ min-height:250px;
+
+ display:flex;
+
+ align-items:center;
+
+ padding:38px;
+
+ border-radius:25px;
+
+ background:var(--soft);
+
+ margin-bottom:25px;
+
+}
+
+.hero-content{
+
+ max-width:650px;
+
+ position:relative;
+
+ z-index:2;
+
+}
+
+.hero h1{
+
+ font-size:clamp(34px,5vw,62px);
+
+ line-height:1.15;
+
+ margin-bottom:13px;
+
+}
+
+.hero p{
+
+ color:var(--muted);
+
+ line-height:1.8;
+
+ font-size:15px;
+
+}
+
+.hero-art{
+
+ position:absolute;
+
+ inset-inline-end:35px;
+
+ top:15px;
+
+ width:240px;
+
+ height:240px;
+
+ pointer-events:none;
+
+ opacity:.7;
+
+}
+
+.orbit{
+
+ position:absolute;
+
+ inset:20px;
+
+ border:1px solid var(--rose);
+
+ border-radius:50%;
+
+ animation:orbit 17s linear infinite;
+
+}
+
+.orbit:nth-child(2){
+
+ inset:45px 8px;
+
+ animation-duration:23s;
+
+ animation-direction:reverse;
+
+}
+
+.orbit:nth-child(3){
+
+ inset:8px 55px;
+
+ animation-duration:27s;
+
+}
+
+.art-center{
+
+ position:absolute;
+
+ inset:0;
+
+ display:grid;
+
+ place-items:center;
+
+ font-family:Georgia;
+
+ font-size:78px;
+
+ color:var(--rose);
+
+ opacity:.7;
+
+}
+
+@keyframes orbit{
+
+ to{
+
+  transform:rotate(360deg);
+
+ }
+
+}
+
+/* ===================================
+   CREATOR CARD
+=================================== */
+
+.creator-card{
+
+ display:flex;
+
+ align-items:center;
+
+ gap:23px;
+
+ background:var(--soft);
+
+ padding:27px;
+
+ border-radius:22px;
+
+ margin-bottom:25px;
+
+}
+
+.creator-avatar{
+
+ flex-shrink:0;
+
+ width:76px;
+
+ height:76px;
+
+ display:grid;
+
+ place-items:center;
+
+ background:var(--primary);
+
+ color:var(--card);
+
+ border-radius:50%;
+
+ font-family:Georgia;
+
+ font-size:42px;
+
+ transition:.6s;
+
+}
+
+.creator-card:hover .creator-avatar{
+
+ transform:rotate(-12deg) scale(1.08);
+
+ box-shadow:0 0 0 7px rgba(200,143,150,.25);
+
+}
+
+.creator-info h2{
+
+ font-size:27px;
+
+ margin-bottom:5px;
+
+}
+
+.creator-info p{
+
+ color:var(--accent);
+
+ font-size:13px;
+
+ margin-bottom:7px;
+
+}
+
+.creator-info small{
+
+ color:var(--muted);
+
+ font-size:12px;
+
+}
+
+/* ===================================
+   SETTINGS GRID
+=================================== */
+
+.settings-grid{
+
+ display:grid;
+
+ grid-template-columns:repeat(2,minmax(0,1fr));
+
+ gap:22px;
+
+ align-items:start;
+
+}
+
+.panel{
+
+ background:var(--card);
+
+ border:1px solid var(--border);
+
+ padding:25px;
+
+ border-radius:23px;
+
+ box-shadow:var(--shadow);
+
+ transition:.3s;
+
+}
+
+.panel:hover{
+
+ border-color:var(--rose);
+
+}
+
+.panel.full{
+
+ grid-column:1/-1;
+
+}
+
+.panel-header{
+
+ display:flex;
+
+ gap:15px;
+
+ align-items:flex-start;
+
+ margin-bottom:24px;
+
+}
+
+.panel-icon{
+
+ width:45px;
+
+ height:45px;
+
+ display:grid;
+
+ place-items:center;
+
+ background:var(--soft);
+
+ color:var(--accent);
+
+ border-radius:14px;
+
+ font-size:23px;
+
+ flex-shrink:0;
+
+}
+
+.panel-header h2{
+
+ font-size:25px;
+
+ margin-bottom:5px;
+
+}
+
+.panel-header p{
+
+ color:var(--muted);
+
+ font-size:13px;
+
+ line-height:1.7;
+
+}
+
+/* ===================================
+   THEME PREVIEW
+=================================== */
+
+.theme-options{
+
+ display:grid;
+
+ grid-template-columns:1fr 1fr;
+
+ gap:14px;
+
+}
+
+.theme-option{
+
+ border:2px solid var(--border);
+
+ border-radius:16px;
+
+ padding:12px;
+
+ background:var(--bg);
+
+ color:var(--text);
+
+ text-align:start;
+
+ transition:.3s;
+
+}
+
+.theme-option:hover{
+
+ transform:translateY(-4px);
+
+ border-color:var(--rose);
+
+}
+
+.theme-option.active{
+
+ border-color:var(--rose);
+
+ box-shadow:0 0 0 3px rgba(200,143,150,.15);
+
+}
+
+.theme-preview{
+
+ height:95px;
+
+ display:grid;
+
+ grid-template-columns:24px 1fr;
+
+ gap:8px;
+
+ padding:10px;
+
+ border-radius:9px;
+
+ margin-bottom:12px;
+
+}
+
+.light-preview{
+
+ background:#f7f2ea;
+
+}
+
+.dark-preview{
+
+ background:#211b22;
+
+}
+
+.preview-sidebar{
+
+ border-radius:5px;
+
+}
+
+.light-preview .preview-sidebar{
+
+ background:#e8d6c8;
+
+}
+
+.dark-preview .preview-sidebar{
+
+ background:#3b2b35;
+
+}
+
+.preview-content{
+
+ display:grid;
+
+ grid-template-columns:1fr 1fr;
+
+ grid-template-rows:24px 1fr;
+
+ gap:6px;
+
+}
+
+.preview-header{
+
+ grid-column:1/-1;
+
+ border-radius:5px;
+
+}
+
+.light-preview .preview-header{
+
+ background:#ebdad1;
+
+}
+
+.dark-preview .preview-header{
+
+ background:#493743;
+
+}
+
+.preview-box{
+
+ border-radius:5px;
+
+}
+
+.light-preview .preview-box{
+
+ background:#fffcf8;
+
+}
+
+.dark-preview .preview-box{
+
+ background:#302630;
+
+}
+
+.theme-option strong{
+
+ display:block;
+
+ font-size:13px;
+
+ color:var(--primary);
+
+}
+
+/* ===================================
+   LANGUAGE OPTIONS
+=================================== */
+
+.language-list{
+
+ display:grid;
+
+ gap:10px;
+
+}
+
+.language-option{
+
+ width:100%;
+
+ display:flex;
+
+ justify-content:space-between;
+
+ align-items:center;
+
+ background:var(--bg);
+
+ color:var(--text);
+
+ border:1px solid var(--border);
+
+ padding:15px;
+
+ border-radius:13px;
+
+ transition:.25s;
+
+}
+
+.language-option:hover{
+
+ border-color:var(--rose);
+
+ transform:translateY(-2px);
+
+}
+
+.language-option.active{
+
+ background:var(--soft);
+
+ border-color:var(--rose);
+
+ color:var(--primary);
+
+}
+
+.language-name{
+
+ display:flex;
+
+ flex-direction:column;
+
+ gap:3px;
+
+ text-align:start;
+
+}
+
+.language-name strong{
+
+ font-size:14px;
+
+}
+
+.language-name small{
+
+ color:var(--muted);
+
+ font-size:11px;
+
+}
+
+.check{
+
+ color:var(--accent);
+
+ font-size:20px;
+
+ visibility:hidden;
+
+}
+
+.language-option.active .check{
+
+ visibility:visible;
+
+}
+
+/* ===================================
+   FORM
+=================================== */
+
+.field-group{
+
+ margin-bottom:17px;
+
+}
+
+.field-group label{
+
+ display:block;
+
+ color:var(--primary);
+
+ font-size:13px;
+
+ margin-bottom:8px;
+
+}
+
+.field{
+
+ width:100%;
+
+ padding:13px 15px;
+
+ background:var(--bg);
+
+ color:var(--text);
+
+ border:1px solid var(--border);
+
+ border-radius:12px;
+
+ outline:none;
+
+ transition:.25s;
+
+}
+
+.field:focus{
+
+ border-color:var(--rose);
+
+ box-shadow:0 0 0 3px rgba(200,143,150,.15);
+
+}
+
+.helper{
+
+ color:var(--muted);
+
+ font-size:11px;
+
+ line-height:1.8;
+
+ margin-top:7px;
+
+}
+
+.btn{
+
+ display:inline-flex;
+
+ justify-content:center;
+
+ align-items:center;
+
+ gap:8px;
+
+ padding:12px 19px;
+
+ border-radius:12px;
+
+ border:1px solid var(--border);
+
+ background:var(--bg);
+
+ color:var(--primary);
+
+ transition:.25s;
+
+}
+
+.btn:hover{
+
+ transform:translateY(-3px);
+
+ border-color:var(--rose);
+
+}
+
+.btn.primary{
+
+ background:var(--primary);
+
+ border-color:var(--primary);
+
+ color:var(--card);
+
+}
+
+.btn.danger{
+
+ color:var(--danger);
+
+ border-color:var(--danger);
+
+ background:transparent;
+
+}
+
+.btn:disabled{
+
+ opacity:.5;
+
+ cursor:not-allowed;
+
+ transform:none;
+
+}
+
+/* ===================================
+   DATA MANAGEMENT
+=================================== */
+
+.storage-card{
+
+ padding:20px;
+
+ border-radius:15px;
+
+ background:var(--bg);
+
+ border:1px solid var(--border);
+
+ margin-bottom:20px;
+
+}
+
+.storage-top{
+
+ display:flex;
+
+ justify-content:space-between;
+
+ align-items:center;
+
+ gap:10px;
+
+ margin-bottom:12px;
+
+}
+
+.storage-top strong{
+
+ color:var(--primary);
+
+ font-size:14px;
+
+}
+
+.storage-top span{
+
+ color:var(--muted);
+
+ font-size:12px;
+
+}
+
+.progress-track{
+
+ width:100%;
+
+ height:9px;
+
+ border-radius:20px;
+
+ background:var(--soft);
+
+ overflow:hidden;
+
+ margin-bottom:10px;
+
+}
+
+.progress-fill{
+
+ height:100%;
+
+ width:0%;
+
+ border-radius:20px;
+
+ background:linear-gradient(90deg,var(--accent),var(--rose));
+
+ transition:width .6s;
+
+}
+
+.data-actions{
+
+ display:flex;
+
+ flex-wrap:wrap;
+
+ gap:10px;
+
+ margin-bottom:20px;
+
+}
+
+.danger-zone{
+
+ padding:20px;
+
+ border:1px dashed var(--danger);
+
+ border-radius:16px;
+
+}
+
+.danger-zone h3{
+
+ color:var(--danger);
+
+ font-size:20px;
+
+ margin-bottom:8px;
+
+}
+
+.danger-zone p{
+
+ color:var(--muted);
+
+ font-size:13px;
+
+ line-height:1.8;
+
+ margin-bottom:14px;
+
+}
+
+/* ===================================
+   ABOUT LUMEN
+=================================== */
+
+.about-card{
+
+ background:var(--soft);
+
+ padding:35px;
+
+ border-radius:24px;
+
+ position:relative;
+
+ overflow:hidden;
+
+ text-align:center;
+
+ margin-top:24px;
+
+}
+
+.about-logo{
+
+ width:90px;
+
+ height:90px;
+
+ border-radius:50%;
+
+ border:1px solid var(--rose);
+
+ display:grid;
+
+ place-items:center;
+
+ margin:0 auto 20px;
+
+ font-family:Georgia;
+
+ font-size:48px;
+
+ color:var(--primary);
+
+ transition:.6s;
+
+}
+
+.about-logo:hover{
+
+ transform:rotate(360deg) scale(1.1);
+
+ background:var(--primary);
+
+ color:var(--card);
+
+}
+
+.about-card h2{
+
+ font-size:32px;
+
+ margin-bottom:12px;
+
+}
+
+.about-card p{
+
+ max-width:600px;
+
+ margin:auto;
+
+ color:var(--muted);
+
+ font-size:14px;
+
+ line-height:2;
+
+}
+
+.about-signature{
+
+ color:var(--primary);
+
+ margin-top:22px;
+
+ font-family:Georgia;
+
+ font-size:21px;
+
+}
+
+.version{
+
+ margin-top:10px;
+
+ color:var(--accent);
+
+ font-size:11px;
+
+ letter-spacing:2px;
+
+}
+
+/* ===================================
+   FOOTER & NOTIFICATION
+=================================== */
+
+.footer{
+
+ display:flex;
+
+ justify-content:space-between;
+
+ gap:10px;
+
+ flex-wrap:wrap;
+
+ padding:25px 3px 30px;
+
+ color:var(--muted);
+
+ font-size:12px;
+
+}
+
+.toast{
+
+ position:fixed;
+
+ bottom:25px;
+
+ inset-inline-end:25px;
+
+ background:var(--primary);
+
+ color:var(--card);
+
+ padding:15px 23px;
+
+ border-radius:13px;
+
+ opacity:0;
+
+ transform:translateY(15px);
+
+ pointer-events:none;
+
+ transition:.3s;
+
+ z-index:100;
+
+ box-shadow:var(--shadow);
+
+}
+
+.toast.show{
+
+ opacity:1;
+
+ transform:translateY(0);
+
+}
+
+.overlay{
+
+ display:none;
+
+ position:fixed;
+
+ inset:0;
+
+ background:rgba(20,10,16,.5);
+
+ z-index:19;
+
+}
+
+.file-input{
+
+ display:none;
+
+}
+
+/* ===================================
+   RESPONSIVE
+=================================== */
+
+@media(max-width:1050px){
+
+ .settings-grid{
+
+  grid-template-columns:1fr;
+
+ }
+
+ .panel.full{
+
+  grid-column:auto;
+
+ }
+
+}
+
+@media(max-width:800px){
+
+ .sidebar{
+
+  transform:translateX(-100%);
+
+ }
+
+ html[dir="rtl"] .sidebar{
+
+  transform:translateX(100%);
+
+ }
+
+ .sidebar.open{
+
+  transform:translateX(0);
+
+ }
+
+ .overlay.open{
+
+  display:block;
+
+ }
+
+ .main{
+
+  margin-inline-start:0;
+
+  padding:22px 4%;
+
+ }
+
+ .menu-btn{
+
+  display:block;
+
+ }
+
+ .topbar{
+
+  margin-bottom:25px;
+
+ }
+
+ .hero{
+
+  padding:27px;
+
+ }
+
+ .hero-art{
+
+  opacity:.3;
+
+ }
+
+}
+
+@media(max-width:500px){
+
+ .hero-art{
+
+  display:none;
+
+ }
+
+ .panel{
+
+  padding:18px;
+
+ }
+
+ .panel-header h2{
+
+  font-size:21px;
+
+ }
+
+ .theme-preview{
+
+  height:75px;
+
+ }
+
+ .creator-card{
+
+  padding:19px;
+
+  gap:15px;
+
+ }
+
+ .creator-avatar{
+
+  width:55px;
+
+  height:55px;
+
+  font-size:30px;
+
+ }
+
+ .creator-info h2{
+
+  font-size:21px;
+
+ }
+
+ .about-card{
+
+  padding:25px 15px;
+
+ }
+
+ .controls{
+
+  gap:5px;
+
+ }
+
+ .control{
+
+  padding:8px;
+
+ }
+
+}
+
+@media(prefers-reduced-motion:reduce){
+
+ *,*::before,*::after{
+
+  animation-duration:.01ms!important;
+
+  transition-duration:.01ms!important;
+
+ }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="overlay" id="overlay"></div>
+
+<!-- ===================================
+     SIDEBAR
+=================================== -->
+
+<aside class="sidebar" id="sidebar">
+
+<a href="index.html" class="brand">
+
+LUMEN<span>.</span>
+
+</a>
+
+<div class="brand-sub">
+
+DESIGNED TO GROW
+
+</div>
+
+<nav class="nav">
+
+<a href="overview.html">
+
+⌂　<span data-i18n="overview"></span>
+
+</a>
+
+<a href="tasks.html">
+
+✓　<span data-i18n="tasks"></span>
+
+</a>
+
+<a href="planner.html">
+
+▦　<span data-i18n="planner"></span>
+
+</a>
+
+<a href="focus.html">
+
+◷　<span data-i18n="focus"></span>
+
+</a>
+
+<a href="goals.html">
+
+◎　<span data-i18n="goals"></span>
+
+</a>
+
+<a href="insights.html">
+
+▥　<span data-i18n="insights"></span>
+
+</a>
+
+<a href="journal.html">
+
+✎　<span data-i18n="journal"></span>
+
+</a>
+
+<a href="settings.html" class="active">
+
+⚙　<span data-i18n="settings"></span>
+
+</a>
+
+</nav>
+
+<div class="profile">
+
+<div class="profile-icon" id="sidebarAvatar">
+
+H
+
+</div>
+
+<div>
+
+<strong id="sidebarName">
+
+Haniyeh Sarkoob
+
+</strong>
+
+<small data-i18n="creatorRole"></small>
+
+</div>
+
+</div>
+
+</aside>
+
+<!-- ===================================
+     MAIN CONTENT
+=================================== -->
+
+<main class="main">
+
+<header class="topbar">
+
+<div style="display:flex;align-items:center;gap:12px">
+
+<button class="control menu-btn" id="menuBtn">
+
+☰
+
+</button>
+
+<div class="breadcrumb">
+
+LUMEN / <b data-i18n="settings"></b>
+
+</div>
+
+</div>
+
+<div class="controls">
+
+<button class="control" id="quickLanguage">
+
+EN
+
+</button>
+
+<button class="control" id="quickTheme">
+
+☾
+
+</button>
+
+</div>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="hero-content">
+
+<div class="eyebrow" data-i18n="eyebrow"></div>
+
+<h1 data-i18n="heroTitle"></h1>
+
+<p data-i18n="heroDesc"></p>
+
+</div>
+
+<div class="hero-art">
+
+<div class="orbit"></div>
+
+<div class="orbit"></div>
+
+<div class="orbit"></div>
+
+<div class="art-center">✧</div>
+
+</div>
+
+</section>
+
+<!-- CREATOR -->
+
+<section class="creator-card">
+
+<div class="creator-avatar">
+
+H
+
+</div>
+
+<div class="creator-info">
+
+<h2>Haniyeh Sarkoob</h2>
+
+<p data-i18n="creatorTitle"></p>
+
+<small data-i18n="creatorQuote"></small>
+
+</div>
+
+</section>
+
+<!-- SETTINGS GRID -->
+
+<section class="settings-grid">
+
+<!-- APPEARANCE -->
+
+<article class="panel">
+
+<div class="panel-header">
+
+<div class="panel-icon">◐</div>
+
+<div>
+
+<h2 data-i18n="appearance"></h2>
+
+<p data-i18n="appearanceDesc"></p>
+
+</div>
+
+</div>
+
+<div class="theme-options">
+
+<button class="theme-option"
+        data-theme="light">
+
+<div class="theme-preview light-preview">
+
+<div class="preview-sidebar"></div>
+
+<div class="preview-content">
+
+<div class="preview-header"></div>
+
+<div class="preview-box"></div>
+
+<div class="preview-box"></div>
+
+</div>
+
+</div>
+
+<strong data-i18n="lightMode"></strong>
+
+</button>
+
+<button class="theme-option"
+        data-theme="dark">
+
+<div class="theme-preview dark-preview">
+
+<div class="preview-sidebar"></div>
+
+<div class="preview-content">
+
+<div class="preview-header"></div>
+
+<div class="preview-box"></div>
+
+<div class="preview-box"></div>
+
+</div>
+
+</div>
+
+<strong data-i18n="darkMode"></strong>
+
+</button>
+
+</div>
+
+</article>
+
+<!-- LANGUAGE -->
+
+<article class="panel">
+
+<div class="panel-header">
+
+<div class="panel-icon">文</div>
+
+<div>
+
+<h2 data-i18n="language"></h2>
+
+<p data-i18n="languageDesc"></p>
+
+</div>
+
+</div>
+
+<div class="language-list">
+
+<button class="language-option"
+        data-language="en">
+
+<div class="language-name">
+
+<strong>English</strong>
+
+<small>English language</small>
+
+</div>
+
+<span class="check">✓</span>
+
+</button>
+
+<button class="language-option"
+        data-language="fa">
+
+<div class="language-name">
+
+<strong>فارسی</strong>
+
+<small>Persian language</small>
+
+</div>
+
+<span class="check">✓</span>
+
+</button>
+
+<button class="language-option"
+        data-language="ko">
+
+<div class="language-name">
+
+<strong>한국어</strong>
+
+<small>Korean language</small>
+
+</div>
+
+<span class="check">✓</span>
+
+</button>
+
+</div>
+
+</article>
+
+<!-- PROFILE -->
+
+<article class="panel">
+
+<div class="panel-header">
+
+<div class="panel-icon">◎</div>
+
+<div>
+
+<h2 data-i18n="profile"></h2>
+
+<p data-i18n="profileDesc"></p>
+
+</div>
+
+</div>
+
+<div class="field-group">
+
+<label for="displayName"
+       data-i18n="displayName"></label>
+
+<input type="text"
+       class="field"
+       id="displayName"
+       maxlength="50">
+
+<div class="helper"
+     data-i18n="profileHelper"></div>
+
+</div>
+
+<button class="btn primary"
+        id="saveProfile"
+        data-i18n="saveChanges">
+
+</button>
+
+</article>
+
+<!-- EXPERIENCE -->
+
+<article class="panel">
+
+<div class="panel-header">
+
+<div class="panel-icon">✧</div>
+
+<div>
+
+<h2 data-i18n="experience"></h2>
+
+<p data-i18n="experienceDesc"></p>
+
+</div>
+
+</div>
+
+<div class="storage-card">
+
+<div class="storage-top">
+
+<strong data-i18n="currentTheme"></strong>
+
+<span id="currentTheme"></span>
+
+</div>
+
+</div>
+
+<div class="storage-card">
+
+<div class="storage-top">
+
+<strong data-i18n="currentLanguage"></strong>
+
+<span id="currentLanguage"></span>
+
+</div>
+
+</div>
+
+</article>
+
+<!-- DATA MANAGEMENT -->
+
+<article class="panel full">
+
+<div class="panel-header">
+
+<div class="panel-icon">▤</div>
+
+<div>
+
+<h2 data-i18n="dataManagement"></h2>
+
+<p data-i18n="dataDesc"></p>
+
+</div>
+
+</div>
+
+<div class="storage-card">
+
+<div class="storage-top">
+
+<strong data-i18n="storageUsed"></strong>
+
+<span id="storageSize">0 KB</span>
+
+</div>
+
+<div class="progress-track">
+
+<div class="progress-fill"
+     id="storageBar"></div>
+
+</div>
+
+<div class="helper"
+     data-i18n="storageNote"></div>
+
+</div>
+
+<div class="data-actions">
+
+<button class="btn primary"
+        id="exportBtn">
+
+↓ <span data-i18n="exportData"></span>
+
+</button>
+
+<button class="btn"
+        id="importBtn">
+
+↑ <span data-i18n="importData"></span>
+
+</button>
+
+<input type="file"
+       id="importFile"
+       class="file-input"
+       accept=".json,application/json">
+
+</div>
+
+<div class="danger-zone">
+
+<h3 data-i18n="dangerZone"></h3>
+
+<p data-i18n="dangerDesc"></p>
+
+<button class="btn danger"
+        id="resetBtn"
+        data-i18n="resetData">
+
+</button>
+
+</div>
+
+</article>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="about-card">
+
+<div class="about-logo">
+
+L
+
+</div>
+
+<h2 data-i18n="aboutTitle"></h2>
+
+<p data-i18n="aboutDesc"></p>
+
+<div class="about-signature">
+
+Haniyeh Sarkoob
+
+</div>
+
+<div class="version">
+
+LUMEN — VERSION 1.0
+
+</div>
+
+</section>
+
+<footer class="footer">
+
+<span>
+
+© <span id="year"></span> LUMEN
+
+</span>
+
+<span>
+
+Designed & developed by Haniyeh Sarkoob
+
+</span>
+
+</footer>
+
+</main>
+
+<div class="toast"
+     id="toast"
+     role="status">
+
+</div>
+
+<script>
+
+"use strict";
+
+/* ===================================
+   1. TRANSLATIONS
+=================================== */
+
+const translations={
+
+en:{
+
+ overview:"Overview",
+ tasks:"Tasks",
+ planner:"Planner",
+ focus:"Focus",
+ goals:"Goals",
+ insights:"Insights",
+ journal:"Journal",
+ settings:"Settings",
+
+ creatorRole:"Designed with intention",
+
+ eyebrow:"MAKE IT YOURS",
+
+ heroTitle:"Your space, your rules.",
+
+ heroDesc:"Create an experience that feels like you. Personalize your environment and make every small detail meaningful.",
+
+ creatorTitle:"Creator of LUMEN",
+
+ creatorQuote:"Dream. Build. Grow.",
+
+ appearance:"Appearance",
+
+ appearanceDesc:"Choose how LUMEN looks and feels.",
+
+ lightMode:"Light mode",
+
+ darkMode:"Dark mode",
+
+ language:"Language",
+
+ languageDesc:"LUMEN speaks your language.",
+
+ profile:"Personal profile",
+
+ profileDesc:"Make your workspace truly yours.",
+
+ displayName:"Display name",
+
+ profileHelper:"This name is stored in this browser.",
+
+ saveChanges:"Save changes",
+
+ experience:"Your experience",
+
+ experienceDesc:"Your current personalization settings.",
+
+ currentTheme:"Current theme",
+
+ currentLanguage:"Current language",
+
+ dataManagement:"Your data",
+
+ dataDesc:"Keep a personal backup of your progress.",
+
+ storageUsed:"LUMEN storage",
+
+ storageNote:"Approximate size of LUMEN data in this browser.",
+
+ exportData:"Export data",
+
+ importData:"Import data",
+
+ dangerZone:"Danger zone",
+
+ dangerDesc:"Resetting removes LUMEN data from this browser. Export a backup first if you want to keep it.",
+
+ resetData:"Reset LUMEN data",
+
+ aboutTitle:"Small steps. Brighter days.",
+
+ aboutDesc:"LUMEN is a digital space designed to make productivity more intentional, personal and meaningful. Growth is not about perfection. It is about showing up for yourself, one small step at a time.",
+
+ profileSaved:"Profile saved successfully.",
+
+ exportSuccess:"Backup downloaded.",
+
+ importSuccess:"Backup restored successfully.",
+
+ importError:"Invalid or unsupported backup file.",
+
+ storageError:"Storage is unavailable or full.",
+
+ confirmImport:"Importing will replace matching saved data. Continue?",
+
+ confirmReset:"Delete all saved LUMEN data from this browser?",
+
+ resetSuccess:"LUMEN data has been reset.",
+
+ nameRequired:"Please enter a display name."
+
+},
+
+fa:{
+
+ overview:"نمای کلی",
+ tasks:"کارها",
+ planner:"برنامه‌ریزی",
+ focus:"تمرکز",
+ goals:"اهداف",
+ insights:"تحلیل پیشرفت",
+ journal:"دفتر خاطرات",
+ settings:"تنظیمات",
+
+ creatorRole:"طراحی‌شده با هدف",
+
+ eyebrow:"فضای خودت را بساز",
+
+ heroTitle:"فضای تو، قوانین تو.",
+
+ heroDesc:"تجربه‌ای بساز که واقعاً شبیه خودت باشه. محیطت رو شخصی‌سازی کن و به جزئیات کوچک معنا بده.",
+
+ creatorTitle:"سازنده LUMEN",
+
+ creatorQuote:"رویاپردازی کن. بساز. رشد کن.",
+
+ appearance:"ظاهر",
+
+ appearanceDesc:"انتخاب کن که LUMEN چه ظاهری داشته باشه.",
+
+ lightMode:"حالت روشن",
+
+ darkMode:"حالت تاریک",
+
+ language:"زبان",
+
+ languageDesc:"LUMEN به زبان تو صحبت می‌کنه.",
+
+ profile:"پروفایل شخصی",
+
+ profileDesc:"فضای کار و مطالعه رو متعلق به خودت کن.",
+
+ displayName:"نام نمایشی",
+
+ profileHelper:"این نام در همین مرورگر ذخیره می‌شه.",
+
+ saveChanges:"ذخیره تغییرات",
+
+ experience:"تجربه کاربری",
+
+ experienceDesc:"تنظیمات فعلی شخصی‌سازی تو.",
+
+ currentTheme:"تم فعلی",
+
+ currentLanguage:"زبان فعلی",
+
+ dataManagement:"اطلاعات تو",
+
+ dataDesc:"یک نسخه پشتیبان از پیشرفت خودت داشته باش.",
+
+ storageUsed:"حجم اطلاعات LUMEN",
+
+ storageNote:"حجم تقریبی اطلاعات LUMEN در همین مرورگر.",
+
+ exportData:"دریافت نسخه پشتیبان",
+
+ importData:"بازیابی اطلاعات",
+
+ dangerZone:"ناحیه حساس",
+
+ dangerDesc:"بازنشانی، اطلاعات ذخیره‌شده LUMEN در این مرورگر رو پاک می‌کنه. اگر به اطلاعات نیاز داری، اول نسخه پشتیبان بگیر.",
+
+ resetData:"بازنشانی اطلاعات",
+
+ aboutTitle:"قدم‌های کوچک، روزهای روشن‌تر.",
+
+ aboutDesc:"LUMEN یک فضای دیجیتالی برای هدفمندتر، شخصی‌تر و معنادارتر کردن بهره‌وریه. رشد به معنی بی‌نقص بودن نیست؛ به معنی اینه که هر روز، حتی با یک قدم کوچک، برای خودت تلاش کنی.",
+
+ profileSaved:"پروفایل با موفقیت ذخیره شد.",
+
+ exportSuccess:"نسخه پشتیبان دریافت شد.",
+
+ importSuccess:"اطلاعات با موفقیت بازیابی شدن.",
+
+ importError:"فایل پشتیبان نامعتبر یا ناسازگاره.",
+
+ storageError:"فضای ذخیره‌سازی در دسترس نیست یا پر شده.",
+
+ confirmImport:"اطلاعات موجود با داده‌های نسخه پشتیبان جایگزین می‌شن. ادامه می‌دی؟",
+
+ confirmReset:"تمام اطلاعات ذخیره‌شده LUMEN در این مرورگر حذف بشه؟",
+
+ resetSuccess:"اطلاعات LUMEN بازنشانی شد.",
+
+ nameRequired:"لطفاً یک نام نمایشی وارد کن."
+
+},
+
+ko:{
+
+ overview:"개요",
+ tasks:"할 일",
+ planner:"플래너",
+ focus:"집중",
+ goals:"목표",
+ insights:"성장 분석",
+ journal:"다이어리",
+ settings:"설정",
+
+ creatorRole:"의도를 담은 디자인",
+
+ eyebrow:"나만의 공간을 만들어요",
+
+ heroTitle:"나만의 공간, 나만의 방식.",
+
+ heroDesc:"나를 닮은 경험을 만들어 보세요. 작은 부분까지 나만의 의미를 담아 보세요.",
+
+ creatorTitle:"LUMEN 제작자",
+
+ creatorQuote:"꿈꾸고, 만들고, 성장하다.",
+
+ appearance:"화면 설정",
+
+ appearanceDesc:"LUMEN의 화면 스타일을 선택하세요.",
+
+ lightMode:"라이트 모드",
+
+ darkMode:"다크 모드",
+
+ language:"언어",
+
+ languageDesc:"LUMEN을 원하는 언어로 사용하세요.",
+
+ profile:"개인 프로필",
+
+ profileDesc:"나만의 작업 공간을 만들어 보세요.",
+
+ displayName:"표시 이름",
+
+ profileHelper:"이 이름은 현재 브라우저에 저장돼요.",
+
+ saveChanges:"변경 사항 저장",
+
+ experience:"사용 환경",
+
+ experienceDesc:"현재 개인 설정을 확인하세요.",
+
+ currentTheme:"현재 테마",
+
+ currentLanguage:"현재 언어",
+
+ dataManagement:"데이터 관리",
+
+ dataDesc:"나의 기록과 진행 상황을 백업하세요.",
+
+ storageUsed:"LUMEN 저장 공간",
+
+ storageNote:"현재 브라우저에 저장된 LUMEN 데이터의 대략적인 크기예요.",
+
+ exportData:"데이터 내보내기",
+
+ importData:"데이터 가져오기",
+
+ dangerZone:"주의 구역",
+
+ dangerDesc:"초기화하면 이 브라우저의 LUMEN 데이터가 삭제돼요. 필요한 데이터는 먼저 백업하세요.",
+
+ resetData:"데이터 초기화",
+
+ aboutTitle:"작은 걸음, 더 밝은 하루.",
+
+ aboutDesc:"LUMEN은 생산성을 더 의미 있고 개인적으로 만들기 위한 디지털 공간이에요. 성장은 완벽함이 아니라 작은 걸음으로 꾸준히 나아가는 과정이에요.",
+
+ profileSaved:"프로필이 저장되었어요.",
+
+ exportSuccess:"백업 파일을 다운로드했어요.",
+
+ importSuccess:"데이터를 복원했어요.",
+
+ importError:"올바르지 않거나 지원되지 않는 백업 파일이에요.",
+
+ storageError:"저장 공간을 사용할 수 없거나 가득 찼어요.",
+
+ confirmImport:"기존 데이터가 백업 데이터로 대체돼요. 계속할까요?",
+
+ confirmReset:"이 브라우저의 모든 LUMEN 데이터를 삭제할까요?",
+
+ resetSuccess:"데이터가 초기화되었어요.",
+
+ nameRequired:"표시 이름을 입력해 주세요."
+
+}
+
+};
+
+/* ===================================
+   2. STORAGE KEYS
+=================================== */
+
+const KEYS={
+
+ language:"lumen_language",
+
+ theme:"lumen_theme",
+
+ profile:"lumen_profile"
+
+};
+
+/*
+ لیست کلیدهای اطلاعات پروژه.
+ نام‌های مربوط به Journal و Insights مطابق صفحات قبلی.
+ سایر کلیدها در صورت تطابق با صفحات قبلی
+ وارد نسخه پشتیبان می‌شوند.
+*/
+
+const DATA_KEYS=[
+
+ "lumen_tasks",
+
+ "lumen_plans",
+
+ "lumen_planner",
+
+ "lumen_focus",
+
+ "lumen_focus_sessions",
+
+ "lumen_goals",
+
+ "lumen_habit_tracker",
+
+ "lumen_journal",
+
+ "lumen_journal_draft",
+
+ KEYS.profile,
+
+ KEYS.language,
+
+ KEYS.theme
+
+];
+
+const DEFAULT_NAME="Haniyeh Sarkoob";
+
+const STORAGE_ESTIMATE=5*1024*1024;
+
+function $(id){
+
+ return document.getElementById(id);
+
+}
+
+function readStorage(key,fallback){
+
+ try{
+
+  const value=localStorage.getItem(key);
+
+  return value===null
+   ? fallback
+   : JSON.parse(value);
+
+ }catch(error){
+
+  return fallback;
+
+ }
+
+}
+
+function writeStorage(key,value){
+
+ try{
+
+  localStorage.setItem(
+   key,
+   JSON.stringify(value)
+  );
+
+  return true;
+
+ }catch(error){
+
+  return false;
+
+ }
+
+}
+
+function removeStorage(key){
+
+ try{
+
+  localStorage.removeItem(key);
+
+ }catch(error){}
+
+}
+
+/* ===================================
+   3. APPLICATION STATE
+=================================== */
+
+let language=readStorage(
+ KEYS.language,
+ "en"
+);
+
+let theme=readStorage(
+ KEYS.theme,
+ "light"
+);
+
+let profile=readStorage(
+ KEYS.profile,
+ {name:DEFAULT_NAME}
+);
+
+if(!translations[language]){
+
+ language="en";
+
+}
+
+if(theme!=="dark" && theme!=="light"){
+
+ theme="light";
+
+}
+
+if(!profile || typeof profile!=="object"){
+
+ profile={name:DEFAULT_NAME};
+
+}
+
+let toastTimer=null;
+
+function t(key){
+
+ return translations[language][key] || key;
+
+}
+
+/* ===================================
+   4. LANGUAGE ENGINE
+=================================== */
+
+function applyLanguage(nextLanguage){
+
+ if(!translations[nextLanguage]) return;
+
+ language=nextLanguage;
+
+ document.documentElement.lang=language;
+
+ document.documentElement.dir=
+
+  language==="fa" ? "rtl" : "ltr";
+
+ document.querySelectorAll(
+  "[data-i18n]"
+ ).forEach(element=>{
+
+  element.textContent=
+
+   t(element.dataset.i18n);
+
+ });
+
+ document.querySelectorAll(
+  ".language-option"
+ ).forEach(button=>{
+
+  const active=
+
+   button.dataset.language===language;
+
+  button.classList.toggle(
+   "active",
+   active
+  );
+
+  button.setAttribute(
+   "aria-pressed",
+   String(active)
+  );
+
+ });
+
+ $("quickLanguage").textContent=
+
+  language.toUpperCase();
+
+ updateExperience();
+
+}
+
+function changeLanguage(nextLanguage){
+
+ if(writeStorage(KEYS.language,nextLanguage)){
+
+  applyLanguage(nextLanguage);
+
+  updateStorageInfo();
+
+ }else{
+
+  showToast(t("storageError"));
+
+ }
+
+}
+
+document.querySelectorAll(
+ ".language-option"
+).forEach(button=>{
+
+ button.addEventListener("click",()=>{
+
+  changeLanguage(button.dataset.language);
+
+ });
+
+});
+
+/* دکمه سریع زبان */
+
+$("quickLanguage").addEventListener("click",()=>{
+
+ const languages=["en","fa","ko"];
+
+ const index=languages.indexOf(language);
+
+ const nextLanguage=
+
+  languages[(index+1)%languages.length];
+
+ changeLanguage(nextLanguage);
+
+});
+
+/* ===================================
+   5. THEME ENGINE
+=================================== */
+
+function applyTheme(nextTheme){
+
+ theme=
+
+  nextTheme==="dark" ? "dark" : "light";
+
+ document.body.classList.toggle(
+
+  "dark",
+
+  theme==="dark"
+
+ );
+
+ document.querySelectorAll(
+  ".theme-option"
+ ).forEach(button=>{
+
+  const active=
+
+   button.dataset.theme===theme;
+
+  button.classList.toggle(
+   "active",
+   active
+  );
+
+  button.setAttribute(
+   "aria-pressed",
+   String(active)
+  );
+
+ });
+
+ $("quickTheme").textContent=
+
+  theme==="dark" ? "☀" : "☾";
+
+ updateExperience();
+
+}
+
+function changeTheme(nextTheme){
+
+ if(writeStorage(KEYS.theme,nextTheme)){
+
+  applyTheme(nextTheme);
+
+  updateStorageInfo();
+
+ }else{
+
+  showToast(t("storageError"));
+
+ }
+
+}
+
+document.querySelectorAll(
+ ".theme-option"
+).forEach(button=>{
+
+ button.addEventListener("click",()=>{
+
+  changeTheme(button.dataset.theme);
+
+ });
+
+});
+
+$("quickTheme").addEventListener("click",()=>{
+
+ changeTheme(
+
+  theme==="dark" ? "light" : "dark"
+
+ );
+
+});
+
+/* ===================================
+   6. EXPERIENCE SUMMARY
+=================================== */
+
+function updateExperience(){
+
+ $("currentTheme").textContent=
+
+  theme==="dark"
+
+  ? t("darkMode")
+
+  : t("lightMode");
+
+ const languageNames={
+
+  en:"English",
+
+  fa:"فارسی",
+
+  ko:"한국어"
+
+ };
+
+ $("currentLanguage").textContent=
+
+  languageNames[language];
+
+}
+
+/* ===================================
+   7. PROFILE MANAGEMENT
+=================================== */
+
+function renderProfile(){
+
+ const name=
+
+  typeof profile.name==="string" &&
+  profile.name.trim()
+
+  ? profile.name.trim()
+
+  : DEFAULT_NAME;
+
+ $("sidebarName").textContent=name;
+
+ $("sidebarAvatar").textContent=
+
+  Array.from(name)[0] || "H";
+
+ $("displayName").value=name;
+
+}
+
+$("saveProfile").addEventListener("click",()=>{
+
+ const name=$("displayName").value.trim();
+
+ if(!name){
+
+  showToast(t("nameRequired"));
+
+  $("displayName").focus();
+
+  return;
+
+ }
+
+ const nextProfile={
+
+  ...profile,
+
+  name
+
+ };
+
+ if(!writeStorage(KEYS.profile,nextProfile)){
+
+  showToast(t("storageError"));
+
+  return;
+
+ }
+
+ profile=nextProfile;
+
+ renderProfile();
+
+ updateStorageInfo();
+
+ showToast(t("profileSaved"));
+
+});
+
+/* ===================================
+   8. STORAGE STATISTICS
+=================================== */
+
+function getSavedData(){
+
+ const result={};
+
+ DATA_KEYS.forEach(key=>{
+
+  try{
+
+   const value=localStorage.getItem(key);
+
+   if(value!==null){
+
+    result[key]=JSON.parse(value);
+
+   }
+
+  }catch(error){}
+
+ });
+
+ return result;
+
+}
+
+function updateStorageInfo(){
+
+ const data=getSavedData();
+
+ const json=JSON.stringify(data);
+
+ const bytes=
+
+  new TextEncoder().encode(json).length;
+
+ const kilobytes=bytes/1024;
+
+ $("storageSize").textContent=
+
+  kilobytes.toFixed(2)+" KB";
+
+ const percent=Math.min(
+
+  bytes/STORAGE_ESTIMATE*100,
+
+  100
+
+ );
+
+ $("storageBar").style.width=percent+"%";
+
+}
+
+/* ===================================
+   9. EXPORT BACKUP
+=================================== */
+
+$("exportBtn").addEventListener("click",()=>{
+
+ const backup={
+
+  application:"LUMEN",
+
+  version:1,
+
+  exportedAt:new Date().toISOString(),
+
+  data:getSavedData()
+
+ };
+
+ const blob=new Blob(
+
+  [JSON.stringify(backup,null,2)],
+
+  {type:"application/json"}
+
+ );
+
+ const url=URL.createObjectURL(blob);
+
+ const link=document.createElement("a");
+
+ const date=new Date()
+
+  .toISOString()
+
+  .slice(0,10);
+
+ link.href=url;
+
+ link.download=`LUMEN-backup-${date}.json`;
+
+ document.body.append(link);
+
+ link.click();
+
+ link.remove();
+
+ setTimeout(()=>{
+
+  URL.revokeObjectURL(url);
+
+ },1000);
+
+ showToast(t("exportSuccess"));
+
+});
+
+/* ===================================
+   10. IMPORT BACKUP
+=================================== */
+
+$("importBtn").addEventListener("click",()=>{
+
+ $("importFile").click();
+
+});
+
+function isValidValue(key,value){
+
+ if(key===KEYS.language){
+
+  return ["en","fa","ko"].includes(value);
+
+ }
+
+ if(key===KEYS.theme){
+
+  return ["light","dark"].includes(value);
+
+ }
+
+ if(key===KEYS.profile){
+
+  return value!==null &&
+   typeof value==="object" &&
+   !Array.isArray(value) &&
+   typeof value.name==="string" &&
+   value.name.length<=50;
+
+ }
+
+ if(key==="lumen_journal"){
+
+  return Array.isArray(value) &&
+   value.every(entry=>
+
+    entry &&
+    typeof entry==="object" &&
+    typeof entry.id==="string" &&
+    typeof entry.text==="string"
+
+   );
+
+ }
+
+ if(key==="lumen_journal_draft"){
+
+  return value!==null &&
+   typeof value==="object" &&
+   !Array.isArray(value);
+
+ }
+
+ return value!==null &&
+  typeof value==="object";
+
+}
+
+$("importFile").addEventListener("change",async event=>{
+
+ const file=event.target.files[0];
+
+ if(!file) return;
+
+ try{
+
+  /* جلوگیری از فایل‌های بسیار بزرگ */
+
+  if(file.size>2*1024*1024){
+
+   throw new Error("File too large");
+
+  }
+
+  const text=await file.text();
+
+  const backup=JSON.parse(text);
+
+  if(
+
+   !backup ||
+
+   backup.application!=="LUMEN" ||
+
+   backup.version!==1 ||
+
+   !backup.data ||
+
+   typeof backup.data!=="object" ||
+
+   Array.isArray(backup.data)
+
+  ){
+
+   throw new Error("Invalid backup");
+
+  }
+
+  const entries=Object.entries(backup.data)
+
+   .filter(([key])=>DATA_KEYS.includes(key));
+
+  if(entries.length===0){
+
+   throw new Error("Empty backup");
+
+  }
+
+  const valid=entries.every(([key,value])=>{
+
+   return isValidValue(key,value);
+
+  });
+
+  if(!valid){
+
+   throw new Error("Invalid data");
+
+  }
+
+  if(!window.confirm(t("confirmImport"))){
+
+   return;
+
+  }
+
+  /*
+   ذخیره وضعیت قبلی برای بازگرداندن
+   اطلاعات در صورت خطای ذخیره‌سازی
+  */
+
+  const previous={};
+
+  entries.forEach(([key])=>{
+
+   previous[key]=localStorage.getItem(key);
+
+  });
+
+  try{
+
+   entries.forEach(([key,value])=>{
+
+    localStorage.setItem(
+
+     key,
+
+     JSON.stringify(value)
+
+    );
+
+   });
+
+  }catch(error){
+
+   entries.forEach(([key])=>{
+
+    if(previous[key]===null){
+
+     localStorage.removeItem(key);
+
+    }else{
+
+     localStorage.setItem(
+
+      key,
+
+      previous[key]
+
+     );
+
+    }
+
+   });
+
+   throw error;
+
+  }
+
+  language=readStorage(
+
+   KEYS.language,
+
+   "en"
+
+  );
+
+  theme=readStorage(
+
+   KEYS.theme,
+
+   "light"
+
+  );
+
+  profile=readStorage(
+
+   KEYS.profile,
+
+   {name:DEFAULT_NAME}
+
+  );
+
+  applyTheme(theme);
+
+  applyLanguage(language);
+
+  renderProfile();
+
+  updateStorageInfo();
+
+  showToast(t("importSuccess"));
+
+ }catch(error){
+
+  showToast(t("importError"));
+
+ }finally{
+
+  event.target.value="";
+
+ }
+
+});
+
+/* ===================================
+   11. RESET PROJECT DATA
+=================================== */
+
+$("resetBtn").addEventListener("click",()=>{
+
+ if(!window.confirm(t("confirmReset"))){
+
+  return;
+
+ }
+
+ DATA_KEYS.forEach(key=>{
+
+  removeStorage(key);
+
+ });
+
+ language="en";
+
+ theme="light";
+
+ profile={name:DEFAULT_NAME};
+
+ applyTheme(theme);
+
+ applyLanguage(language);
+
+ renderProfile();
+
+ updateStorageInfo();
+
+ showToast(t("resetSuccess"));
+
+});
+
+/* ===================================
+   12. MOBILE NAVIGATION
+=================================== */
+
+const sidebar=$("sidebar");
+
+const overlay=$("overlay");
+
+function closeMenu(){
+
+ sidebar.classList.remove("open");
+
+ overlay.classList.remove("open");
+
+}
+
+$("menuBtn").addEventListener("click",()=>{
+
+ sidebar.classList.toggle("open");
+
+ overlay.classList.toggle("open");
+
+});
+
+overlay.addEventListener("click",closeMenu);
+
+document.querySelectorAll(".nav a")
+
+ .forEach(link=>{
+
+  link.addEventListener("click",closeMenu);
+
+ });
+
+/* ===================================
+   13. NOTIFICATIONS
+=================================== */
+
+function showToast(message){
+
+ const toast=$("toast");
+
+ toast.textContent=message;
+
+ toast.classList.add("show");
+
+ clearTimeout(toastTimer);
+
+ toastTimer=setTimeout(()=>{
+
+  toast.classList.remove("show");
+
+ },2700);
+
+}
+
+/* ===================================
+   14. INITIALIZE APPLICATION
+=================================== */
+
+$("year").textContent=
+
+ new Date().getFullYear();
+
+applyTheme(theme);
+
+applyLanguage(language);
+
+renderProfile();
+
+updateStorageInfo();
+
+</script>
+
+</body>
+
+</html>

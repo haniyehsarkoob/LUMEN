@@ -1,0 +1,2046 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Journal | LUMEN</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+ --bg:#f7f2ea;
+ --sidebar:#efe5d9;
+ --card:#fffcf8;
+ --soft:#ebdad1;
+ --primary:#59283d;
+ --accent:#8e5363;
+ --rose:#c88f96;
+ --text:#38282c;
+ --muted:#8b7775;
+ --border:#e8d6c8;
+ --shadow:0 12px 35px rgba(89,40,61,.07);
+}
+
+body.dark{
+ --bg:#211b22;
+ --sidebar:#292029;
+ --card:#302630;
+ --soft:#3b2b35;
+ --primary:#edb9c9;
+ --accent:#d59aab;
+ --rose:#bc7e94;
+ --text:#f7e9eb;
+ --muted:#bca5ac;
+ --border:#493743;
+ --shadow:0 12px 35px rgba(0,0,0,.18);
+}
+
+*{
+ box-sizing:border-box;
+ margin:0;
+ padding:0;
+}
+
+body{
+ background:var(--bg);
+ color:var(--text);
+ font-family:"DM Sans",sans-serif;
+ transition:background .35s,color .35s;
+}
+
+html[lang="fa"] body{
+ font-family:Vazirmatn,sans-serif;
+}
+
+button,input,textarea,select{
+ font:inherit;
+}
+
+button{
+ cursor:pointer;
+}
+
+a{
+ color:inherit;
+ text-decoration:none;
+}
+
+.sidebar{
+ position:fixed;
+ inset-inline-start:0;
+ top:0;
+ width:240px;
+ height:100vh;
+ background:var(--sidebar);
+ padding:30px 18px;
+ display:flex;
+ flex-direction:column;
+ z-index:20;
+ transition:background .35s;
+}
+
+.brand{
+ color:var(--primary);
+ font-family:Georgia,serif;
+ font-size:29px;
+ letter-spacing:4px;
+ margin:0 10px 5px;
+}
+
+.brand span{
+ color:var(--rose);
+}
+
+.brand-sub{
+ font-size:9px;
+ letter-spacing:2px;
+ color:var(--muted);
+ margin:0 10px 45px;
+}
+
+.nav{
+ display:flex;
+ flex-direction:column;
+ gap:8px;
+}
+
+.nav a{
+ padding:13px 15px;
+ border-radius:12px;
+ color:var(--muted);
+ font-size:14px;
+ transition:.25s;
+}
+
+.nav a:hover{
+ background:var(--soft);
+ color:var(--primary);
+ transform:translateX(4px);
+}
+
+.nav a.active{
+ background:var(--primary);
+ color:var(--card);
+ box-shadow:var(--shadow);
+}
+
+.profile{
+ margin-top:auto;
+ display:flex;
+ align-items:center;
+ gap:12px;
+ padding:12px 6px;
+}
+
+.profile-icon{
+ width:42px;
+ height:42px;
+ border-radius:50%;
+ display:grid;
+ place-items:center;
+ background:var(--soft);
+ color:var(--primary);
+ font-family:Georgia;
+ font-size:23px;
+ transition:.5s;
+}
+
+.profile:hover .profile-icon{
+ transform:rotate(360deg) scale(1.1);
+}
+
+.profile strong{
+ font-size:12px;
+ display:block;
+}
+
+.profile small{
+ color:var(--muted);
+ font-size:9px;
+}
+
+.main{
+ margin-inline-start:240px;
+ padding:36px 4%;
+ max-width:1800px;
+}
+
+.topbar{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:15px;
+ margin-bottom:45px;
+}
+
+.breadcrumb{
+ font-size:13px;
+ color:var(--muted);
+}
+
+.breadcrumb b{
+ color:var(--primary);
+}
+
+.controls{
+ display:flex;
+ gap:10px;
+ align-items:center;
+ flex-wrap:wrap;
+}
+
+.control{
+ background:var(--card);
+ border:1px solid var(--border);
+ color:var(--primary);
+ padding:9px 13px;
+ border-radius:30px;
+ outline:none;
+ transition:.25s;
+}
+
+.control:hover{
+ border-color:var(--rose);
+ transform:translateY(-2px);
+}
+
+.menu-btn{
+ display:none;
+}
+
+.hero{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ position:relative;
+ overflow:hidden;
+ background:var(--soft);
+ padding:38px;
+ border-radius:24px;
+ min-height:235px;
+ margin-bottom:24px;
+}
+
+.hero-content{
+ position:relative;
+ z-index:2;
+ max-width:620px;
+}
+
+.eyebrow{
+ font-size:10px;
+ color:var(--accent);
+ letter-spacing:3px;
+ margin-bottom:12px;
+}
+
+h1,h2,h3{
+ font-family:"Playfair Display",Georgia,serif;
+ font-weight:500;
+ color:var(--primary);
+}
+
+html[lang="fa"] h1,
+html[lang="fa"] h2,
+html[lang="fa"] h3{
+ font-family:Vazirmatn,sans-serif;
+}
+
+h1{
+ font-size:clamp(35px,5vw,62px);
+ line-height:1.15;
+ margin-bottom:12px;
+}
+
+.hero p{
+ color:var(--muted);
+ font-size:15px;
+ line-height:1.9;
+}
+
+.hero-art{
+ position:absolute;
+ inset-inline-end:30px;
+ top:20px;
+ width:230px;
+ height:230px;
+ opacity:.7;
+ pointer-events:none;
+}
+
+.orbit{
+ position:absolute;
+ inset:20px;
+ border:1px solid var(--rose);
+ border-radius:50%;
+ animation:orbit 15s linear infinite;
+}
+
+.orbit:nth-child(2){
+ inset:45px 10px;
+ transform:rotate(55deg);
+ animation-duration:19s;
+ animation-direction:reverse;
+}
+
+.orbit:nth-child(3){
+ inset:10px 55px;
+ transform:rotate(-30deg);
+ animation-duration:22s;
+}
+
+.art-center{
+ position:absolute;
+ inset:0;
+ display:grid;
+ place-items:center;
+ font-family:Georgia;
+ color:var(--rose);
+ font-size:65px;
+ opacity:.65;
+}
+
+.art-dot{
+ position:absolute;
+ width:13px;
+ height:13px;
+ background:var(--rose);
+ border-radius:50%;
+ top:30px;
+ left:65px;
+ box-shadow:0 0 25px var(--rose);
+}
+
+@keyframes orbit{
+ to{transform:rotate(360deg)}
+}
+
+.stats{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:16px;
+ margin-bottom:25px;
+}
+
+.stat{
+ background:var(--card);
+ border:1px solid var(--border);
+ border-radius:18px;
+ padding:21px;
+ transition:.3s;
+}
+
+.stat:hover{
+ transform:translateY(-5px);
+ box-shadow:var(--shadow);
+ border-color:var(--rose);
+}
+
+.stat small{
+ color:var(--muted);
+ font-size:12px;
+}
+
+.stat strong{
+ display:block;
+ font-family:Georgia;
+ color:var(--primary);
+ font-size:32px;
+ margin-top:10px;
+}
+
+.panel{
+ background:var(--card);
+ border:1px solid var(--border);
+ border-radius:22px;
+ padding:24px;
+ box-shadow:var(--shadow);
+}
+
+.mood-panel{
+ margin-bottom:24px;
+}
+
+.panel-heading{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ margin-bottom:18px;
+}
+
+.panel-heading h2{
+ font-size:25px;
+}
+
+.panel-heading p{
+ color:var(--muted);
+ font-size:13px;
+ margin-top:5px;
+}
+
+.moods{
+ display:grid;
+ grid-template-columns:repeat(5,1fr);
+ gap:12px;
+}
+
+.mood-btn{
+ background:var(--bg);
+ border:1px solid var(--border);
+ color:var(--muted);
+ padding:16px 8px;
+ border-radius:15px;
+ transition:.25s;
+}
+
+.mood-btn .symbol{
+ display:block;
+ font-size:26px;
+ margin-bottom:8px;
+ color:var(--accent);
+}
+
+.mood-btn:hover{
+ transform:translateY(-4px);
+ border-color:var(--rose);
+ color:var(--primary);
+}
+
+.mood-btn.selected{
+ background:var(--primary);
+ color:var(--card);
+ border-color:var(--primary);
+}
+
+.mood-btn.selected .symbol{
+ color:var(--card);
+}
+
+.workspace{
+ display:grid;
+ grid-template-columns:minmax(0,1.65fr) minmax(280px,1fr);
+ gap:24px;
+ align-items:start;
+}
+
+.editor-top{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:20px;
+}
+
+.editor-top h2{
+ font-size:30px;
+}
+
+.date-input{
+ max-width:165px;
+}
+
+.field{
+ width:100%;
+ padding:13px 15px;
+ background:var(--bg);
+ color:var(--text);
+ border:1px solid var(--border);
+ border-radius:12px;
+ outline:none;
+ transition:.25s;
+}
+
+.field:focus{
+ border-color:var(--rose);
+ box-shadow:0 0 0 3px rgba(200,143,150,.15);
+}
+
+.title-input{
+ font-family:Georgia;
+ font-size:23px;
+ margin-bottom:15px;
+}
+
+.journal-text{
+ resize:vertical;
+ min-height:320px;
+ line-height:2;
+ font-size:15px;
+}
+
+.editor-footer{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:15px;
+ margin-top:15px;
+ flex-wrap:wrap;
+}
+
+.editor-info{
+ display:flex;
+ flex-wrap:wrap;
+ gap:12px;
+ color:var(--muted);
+ font-size:11px;
+}
+
+.actions{
+ display:flex;
+ gap:8px;
+ flex-wrap:wrap;
+}
+
+.btn{
+ border:1px solid var(--border);
+ padding:11px 17px;
+ border-radius:10px;
+ transition:.25s;
+ background:var(--bg);
+ color:var(--primary);
+}
+
+.btn:hover{
+ transform:translateY(-2px);
+ border-color:var(--rose);
+}
+
+.btn.primary{
+ background:var(--primary);
+ border-color:var(--primary);
+ color:var(--card);
+}
+
+.btn.danger{
+ color:#bd5264;
+}
+
+.history-tools{
+ display:grid;
+ gap:10px;
+ margin-bottom:18px;
+}
+
+.entries{
+ display:grid;
+ gap:12px;
+ max-height:610px;
+ overflow:auto;
+ padding:3px;
+}
+
+.entry{
+ border:1px solid var(--border);
+ border-radius:14px;
+ padding:16px;
+ background:var(--bg);
+ transition:.25s;
+ animation:appear .35s ease both;
+}
+
+.entry:hover{
+ border-color:var(--rose);
+ transform:translateY(-3px);
+}
+
+.entry-top{
+ display:flex;
+ justify-content:space-between;
+ align-items:flex-start;
+ gap:10px;
+}
+
+.entry h3{
+ font-size:19px;
+ overflow-wrap:anywhere;
+}
+
+.entry-mood{
+ background:var(--soft);
+ color:var(--accent);
+ border-radius:20px;
+ padding:5px 9px;
+ font-size:11px;
+ white-space:nowrap;
+}
+
+.entry-date{
+ color:var(--muted);
+ font-size:11px;
+ margin:8px 0;
+}
+
+.entry-preview{
+ font-size:13px;
+ color:var(--muted);
+ line-height:1.8;
+ overflow-wrap:anywhere;
+ white-space:pre-wrap;
+}
+
+.entry-actions{
+ display:flex;
+ gap:8px;
+ margin-top:13px;
+}
+
+.entry-actions button{
+ border:0;
+ background:var(--card);
+ color:var(--accent);
+ padding:7px 10px;
+ border-radius:8px;
+ font-size:11px;
+}
+
+.entry-actions button:hover{
+ color:var(--primary);
+}
+
+.empty{
+ text-align:center;
+ padding:40px 10px;
+ color:var(--muted);
+ line-height:1.8;
+}
+
+.empty-icon{
+ font-size:35px;
+ color:var(--rose);
+ margin-bottom:12px;
+}
+
+.quote{
+ text-align:center;
+ margin:25px 0;
+ padding:40px 25px;
+ border-radius:22px;
+ background:var(--soft);
+ position:relative;
+ overflow:hidden;
+}
+
+.quote-mark{
+ font-family:Georgia;
+ font-size:90px;
+ position:absolute;
+ opacity:.12;
+ top:-10px;
+ inset-inline-start:20px;
+ color:var(--accent);
+}
+
+.quote p{
+ font-family:Georgia;
+ color:var(--primary);
+ font-size:23px;
+ line-height:1.7;
+ position:relative;
+}
+
+.quote small{
+ display:block;
+ margin-top:12px;
+ color:var(--muted);
+}
+
+.footer{
+ display:flex;
+ justify-content:space-between;
+ flex-wrap:wrap;
+ gap:10px;
+ color:var(--muted);
+ font-size:12px;
+ padding:15px 3px 30px;
+}
+
+.toast{
+ position:fixed;
+ bottom:25px;
+ inset-inline-end:25px;
+ background:var(--primary);
+ color:var(--card);
+ padding:14px 22px;
+ border-radius:12px;
+ z-index:100;
+ box-shadow:var(--shadow);
+ opacity:0;
+ transform:translateY(15px);
+ pointer-events:none;
+ transition:.3s;
+}
+
+.toast.show{
+ opacity:1;
+ transform:translateY(0);
+}
+
+.overlay{
+ display:none;
+ position:fixed;
+ inset:0;
+ background:rgba(20,10,16,.5);
+ z-index:19;
+}
+
+@keyframes appear{
+ from{opacity:0;transform:translateY(12px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+@media(max-width:1100px){
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .workspace{grid-template-columns:1fr}
+}
+
+@media(max-width:800px){
+ .sidebar{
+  transform:translateX(-100%);
+  transition:transform .35s;
+ }
+ html[dir="rtl"] .sidebar{
+  transform:translateX(100%);
+ }
+ .sidebar.open{
+  transform:translateX(0);
+ }
+ .overlay.open{display:block}
+ .main{
+  margin-inline-start:0;
+  padding:22px 4%;
+ }
+ .menu-btn{display:block}
+ .topbar{margin-bottom:25px}
+ .hero{padding:26px}
+ .hero-art{opacity:.3}
+}
+
+@media(max-width:500px){
+ .stats{gap:10px}
+ .stat{padding:15px}
+ .stat strong{font-size:26px}
+ .panel{padding:17px}
+ .moods{gap:5px}
+ .mood-btn{font-size:10px;padding:12px 3px}
+ .mood-btn .symbol{font-size:20px}
+ .editor-top{flex-wrap:wrap;gap:12px}
+ .controls{gap:5px}
+ .control{padding:8px}
+ .hero-art{display:none}
+}
+
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+  animation-duration:.01ms!important;
+  transition-duration:.01ms!important;
+ }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="overlay" id="overlay"></div>
+
+<aside class="sidebar" id="sidebar">
+
+<a href="index.html" class="brand">LUMEN<span>.</span></a>
+<div class="brand-sub">DESIGNED TO GROW</div>
+
+<nav class="nav">
+
+<a href="overview.html">⌂　<span data-i18n="overview"></span></a>
+
+<a href="tasks.html">✓　<span data-i18n="tasks"></span></a>
+
+<a href="planner.html">▦　<span data-i18n="planner"></span></a>
+
+<a href="focus.html">◷　<span data-i18n="focus"></span></a>
+
+<a href="goals.html">◎　<span data-i18n="goals"></span></a>
+
+<a href="insights.html">▥　<span data-i18n="insights"></span></a>
+
+<a href="journal.html" class="active">✎　<span data-i18n="journal"></span></a>
+
+<a href="settings.html">⚙　<span data-i18n="settings"></span></a>
+
+</nav>
+
+<div class="profile">
+
+<div class="profile-icon">H</div>
+
+<div>
+<strong>Haniyeh Sarkoob</strong>
+<small data-i18n="creator"></small>
+</div>
+
+</div>
+
+</aside>
+
+<main class="main">
+
+<header class="topbar">
+
+<div style="display:flex;align-items:center;gap:10px">
+
+<button class="control menu-btn" id="menuBtn">☰</button>
+
+<div class="breadcrumb">
+LUMEN / <b data-i18n="journal"></b>
+</div>
+
+</div>
+
+<div class="controls">
+
+<select id="languageSelect" class="control" aria-label="Language">
+<option value="en">English</option>
+<option value="fa">فارسی</option>
+<option value="ko">한국어</option>
+</select>
+
+<button class="control" id="themeBtn" aria-label="Theme">
+☾
+</button>
+
+</div>
+
+</header>
+
+<section class="hero">
+
+<div class="hero-content">
+
+<div class="eyebrow" data-i18n="eyebrow"></div>
+
+<h1 data-i18n="heroTitle"></h1>
+
+<p data-i18n="heroDesc"></p>
+
+</div>
+
+<div class="hero-art">
+
+<div class="orbit"></div>
+<div class="orbit"></div>
+<div class="orbit"></div>
+<div class="art-center">✧</div>
+<div class="art-dot"></div>
+
+</div>
+
+</section>
+
+<section class="stats">
+
+<div class="stat">
+<small data-i18n="totalEntries"></small>
+<strong id="totalEntries">0</strong>
+</div>
+
+<div class="stat">
+<small data-i18n="thisMonth"></small>
+<strong id="monthEntries">0</strong>
+</div>
+
+<div class="stat">
+<small data-i18n="totalWords"></small>
+<strong id="totalWords">0</strong>
+</div>
+
+<div class="stat">
+<small data-i18n="commonMood"></small>
+<strong id="commonMood">—</strong>
+</div>
+
+</section>
+
+<section class="panel mood-panel">
+
+<div class="panel-heading">
+
+<div>
+<h2 data-i18n="moodTitle"></h2>
+<p data-i18n="moodDesc"></p>
+</div>
+
+</div>
+
+<div class="moods">
+
+<button class="mood-btn" data-mood="peaceful">
+<span class="symbol">☁</span>
+<span data-i18n="peaceful"></span>
+</button>
+
+<button class="mood-btn" data-mood="happy">
+<span class="symbol">☼</span>
+<span data-i18n="happy"></span>
+</button>
+
+<button class="mood-btn" data-mood="motivated">
+<span class="symbol">✦</span>
+<span data-i18n="motivated"></span>
+</button>
+
+<button class="mood-btn" data-mood="tired">
+<span class="symbol">☾</span>
+<span data-i18n="tired"></span>
+</button>
+
+<button class="mood-btn" data-mood="anxious">
+<span class="symbol">〰</span>
+<span data-i18n="anxious"></span>
+</button>
+
+</div>
+
+</section>
+
+<section class="workspace">
+
+<div class="panel editor">
+
+<div class="editor-top">
+
+<h2 id="editorHeading" data-i18n="dearDiary"></h2>
+
+<input type="date" id="entryDate" class="field date-input">
+
+</div>
+
+<input
+type="text"
+id="entryTitle"
+class="field title-input"
+maxlength="120"
+data-placeholder="titlePlaceholder"
+>
+
+<textarea
+id="entryText"
+class="field journal-text"
+data-placeholder="textPlaceholder"
+></textarea>
+
+<div class="editor-footer">
+
+<div class="editor-info">
+
+<span id="wordCount">0</span>
+<span data-i18n="words"></span>
+<span id="draftStatus"></span>
+
+</div>
+
+<div class="actions">
+
+<button class="btn" id="newBtn" data-i18n="newEntry"></button>
+
+<button class="btn primary" id="saveBtn" data-i18n="saveEntry"></button>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="panel history">
+
+<div class="panel-heading">
+
+<div>
+<h2 data-i18n="historyTitle"></h2>
+<p data-i18n="historyDesc"></p>
+</div>
+
+</div>
+
+<div class="history-tools">
+
+<input
+type="search"
+id="searchInput"
+class="field"
+data-placeholder="searchPlaceholder"
+>
+
+<select id="moodFilter" class="field">
+
+<option value="all" data-i18n="allMoods"></option>
+<option value="peaceful" data-i18n="peaceful"></option>
+<option value="happy" data-i18n="happy"></option>
+<option value="motivated" data-i18n="motivated"></option>
+<option value="tired" data-i18n="tired"></option>
+<option value="anxious" data-i18n="anxious"></option>
+
+</select>
+
+</div>
+
+<div id="entriesList" class="entries"></div>
+
+</div>
+
+</section>
+
+<section class="quote">
+
+<div class="quote-mark">“</div>
+
+<p data-i18n="quote"></p>
+
+<small>LUMEN — Designed to grow.</small>
+
+</section>
+
+<footer class="footer">
+
+<span>© <span id="year"></span> LUMEN</span>
+
+<span>Designed & developed by Haniyeh Sarkoob</span>
+
+</footer>
+
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+
+"use strict";
+
+/* =========================
+   TRANSLATIONS
+========================= */
+
+const translations = {
+
+en:{
+ overview:"Overview",
+ tasks:"Tasks",
+ planner:"Planner",
+ focus:"Focus",
+ goals:"Goals",
+ insights:"Insights",
+ journal:"Journal",
+ settings:"Settings",
+ creator:"Designed with intention",
+
+ eyebrow:"A MOMENT FOR YOURSELF",
+ heroTitle:"Thoughts in bloom.",
+ heroDesc:"A quiet place for everything on your mind. Reflect on your journey, celebrate your growth and make space for your feelings.",
+
+ totalEntries:"Total memories",
+ thisMonth:"This month",
+ totalWords:"Words written",
+ commonMood:"Common mood",
+
+ moodTitle:"How are you feeling today?",
+ moodDesc:"Choose the feeling closest to your current mood.",
+
+ peaceful:"Peaceful",
+ happy:"Happy",
+ motivated:"Motivated",
+ tired:"Tired",
+ anxious:"Anxious",
+
+ dearDiary:"Dear diary,",
+ editEntry:"Edit your memory",
+
+ titlePlaceholder:"Give today a title...",
+ textPlaceholder:"Write freely. You don't need to have everything figured out.",
+
+ words:"words",
+ newEntry:"New",
+ saveEntry:"Save memory",
+ updateEntry:"Update memory",
+
+ historyTitle:"Past reflections",
+ historyDesc:"Every version of you deserves to be remembered.",
+
+ searchPlaceholder:"Search memories...",
+ allMoods:"All feelings",
+
+ edit:"Edit",
+ delete:"Delete",
+
+ emptyTitle:"Your story begins here.",
+ emptyDesc:"Your first memory is waiting to be written.",
+
+ noResults:"No matching memories found.",
+
+ quote:"Even the smallest steps are part of a beautiful journey.",
+
+ saved:"Memory saved successfully.",
+ updated:"Memory updated successfully.",
+ deleted:"Memory deleted.",
+ draftSaved:"Draft saved",
+ required:"Please write something before saving.",
+ confirmDelete:"Delete this memory permanently?",
+ storageError:"Storage is unavailable or full."
+},
+
+fa:{
+ overview:"نمای کلی",
+ tasks:"کارها",
+ planner:"برنامه‌ریزی",
+ focus:"تمرکز",
+ goals:"اهداف",
+ insights:"تحلیل پیشرفت",
+ journal:"دفتر خاطرات",
+ settings:"تنظیمات",
+ creator:"طراحی‌شده با هدف",
+
+ eyebrow:"لحظه‌ای برای خودت",
+ heroTitle:"شکوفه‌های افکار.",
+ heroDesc:"فضایی آرام برای هر چیزی که در ذهنته. مسیرت رو مرور کن، رشد خودت رو ببین و به احساساتت فرصت بده.",
+
+ totalEntries:"تعداد خاطرات",
+ thisMonth:"این ماه",
+ totalWords:"کلمات نوشته‌شده",
+ commonMood:"احساس غالب",
+
+ moodTitle:"امروز چه احساسی داری؟",
+ moodDesc:"احساسی رو انتخاب کن که به حالت نزدیک‌تره.",
+
+ peaceful:"آرام",
+ happy:"خوشحال",
+ motivated:"باانگیزه",
+ tired:"خسته",
+ anxious:"مضطرب",
+
+ dearDiary:"دفتر عزیزم،",
+ editEntry:"ویرایش خاطره",
+
+ titlePlaceholder:"برای امروز یک عنوان بنویس...",
+ textPlaceholder:"آزادانه بنویس. لازم نیست جواب همه چیز رو بدونی.",
+
+ words:"کلمه",
+ newEntry:"جدید",
+ saveEntry:"ذخیره خاطره",
+ updateEntry:"به‌روزرسانی",
+
+ historyTitle:"خاطرات گذشته",
+ historyDesc:"تمام نسخه‌های گذشته تو ارزش به یاد آوردن دارن.",
+
+ searchPlaceholder:"جست‌وجوی خاطرات...",
+ allMoods:"همه احساسات",
+
+ edit:"ویرایش",
+ delete:"حذف",
+
+ emptyTitle:"داستان تو از اینجا شروع می‌شه.",
+ emptyDesc:"اولین خاطره‌ات منتظر نوشته شدنه.",
+
+ noResults:"خاطره‌ای با این مشخصات پیدا نشد.",
+
+ quote:"حتی کوچک‌ترین قدم‌ها هم بخشی از یک مسیر زیبا هستن.",
+
+ saved:"خاطره با موفقیت ذخیره شد.",
+ updated:"خاطره به‌روزرسانی شد.",
+ deleted:"خاطره حذف شد.",
+ draftSaved:"پیش‌نویس ذخیره شد",
+ required:"قبل از ذخیره چیزی بنویس.",
+ confirmDelete:"این خاطره برای همیشه حذف بشه؟",
+ storageError:"فضای ذخیره‌سازی در دسترس نیست یا پر شده."
+},
+
+ko:{
+ overview:"개요",
+ tasks:"할 일",
+ planner:"플래너",
+ focus:"집중",
+ goals:"목표",
+ insights:"성장 분석",
+ journal:"다이어리",
+ settings:"설정",
+ creator:"의도를 담은 디자인",
+
+ eyebrow:"나만을 위한 시간",
+ heroTitle:"생각이 피어나는 순간.",
+ heroDesc:"마음속 모든 이야기를 위한 조용한 공간. 나의 여정을 돌아보고 성장과 감정을 소중히 여기세요.",
+
+ totalEntries:"전체 기록",
+ thisMonth:"이번 달",
+ totalWords:"작성한 단어",
+ commonMood:"자주 느끼는 감정",
+
+ moodTitle:"오늘 기분은 어때요?",
+ moodDesc:"지금의 기분에 가장 가까운 감정을 선택하세요.",
+
+ peaceful:"평온함",
+ happy:"행복함",
+ motivated:"의욕적",
+ tired:"피곤함",
+ anxious:"불안함",
+
+ dearDiary:"나의 일기에게,",
+ editEntry:"기록 수정하기",
+
+ titlePlaceholder:"오늘의 제목을 적어 보세요...",
+ textPlaceholder:"자유롭게 적어 보세요. 모든 답을 알 필요는 없어요.",
+
+ words:"단어",
+ newEntry:"새 기록",
+ saveEntry:"기록 저장",
+ updateEntry:"기록 수정",
+
+ historyTitle:"지난 기록",
+ historyDesc:"지나온 모든 모습은 기억할 가치가 있어요.",
+
+ searchPlaceholder:"기록 검색...",
+ allMoods:"모든 감정",
+
+ edit:"수정",
+ delete:"삭제",
+
+ emptyTitle:"당신의 이야기는 여기서 시작돼요.",
+ emptyDesc:"첫 번째 기록이 당신을 기다리고 있어요.",
+
+ noResults:"일치하는 기록이 없어요.",
+
+ quote:"아주 작은 걸음도 아름다운 여정의 일부예요.",
+
+ saved:"기록이 저장되었어요.",
+ updated:"기록이 수정되었어요.",
+ deleted:"기록이 삭제되었어요.",
+ draftSaved:"임시 저장됨",
+ required:"저장하기 전에 내용을 작성해 주세요.",
+ confirmDelete:"이 기록을 영구적으로 삭제할까요?",
+ storageError:"저장 공간을 사용할 수 없거나 가득 찼어요."
+}
+
+};
+
+/* =========================
+   LOCAL STORAGE
+========================= */
+
+const KEYS = {
+ entries:"lumen_journal",
+ draft:"lumen_journal_draft",
+ language:"lumen_language",
+ theme:"lumen_theme"
+};
+
+function readStorage(key,fallback){
+ try{
+  const value=localStorage.getItem(key);
+  return value===null ? fallback : JSON.parse(value);
+ }catch(error){
+  return fallback;
+ }
+}
+
+function writeStorage(key,value){
+ try{
+  localStorage.setItem(key,JSON.stringify(value));
+  return true;
+ }catch(error){
+  return false;
+ }
+}
+
+function removeStorage(key){
+ try{
+  localStorage.removeItem(key);
+ }catch(error){}
+}
+
+/* =========================
+   APPLICATION STATE
+========================= */
+
+const storedEntries=readStorage(KEYS.entries,[]);
+
+let entries=Array.isArray(storedEntries)
+ ? storedEntries
+ : [];
+
+let language=readStorage(KEYS.language,"en");
+
+let theme=readStorage(KEYS.theme,"light");
+
+if(!translations[language]) language="en";
+
+let selectedMood="peaceful";
+
+let editingId=null;
+
+let toastTimer=null;
+
+const moodTypes=[
+ "peaceful",
+ "happy",
+ "motivated",
+ "tired",
+ "anxious"
+];
+
+const locales={
+ en:"en-US",
+ fa:"fa-IR",
+ ko:"ko-KR"
+};
+
+function $(id){
+ return document.getElementById(id);
+}
+
+function t(key){
+ return translations[language][key] || key;
+}
+
+function todayISO(){
+ const now=new Date();
+
+ const year=now.getFullYear();
+ const month=String(now.getMonth()+1).padStart(2,"0");
+ const day=String(now.getDate()).padStart(2,"0");
+
+ return `${year}-${month}-${day}`;
+}
+
+function countWords(value){
+ const text=String(value || "").trim();
+ return text ? text.split(/\s+/).length : 0;
+}
+
+function formatDate(value){
+ if(!value) return "—";
+
+ const date=new Date(value+"T12:00:00");
+
+ if(Number.isNaN(date.getTime())) return value;
+
+ return new Intl.DateTimeFormat(
+  locales[language],
+  {
+   year:"numeric",
+   month:"short",
+   day:"numeric"
+  }
+ ).format(date);
+}
+
+function createId(){
+ if(window.crypto && crypto.randomUUID){
+  return crypto.randomUUID();
+ }
+
+ return Date.now().toString(36)+Math.random().toString(36).slice(2);
+}
+
+/* =========================
+   LANGUAGE AND THEME
+========================= */
+
+function applyLanguage(nextLanguage){
+
+ if(!translations[nextLanguage]) return;
+
+ language=nextLanguage;
+
+ document.documentElement.lang=language;
+
+ document.documentElement.dir=
+  language==="fa" ? "rtl" : "ltr";
+
+ $("languageSelect").value=language;
+
+ document.querySelectorAll("[data-i18n]").forEach(element=>{
+
+  const key=element.dataset.i18n;
+
+  element.textContent=t(key);
+
+ });
+
+ document.querySelectorAll("[data-placeholder]").forEach(element=>{
+
+  element.placeholder=t(element.dataset.placeholder);
+
+ });
+
+ $("editorHeading").textContent=
+  editingId ? t("editEntry") : t("dearDiary");
+
+ $("saveBtn").textContent=
+  editingId ? t("updateEntry") : t("saveEntry");
+
+ renderEntries();
+
+ renderStats();
+
+ updateWordCount();
+
+ updateDraftLabel();
+}
+
+function applyTheme(nextTheme){
+
+ theme=nextTheme==="dark" ? "dark" : "light";
+
+ document.body.classList.toggle(
+  "dark",
+  theme==="dark"
+ );
+
+ $("themeBtn").textContent=
+  theme==="dark" ? "☀" : "☾";
+
+ $("themeBtn").title=
+  theme==="dark" ? "Light mode" : "Dark mode";
+}
+
+$("languageSelect").addEventListener("change",event=>{
+
+ const value=event.target.value;
+
+ if(writeStorage(KEYS.language,value)){
+  applyLanguage(value);
+ }else{
+  showToast(t("storageError"));
+ }
+
+});
+
+$("themeBtn").addEventListener("click",()=>{
+
+ const nextTheme=theme==="dark" ? "light" : "dark";
+
+ if(writeStorage(KEYS.theme,nextTheme)){
+  applyTheme(nextTheme);
+ }else{
+  showToast(t("storageError"));
+ }
+
+});
+
+/* =========================
+   MOOD SELECTION
+========================= */
+
+function selectMood(mood){
+
+ if(!moodTypes.includes(mood)) return;
+
+ selectedMood=mood;
+
+ document.querySelectorAll(".mood-btn").forEach(button=>{
+
+  const active=button.dataset.mood===mood;
+
+  button.classList.toggle("selected",active);
+
+  button.setAttribute("aria-pressed",String(active));
+
+ });
+
+}
+
+document.querySelectorAll(".mood-btn").forEach(button=>{
+
+ button.addEventListener("click",()=>{
+
+  selectMood(button.dataset.mood);
+
+  saveDraft();
+
+ });
+
+});
+
+/* =========================
+   DRAFT AND EDITOR
+========================= */
+
+function getEditorData(){
+
+ return {
+  title:$("entryTitle").value.trim(),
+  text:$("entryText").value.trim(),
+  date:$("entryDate").value || todayISO(),
+  mood:selectedMood
+ };
+
+}
+
+function saveDraft(){
+
+ const draft={
+  ...getEditorData(),
+  editingId
+ };
+
+ const hasContent=
+  draft.title.length>0 || draft.text.length>0;
+
+ if(!hasContent){
+  removeStorage(KEYS.draft);
+  updateDraftLabel(false);
+  return;
+ }
+
+ const success=writeStorage(KEYS.draft,draft);
+
+ updateDraftLabel(success);
+
+}
+
+function updateDraftLabel(saved){
+
+ if(typeof saved==="boolean"){
+  $("draftStatus").dataset.saved=String(saved);
+ }
+
+ $("draftStatus").textContent=
+  $("draftStatus").dataset.saved==="true"
+  ? "· "+t("draftSaved")
+  : "";
+}
+
+function loadDraft(){
+
+ const draft=readStorage(KEYS.draft,null);
+
+ if(!draft || typeof draft!=="object"){
+
+  $("entryDate").value=todayISO();
+
+  selectMood("peaceful");
+
+  return;
+
+ }
+
+ if(
+  draft.editingId &&
+  !entries.some(entry=>entry.id===draft.editingId)
+ ){
+
+  removeStorage(KEYS.draft);
+
+  $("entryDate").value=todayISO();
+
+  selectMood("peaceful");
+
+  return;
+
+ }
+
+ editingId=draft.editingId || null;
+
+ $("entryTitle").value=draft.title || "";
+
+ $("entryText").value=draft.text || "";
+
+ $("entryDate").value=draft.date || todayISO();
+
+ selectMood(draft.mood || "peaceful");
+
+ updateDraftLabel(true);
+
+}
+
+function updateWordCount(){
+
+ $("wordCount").textContent=
+  new Intl.NumberFormat(locales[language])
+  .format(countWords($("entryText").value));
+
+}
+
+["entryTitle","entryText","entryDate"].forEach(id=>{
+
+ $(id).addEventListener("input",()=>{
+
+  updateWordCount();
+
+  saveDraft();
+
+ });
+
+});
+
+$("newBtn").addEventListener("click",()=>{
+
+ const current=getEditorData();
+
+ if(
+  (current.title || current.text) &&
+  !window.confirm(t("confirmDelete"))
+ ){
+  return;
+ }
+
+ resetEditor();
+
+});
+
+function resetEditor(){
+
+ editingId=null;
+
+ $("entryTitle").value="";
+
+ $("entryText").value="";
+
+ $("entryDate").value=todayISO();
+
+ selectMood("peaceful");
+
+ removeStorage(KEYS.draft);
+
+ updateDraftLabel(false);
+
+ updateWordCount();
+
+ $("editorHeading").textContent=t("dearDiary");
+
+ $("saveBtn").textContent=t("saveEntry");
+
+}
+
+/* =========================
+   SAVE JOURNAL ENTRY
+========================= */
+
+$("saveBtn").addEventListener("click",()=>{
+
+ const data=getEditorData();
+
+ if(!data.title && !data.text){
+
+  showToast(t("required"));
+
+  $("entryText").focus();
+
+  return;
+
+ }
+
+ const wasEditing=Boolean(editingId);
+
+ let nextEntries;
+
+ if(wasEditing){
+
+  nextEntries=entries.map(entry=>{
+
+   if(entry.id!==editingId) return entry;
+
+   return {
+    ...entry,
+    ...data,
+    updatedAt:new Date().toISOString()
+   };
+
+  });
+
+ }else{
+
+  nextEntries=[
+
+   {
+    id:createId(),
+    ...data,
+    createdAt:new Date().toISOString()
+   },
+
+   ...entries
+
+  ];
+
+ }
+
+ if(!writeStorage(KEYS.entries,nextEntries)){
+
+  showToast(t("storageError"));
+
+  return;
+
+ }
+
+ entries=nextEntries;
+
+ resetEditor();
+
+ renderEntries();
+
+ renderStats();
+
+ showToast(
+  wasEditing ? t("updated") : t("saved")
+ );
+
+});
+
+/* =========================
+   RENDER ENTRIES
+========================= */
+
+function renderEntries(){
+
+ const container=$("entriesList");
+
+ container.replaceChildren();
+
+ const query=$("searchInput").value
+  .trim()
+  .toLocaleLowerCase();
+
+ const filter=$("moodFilter").value;
+
+ const filtered=[...entries]
+
+ .sort((a,b)=>{
+
+  return String(b.date || "")
+   .localeCompare(String(a.date || ""));
+
+ })
+
+ .filter(entry=>{
+
+  const title=String(entry.title || "");
+
+  const text=String(entry.text || "");
+
+  const searchable=(title+" "+text)
+   .toLocaleLowerCase();
+
+  const matchesSearch=
+   searchable.includes(query);
+
+  const matchesMood=
+   filter==="all" || entry.mood===filter;
+
+  return matchesSearch && matchesMood;
+
+ });
+
+ if(filtered.length===0){
+
+  const empty=document.createElement("div");
+
+  empty.className="empty";
+
+  const icon=document.createElement("div");
+
+  icon.className="empty-icon";
+
+  icon.textContent="✧";
+
+  const heading=document.createElement("strong");
+
+  heading.textContent=
+   query || filter!=="all"
+   ? t("noResults")
+   : t("emptyTitle");
+
+  const description=document.createElement("p");
+
+  description.textContent=
+   query || filter!=="all"
+   ? ""
+   : t("emptyDesc");
+
+  empty.append(icon,heading,description);
+
+  container.append(empty);
+
+  return;
+
+ }
+
+ filtered.forEach(entry=>{
+
+  const card=document.createElement("article");
+
+  card.className="entry";
+
+  const top=document.createElement("div");
+
+  top.className="entry-top";
+
+  const title=document.createElement("h3");
+
+  title.textContent=
+   entry.title || formatDate(entry.date);
+
+  const mood=document.createElement("span");
+
+  mood.className="entry-mood";
+
+  mood.textContent=t(entry.mood || "peaceful");
+
+  top.append(title,mood);
+
+  const date=document.createElement("div");
+
+  date.className="entry-date";
+
+  date.textContent=formatDate(entry.date);
+
+  const preview=document.createElement("div");
+
+  preview.className="entry-preview";
+
+  const text=String(entry.text || "");
+
+  preview.textContent=
+   text.length>140
+   ? text.slice(0,140)+"..."
+   : text;
+
+  const actions=document.createElement("div");
+
+  actions.className="entry-actions";
+
+  const editButton=document.createElement("button");
+
+  editButton.textContent=t("edit");
+
+  editButton.addEventListener("click",()=>{
+
+   editEntry(entry.id);
+
+  });
+
+  const deleteButton=document.createElement("button");
+
+  deleteButton.textContent=t("delete");
+
+  deleteButton.addEventListener("click",()=>{
+
+   deleteEntry(entry.id);
+
+  });
+
+  actions.append(editButton,deleteButton);
+
+  card.append(top,date,preview,actions);
+
+  container.append(card);
+
+ });
+
+}
+
+/* =========================
+   EDIT AND DELETE
+========================= */
+
+function editEntry(id){
+
+ const entry=entries.find(item=>item.id===id);
+
+ if(!entry) return;
+
+ editingId=id;
+
+ $("entryTitle").value=entry.title || "";
+
+ $("entryText").value=entry.text || "";
+
+ $("entryDate").value=entry.date || todayISO();
+
+ selectMood(entry.mood || "peaceful");
+
+ $("editorHeading").textContent=t("editEntry");
+
+ $("saveBtn").textContent=t("updateEntry");
+
+ updateWordCount();
+
+ saveDraft();
+
+ $("entryTitle").focus();
+
+ if(window.innerWidth<1100){
+
+  $("entryTitle").scrollIntoView({
+   behavior:"smooth",
+   block:"center"
+  });
+
+ }
+
+}
+
+function deleteEntry(id){
+
+ if(!window.confirm(t("confirmDelete"))) return;
+
+ const nextEntries=
+  entries.filter(entry=>entry.id!==id);
+
+ if(!writeStorage(KEYS.entries,nextEntries)){
+
+  showToast(t("storageError"));
+
+  return;
+
+ }
+
+ entries=nextEntries;
+
+ if(editingId===id){
+  resetEditor();
+ }
+
+ renderEntries();
+
+ renderStats();
+
+ showToast(t("deleted"));
+
+}
+
+$("searchInput").addEventListener(
+ "input",
+ renderEntries
+);
+
+$("moodFilter").addEventListener(
+ "change",
+ renderEntries
+);
+
+/* =========================
+   STATISTICS
+========================= */
+
+function renderStats(){
+
+ const formatter=
+  new Intl.NumberFormat(locales[language]);
+
+ $("totalEntries").textContent=
+  formatter.format(entries.length);
+
+ const currentMonth=todayISO().slice(0,7);
+
+ const monthly=entries.filter(entry=>
+
+  String(entry.date || "")
+  .startsWith(currentMonth)
+
+ );
+
+ $("monthEntries").textContent=
+  formatter.format(monthly.length);
+
+ const words=entries.reduce((sum,entry)=>{
+
+  return sum+countWords(entry.text);
+
+ },0);
+
+ $("totalWords").textContent=
+  formatter.format(words);
+
+ const counts={};
+
+ entries.forEach(entry=>{
+
+  if(moodTypes.includes(entry.mood)){
+
+   counts[entry.mood]=
+    (counts[entry.mood] || 0)+1;
+
+  }
+
+ });
+
+ const mostCommon=Object.keys(counts)
+
+ .sort((a,b)=>counts[b]-counts[a])[0];
+
+ $("commonMood").textContent=
+  mostCommon ? t(mostCommon) : "—";
+
+}
+
+/* =========================
+   MOBILE MENU
+========================= */
+
+const sidebar=$("sidebar");
+
+const overlay=$("overlay");
+
+function closeMenu(){
+
+ sidebar.classList.remove("open");
+
+ overlay.classList.remove("open");
+
+}
+
+$("menuBtn").addEventListener("click",()=>{
+
+ sidebar.classList.toggle("open");
+
+ overlay.classList.toggle("open");
+
+});
+
+overlay.addEventListener("click",closeMenu);
+
+document.querySelectorAll(".nav a").forEach(link=>{
+
+ link.addEventListener("click",closeMenu);
+
+});
+
+/* =========================
+   NOTIFICATION
+========================= */
+
+function showToast(message){
+
+ const toast=$("toast");
+
+ toast.textContent=message;
+
+ toast.classList.add("show");
+
+ clearTimeout(toastTimer);
+
+ toastTimer=setTimeout(()=>{
+
+  toast.classList.remove("show");
+
+ },2600);
+
+}
+
+/* =========================
+   INITIALIZE
+========================= */
+
+$("year").textContent=new Date().getFullYear();
+
+applyTheme(theme);
+
+loadDraft();
+
+applyLanguage(language);
+
+selectMood(selectedMood);
+
+</script>
+
+</body>
+</html>

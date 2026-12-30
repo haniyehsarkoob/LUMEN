@@ -1,0 +1,4157 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Tasks | LUMEN</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* ===================================
+   01. COLOR PALETTE
+=================================== */
+
+:root{
+
+ --bg:#f8f3ec;
+ --sidebar:#f0e7de;
+ --card:#fffdf9;
+ --soft:#f1dfdc;
+ --accent:#59283d;
+ --hover:#743d53;
+ --rose:#c9949b;
+ --text:#59283d;
+ --muted:#92767a;
+ --border:#eaded6;
+ --white:#fffaf4;
+
+ --shadow:0 12px 35px rgba(89,40,61,.06);
+
+}
+
+html[data-theme="dark"]{
+
+ --bg:#1d151b;
+ --sidebar:#271b23;
+ --card:#30212b;
+ --soft:#412a37;
+ --accent:#d39aa8;
+ --hover:#edb9c3;
+ --rose:#b97b8e;
+ --text:#f4e3df;
+ --muted:#b99da5;
+ --border:#49333f;
+ --white:#291b24;
+
+ --shadow:0 12px 35px rgba(0,0,0,.18);
+
+}
+
+/* ===================================
+   02. RESET
+=================================== */
+
+*{
+
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+
+}
+
+html{
+
+ scroll-behavior:smooth;
+
+}
+
+body{
+
+ min-height:100vh;
+ background:var(--bg);
+ color:var(--text);
+ font-family:'DM Sans',sans-serif;
+ transition:background .35s,color .35s;
+
+}
+
+html[lang="fa"] body{
+
+ font-family:'Vazirmatn',sans-serif;
+
+}
+
+html[lang="ko"] body{
+
+ font-family:'Noto Sans KR',sans-serif;
+
+}
+
+button,
+input,
+select,
+textarea{
+
+ font:inherit;
+
+}
+
+button{
+
+ cursor:pointer;
+
+}
+
+a{
+
+ color:inherit;
+ text-decoration:none;
+
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+a:focus-visible{
+
+ outline:2px solid var(--rose);
+ outline-offset:3px;
+
+}
+
+::selection{
+
+ background:var(--rose);
+ color:white;
+
+}
+
+/* ===================================
+   03. APP LAYOUT
+=================================== */
+
+.app{
+
+ display:grid;
+ grid-template-columns:270px minmax(0,1fr);
+ min-height:100vh;
+
+}
+
+.sidebar{
+
+ position:sticky;
+ top:0;
+ height:100vh;
+ padding:32px 22px;
+ background:var(--sidebar);
+ border-inline-end:1px solid var(--border);
+ display:flex;
+ flex-direction:column;
+ z-index:100;
+ transition:background .35s,transform .4s;
+
+}
+
+.main{
+
+ padding:30px 42px 25px;
+ min-width:0;
+
+}
+
+.container{
+
+ max-width:1400px;
+ margin:auto;
+
+}
+
+/* ===================================
+   04. LUMEN LOGO
+=================================== */
+
+.logo{
+
+ position:relative;
+ display:inline-flex;
+ flex-direction:column;
+ align-items:flex-start;
+ width:max-content;
+ margin:7px 0 52px 7px;
+
+}
+
+.logo-name{
+
+ font-family:'Playfair Display',serif;
+ font-size:35px;
+ font-weight:600;
+ letter-spacing:4px;
+ color:var(--text);
+ transition:.4s;
+
+}
+
+.logo-dot{
+
+ display:inline-block;
+ color:var(--rose);
+ transition:.4s;
+
+}
+
+.logo-tag{
+
+ font-size:8px;
+ letter-spacing:2px;
+ color:var(--muted);
+ margin-top:5px;
+
+}
+
+.logo-hover{
+
+ position:absolute;
+ top:72px;
+ inset-inline-start:0;
+ color:var(--rose);
+ font-size:10px;
+ letter-spacing:2px;
+ white-space:nowrap;
+ opacity:0;
+ transform:translateY(-8px);
+ transition:.35s;
+
+}
+
+.logo:hover .logo-name{
+
+ color:var(--rose);
+ transform:translateY(-5px);
+
+}
+
+.logo:hover .logo-dot{
+
+ transform:scale(1.7);
+
+}
+
+.logo:hover .logo-hover{
+
+ opacity:1;
+ transform:translateY(0);
+
+}
+
+/* ===================================
+   05. NAVIGATION
+=================================== */
+
+.nav-label{
+
+ color:var(--muted);
+ font-size:10px;
+ letter-spacing:2px;
+ margin:0 0 15px 10px;
+ text-transform:uppercase;
+
+}
+
+.nav{
+
+ display:flex;
+ flex-direction:column;
+ gap:7px;
+
+}
+
+.nav-link{
+
+ display:flex;
+ align-items:center;
+ gap:13px;
+ padding:13px 15px;
+ border-radius:12px;
+ color:var(--muted);
+ font-size:14px;
+ font-weight:500;
+ transition:.3s;
+
+}
+
+.nav-link:hover{
+
+ background:var(--soft);
+ color:var(--text);
+ transform:translateX(4px);
+
+}
+
+html[dir="rtl"] .nav-link:hover{
+
+ transform:translateX(-4px);
+
+}
+
+.nav-link.active{
+
+ background:var(--accent);
+ color:var(--white);
+ box-shadow:0 8px 20px rgba(89,40,61,.15);
+
+}
+
+html[data-theme="dark"] .nav-link.active{
+
+ background:#a55d74;
+ color:white;
+
+}
+
+.nav-icon{
+
+ width:22px;
+ font-size:19px;
+ text-align:center;
+ flex-shrink:0;
+
+}
+
+.sidebar-bottom{
+
+ margin-top:auto;
+
+}
+
+.profile{
+
+ border-top:1px solid var(--border);
+ padding:22px 4px 0;
+ display:flex;
+ align-items:center;
+ gap:11px;
+
+}
+
+.avatar{
+
+ width:43px;
+ height:43px;
+ border-radius:50%;
+ background:var(--accent);
+ color:var(--white);
+ display:grid;
+ place-items:center;
+ font-family:'Playfair Display',serif;
+ font-size:21px;
+ flex-shrink:0;
+
+}
+
+html[data-theme="dark"] .avatar{
+
+ background:#a55d74;
+ color:white;
+
+}
+
+.profile strong{
+
+ display:block;
+ font-size:12px;
+
+}
+
+.profile small{
+
+ display:block;
+ color:var(--muted);
+ font-size:10px;
+ margin-top:4px;
+
+}
+
+/* ===================================
+   06. TOP BAR
+=================================== */
+
+.topbar{
+
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:15px;
+ margin-bottom:30px;
+
+}
+
+.top-caption{
+
+ font-size:10px;
+ letter-spacing:2.5px;
+ color:var(--muted);
+ text-transform:uppercase;
+
+}
+
+.top-date{
+
+ font-size:13px;
+ color:var(--muted);
+ margin-top:7px;
+
+}
+
+.top-actions{
+
+ display:flex;
+ align-items:center;
+ gap:10px;
+
+}
+
+.control{
+
+ background:var(--card);
+ color:var(--text);
+ border:1px solid var(--border);
+ border-radius:30px;
+ padding:10px 15px;
+ min-height:40px;
+ font-size:12px;
+ transition:.3s;
+
+}
+
+.control:hover{
+
+ background:var(--soft);
+ border-color:var(--rose);
+ transform:translateY(-2px);
+
+}
+
+.language-control{
+
+ display:flex;
+ gap:6px;
+ align-items:center;
+
+}
+
+.language-control button{
+
+ border:0;
+ background:none;
+ color:var(--muted);
+ padding:4px;
+ font-size:11px;
+
+}
+
+.language-control button.active{
+
+ color:var(--text);
+ font-weight:700;
+
+}
+
+.mobile-toggle{
+
+ display:none;
+
+}
+
+/* ===================================
+   07. PAGE INTRO
+=================================== */
+
+.page-intro{
+
+ display:flex;
+ justify-content:space-between;
+ align-items:flex-end;
+ gap:20px;
+ margin-bottom:28px;
+ animation:rise .65s both;
+
+}
+
+.page-eyebrow{
+
+ color:var(--rose);
+ font-size:10px;
+ letter-spacing:3px;
+ text-transform:uppercase;
+ margin-bottom:12px;
+
+}
+
+.page-title{
+
+ font-family:'Playfair Display',serif;
+ font-size:clamp(42px,6vw,67px);
+ font-weight:500;
+ line-height:1.15;
+
+}
+
+.page-title span{
+
+ color:var(--rose);
+
+}
+
+.page-description{
+
+ color:var(--muted);
+ font-size:15px;
+ margin-top:12px;
+ line-height:1.7;
+
+}
+
+html[lang="fa"] .page-title,
+html[lang="ko"] .page-title{
+
+ font-family:inherit;
+ font-weight:600;
+
+}
+
+.primary-button{
+
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ gap:10px;
+ border:none;
+ border-radius:30px;
+ background:var(--accent);
+ color:var(--white);
+ padding:14px 23px;
+ font-size:14px;
+ font-weight:600;
+ white-space:nowrap;
+ transition:.3s;
+
+}
+
+.primary-button:hover{
+
+ transform:translateY(-4px);
+ box-shadow:0 10px 24px #59283d30;
+
+}
+
+html[data-theme="dark"] .primary-button{
+
+ background:#a55d74;
+ color:white;
+
+}
+
+.plus-icon{
+
+ font-size:22px;
+ line-height:1;
+ transition:.3s;
+
+}
+
+.primary-button:hover .plus-icon{
+
+ transform:rotate(90deg);
+
+}
+
+/* ===================================
+   08. STATISTICS CARDS
+=================================== */
+
+.stats-grid{
+
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:17px;
+
+}
+
+.stat-card{
+
+ position:relative;
+ overflow:hidden;
+ background:var(--card);
+ border:1px solid var(--border);
+ border-radius:22px;
+ padding:22px;
+ min-height:155px;
+ box-shadow:var(--shadow);
+ transition:transform .35s;
+ animation:rise .7s both;
+
+}
+
+.stat-card:hover{
+
+ transform:translateY(-6px);
+
+}
+
+.stat-card:nth-child(2){
+
+ background:var(--soft);
+ animation-delay:.1s;
+
+}
+
+.stat-card:nth-child(3){
+
+ animation-delay:.2s;
+
+}
+
+.stat-card:nth-child(4){
+
+ animation-delay:.3s;
+
+}
+
+.stat-card::after{
+
+ content:"";
+ position:absolute;
+ width:110px;
+ height:110px;
+ border:1px solid var(--rose);
+ border-radius:50%;
+ opacity:.12;
+ inset-inline-end:-45px;
+ bottom:-55px;
+ box-shadow:0 0 0 15px var(--soft),
+            0 0 0 16px var(--rose);
+
+}
+
+.stat-top{
+
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+
+}
+
+.stat-label{
+
+ color:var(--muted);
+ font-size:12px;
+
+}
+
+.stat-icon{
+
+ width:35px;
+ height:35px;
+ display:grid;
+ place-items:center;
+ border-radius:11px;
+ background:var(--soft);
+ color:var(--rose);
+ font-size:19px;
+
+}
+
+.stat-card:nth-child(2) .stat-icon{
+
+ background:var(--card);
+
+}
+
+.stat-value{
+
+ font-family:'Playfair Display',serif;
+ font-size:39px;
+ font-weight:500;
+ margin:12px 0 4px;
+ font-variant-numeric:tabular-nums;
+
+}
+
+.stat-note{
+
+ color:var(--muted);
+ font-size:11px;
+
+}
+
+/* ===================================
+   09. TASK WORKSPACE
+=================================== */
+
+.workspace{
+
+ background:var(--card);
+ border:1px solid var(--border);
+ border-radius:24px;
+ padding:27px;
+ margin-top:25px;
+ box-shadow:var(--shadow);
+ animation:rise .8s both;
+
+}
+
+.workspace-header{
+
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:20px;
+ margin-bottom:24px;
+
+}
+
+.workspace-title{
+
+ font-family:'Playfair Display',serif;
+ font-size:29px;
+ font-weight:500;
+
+}
+
+.workspace-subtitle{
+
+ color:var(--muted);
+ font-size:12px;
+ margin-top:7px;
+
+}
+
+html[lang="fa"] .workspace-title,
+html[lang="ko"] .workspace-title{
+
+ font-family:inherit;
+
+}
+
+.task-count-label{
+
+ background:var(--soft);
+ color:var(--text);
+ border-radius:30px;
+ padding:9px 15px;
+ font-size:12px;
+ white-space:nowrap;
+
+}
+
+/* ===================================
+   10. SEARCH AND FILTERS
+=================================== */
+
+.toolbar{
+
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:15px;
+ margin-bottom:23px;
+
+}
+
+.filters{
+
+ display:flex;
+ flex-wrap:wrap;
+ gap:7px;
+
+}
+
+.filter-button{
+
+ border:none;
+ background:var(--sidebar);
+ color:var(--muted);
+ border-radius:30px;
+ padding:10px 17px;
+ font-size:12px;
+ transition:.3s;
+
+}
+
+.filter-button:hover{
+
+ color:var(--text);
+ background:var(--soft);
+
+}
+
+.filter-button.active{
+
+ background:var(--accent);
+ color:var(--white);
+
+}
+
+html[data-theme="dark"] .filter-button.active{
+
+ background:#a55d74;
+ color:white;
+
+}
+
+.toolbar-right{
+
+ display:flex;
+ flex-wrap:wrap;
+ gap:8px;
+
+}
+
+.search-box{
+
+ display:flex;
+ align-items:center;
+ gap:8px;
+ background:var(--bg);
+ border:1px solid var(--border);
+ border-radius:30px;
+ padding:0 13px;
+ min-height:41px;
+
+}
+
+.search-icon{
+
+ color:var(--rose);
+ font-size:22px;
+
+}
+
+.search-box input{
+
+ border:0;
+ outline:none;
+ background:none;
+ color:var(--text);
+ width:145px;
+ font-size:12px;
+
+}
+
+.search-box input::placeholder{
+
+ color:var(--muted);
+
+}
+
+.sort-select{
+
+ border:1px solid var(--border);
+ border-radius:30px;
+ background:var(--bg);
+ color:var(--text);
+ padding:10px 14px;
+ font-size:12px;
+ outline:none;
+
+}
+
+/* ===================================
+   11. TASK ROWS
+=================================== */
+
+.task-list{
+
+ display:flex;
+ flex-direction:column;
+ gap:7px;
+
+}
+
+.task-row{
+
+ display:flex;
+ align-items:center;
+ gap:15px;
+ padding:16px 13px;
+ border:1px solid transparent;
+ border-bottom-color:var(--border);
+ border-radius:13px;
+ transition:.3s;
+ animation:rise .4s both;
+
+}
+
+.task-row:hover{
+
+ background:var(--bg);
+ border-color:var(--border);
+ transform:translateY(-2px);
+
+}
+
+.task-check{
+
+ appearance:none;
+ width:23px;
+ height:23px;
+ border:1.5px solid var(--rose);
+ border-radius:7px;
+ display:grid;
+ place-items:center;
+ flex-shrink:0;
+ cursor:pointer;
+ transition:.25s;
+
+}
+
+.task-check:checked{
+
+ background:var(--accent);
+ border-color:var(--accent);
+
+}
+
+.task-check:checked::after{
+
+ content:"✓";
+ color:var(--white);
+ font-size:15px;
+
+}
+
+.task-content{
+
+ flex:1;
+ min-width:0;
+
+}
+
+.task-title{
+
+ font-size:15px;
+ font-weight:600;
+ overflow-wrap:anywhere;
+
+}
+
+.task-row.done .task-title{
+
+ color:var(--muted);
+ text-decoration:line-through;
+
+}
+
+.task-description{
+
+ color:var(--muted);
+ font-size:12px;
+ margin-top:5px;
+ line-height:1.5;
+ overflow-wrap:anywhere;
+
+}
+
+.task-meta{
+
+ display:flex;
+ flex-wrap:wrap;
+ gap:6px;
+ margin-top:8px;
+
+}
+
+.meta-tag{
+
+ display:inline-flex;
+ align-items:center;
+ gap:4px;
+ background:var(--soft);
+ color:var(--muted);
+ border-radius:20px;
+ padding:4px 9px;
+ font-size:10px;
+
+}
+
+.task-priority{
+
+ border-radius:30px;
+ padding:7px 13px;
+ font-size:10px;
+ font-weight:600;
+ white-space:nowrap;
+
+}
+
+.priority-high{
+
+ background:#efd9dc;
+ color:#97445a;
+
+}
+
+.priority-medium{
+
+ background:#f1e4d7;
+ color:#926b45;
+
+}
+
+.priority-low{
+
+ background:#e2e8de;
+ color:#657a59;
+
+}
+
+html[data-theme="dark"] .priority-high{
+
+ background:#5a3545;
+ color:#f0b4c3;
+
+}
+
+html[data-theme="dark"] .priority-medium{
+
+ background:#514033;
+ color:#e7c89f;
+
+}
+
+html[data-theme="dark"] .priority-low{
+
+ background:#39433a;
+ color:#b9d1ad;
+
+}
+
+.task-actions{
+
+ display:flex;
+ gap:6px;
+ flex-shrink:0;
+
+}
+
+.icon-button{
+
+ width:34px;
+ height:34px;
+ display:grid;
+ place-items:center;
+ border:0;
+ border-radius:9px;
+ background:transparent;
+ color:var(--muted);
+ font-size:18px;
+ transition:.25s;
+
+}
+
+.icon-button:hover{
+
+ background:var(--soft);
+ color:var(--text);
+ transform:scale(1.12);
+
+}
+
+.delete-button:hover{
+
+ color:#b95768;
+
+}
+
+/* ===================================
+   12. EMPTY STATE
+=================================== */
+
+.empty-state{
+
+ text-align:center;
+ padding:70px 20px;
+
+}
+
+.empty-icon{
+
+ width:85px;
+ height:85px;
+ border-radius:50%;
+ background:var(--soft);
+ color:var(--rose);
+ display:grid;
+ place-items:center;
+ font-family:Georgia,serif;
+ font-size:48px;
+ margin:0 auto 20px;
+ animation:float 4s infinite;
+
+}
+
+.empty-title{
+
+ font-family:'Playfair Display',serif;
+ font-size:25px;
+ font-weight:500;
+
+}
+
+.empty-description{
+
+ color:var(--muted);
+ font-size:13px;
+ margin-top:9px;
+
+}
+
+/* ===================================
+   13. BOTTOM PROGRESS
+=================================== */
+
+.progress-panel{
+
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:22px;
+ margin-top:22px;
+
+}
+
+.progress-card{
+
+ background:var(--soft);
+ border:1px solid var(--border);
+ border-radius:22px;
+ padding:26px;
+ animation:rise .8s both;
+
+}
+
+.progress-card h2{
+
+ font-family:'Playfair Display',serif;
+ font-size:26px;
+ font-weight:500;
+
+}
+
+.progress-card p{
+
+ color:var(--muted);
+ font-size:13px;
+ margin-top:8px;
+ line-height:1.7;
+
+}
+
+.progress-top{
+
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ margin-top:25px;
+ font-size:13px;
+
+}
+
+.progress-track{
+
+ width:100%;
+ height:9px;
+ background:var(--card);
+ border-radius:30px;
+ overflow:hidden;
+ margin-top:12px;
+
+}
+
+.progress-fill{
+
+ width:0;
+ height:100%;
+ background:linear-gradient(90deg,#9b6073,#d19aa3);
+ border-radius:30px;
+ transition:width .6s;
+
+}
+
+.motivation-card{
+
+ background:#59283d;
+ color:#fff5ee;
+ position:relative;
+ overflow:hidden;
+ border-color:#59283d;
+
+}
+
+.motivation-card::after{
+
+ content:"";
+ position:absolute;
+ width:220px;
+ height:220px;
+ border:1px solid #d5a0a945;
+ border-radius:50%;
+ inset-inline-end:-90px;
+ bottom:-120px;
+ box-shadow:0 0 0 25px #d5a0a915,
+            0 0 0 50px #d5a0a915;
+
+}
+
+.motivation-card p{
+
+ color:#e3c9cf;
+
+}
+
+.motivation-tag{
+
+ color:#d5a0ad;
+ font-size:10px;
+ letter-spacing:2px;
+ margin-bottom:13px;
+ text-transform:uppercase;
+
+}
+
+/* ===================================
+   14. MODAL
+=================================== */
+
+.modal-overlay{
+
+ position:fixed;
+ inset:0;
+ z-index:300;
+ background:#1b1018a0;
+ display:grid;
+ place-items:center;
+ padding:18px;
+ opacity:0;
+ visibility:hidden;
+ backdrop-filter:blur(5px);
+ transition:.35s;
+
+}
+
+.modal-overlay.open{
+
+ opacity:1;
+ visibility:visible;
+
+}
+
+.modal{
+
+ width:min(100%,520px);
+ max-height:90vh;
+ overflow:auto;
+ background:var(--card);
+ border:1px solid var(--border);
+ border-radius:25px;
+ padding:30px;
+ box-shadow:0 25px 90px #0004;
+ transform:translateY(20px) scale(.97);
+ transition:.35s;
+
+}
+
+.modal-overlay.open .modal{
+
+ transform:translateY(0) scale(1);
+
+}
+
+.modal-top{
+
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+
+}
+
+.modal-top h2{
+
+ font-family:'Playfair Display',serif;
+ font-size:30px;
+ font-weight:500;
+
+}
+
+html[lang="fa"] .modal-top h2,
+html[lang="ko"] .modal-top h2{
+
+ font-family:inherit;
+
+}
+
+.modal-description{
+
+ color:var(--muted);
+ font-size:13px;
+ margin:8px 0 23px;
+ line-height:1.6;
+
+}
+
+.close-modal{
+
+ border:0;
+ width:38px;
+ height:38px;
+ border-radius:50%;
+ background:var(--soft);
+ color:var(--text);
+ font-size:24px;
+ flex-shrink:0;
+
+}
+
+.form-group{
+
+ margin-bottom:16px;
+
+}
+
+.form-label{
+
+ display:block;
+ color:var(--muted);
+ font-size:13px;
+ margin-bottom:8px;
+
+}
+
+.form-input{
+
+ width:100%;
+ border:1px solid var(--border);
+ border-radius:12px;
+ padding:13px 15px;
+ background:var(--bg);
+ color:var(--text);
+ outline:none;
+
+}
+
+.form-input:focus{
+
+ border-color:var(--rose);
+
+}
+
+textarea.form-input{
+
+ min-height:85px;
+ resize:vertical;
+
+}
+
+.form-grid{
+
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+
+}
+
+.submit-button{
+
+ width:100%;
+ border:0;
+ border-radius:30px;
+ padding:14px;
+ background:var(--accent);
+ color:var(--white);
+ font-weight:600;
+ transition:.3s;
+
+}
+
+.submit-button:hover{
+
+ background:var(--hover);
+
+}
+
+html[data-theme="dark"] .submit-button{
+
+ background:#a55d74;
+ color:white;
+
+}
+
+/* ===================================
+   15. TOAST
+=================================== */
+
+.toast{
+
+ position:fixed;
+ bottom:25px;
+ inset-inline-end:25px;
+ z-index:400;
+ padding:15px 22px;
+ background:var(--accent);
+ color:var(--white);
+ border-radius:14px;
+ box-shadow:var(--shadow);
+ opacity:0;
+ transform:translateY(20px);
+ pointer-events:none;
+ transition:.35s;
+ font-size:13px;
+
+}
+
+.toast.show{
+
+ opacity:1;
+ transform:translateY(0);
+
+}
+
+/* ===================================
+   16. FOOTER
+=================================== */
+
+.footer{
+
+ display:flex;
+ justify-content:space-between;
+ flex-wrap:wrap;
+ gap:12px;
+ padding:27px 2px 0;
+ color:var(--muted);
+ font-size:11px;
+
+}
+
+.footer strong{
+
+ color:var(--text);
+ font-weight:500;
+
+}
+
+/* ===================================
+   17. ANIMATIONS
+=================================== */
+
+@keyframes rise{
+
+ from{
+
+  opacity:0;
+  transform:translateY(20px);
+
+ }
+
+ to{
+
+  opacity:1;
+  transform:translateY(0);
+
+ }
+
+}
+
+@keyframes float{
+
+ 0%,100%{
+
+  transform:translateY(0);
+
+ }
+
+ 50%{
+
+  transform:translateY(-10px);
+
+ }
+
+}
+
+/* ===================================
+   18. RESPONSIVE DESIGN
+=================================== */
+
+@media(max-width:1150px){
+
+ .app{
+
+  grid-template-columns:235px minmax(0,1fr);
+
+ }
+
+ .main{
+
+  padding:25px;
+
+ }
+
+ .stats-grid{
+
+  grid-template-columns:repeat(2,1fr);
+
+ }
+
+}
+
+@media(max-width:850px){
+
+ .toolbar{
+
+  align-items:flex-start;
+  flex-direction:column;
+
+ }
+
+ .toolbar-right{
+
+  width:100%;
+
+ }
+
+ .search-box{
+
+  flex:1;
+
+ }
+
+ .search-box input{
+
+  width:100%;
+
+ }
+
+}
+
+@media(max-width:720px){
+
+ .app{
+
+  display:block;
+
+ }
+
+ .sidebar{
+
+  position:fixed;
+  top:0;
+  left:0;
+  width:270px;
+  transform:translateX(-100%);
+
+ }
+
+ .sidebar.open{
+
+  transform:translateX(0);
+
+ }
+
+ html[dir="rtl"] .sidebar{
+
+  left:auto;
+  right:0;
+  transform:translateX(100%);
+
+ }
+
+ html[dir="rtl"] .sidebar.open{
+
+  transform:translateX(0);
+
+ }
+
+ .mobile-toggle{
+
+  display:grid;
+  place-items:center;
+  width:40px;
+  height:40px;
+  padding:0;
+  font-size:20px;
+
+ }
+
+ .main{
+
+  padding:18px;
+
+ }
+
+ .top-actions{
+
+  gap:5px;
+
+ }
+
+ .control{
+
+  padding:8px 10px;
+
+ }
+
+ .theme-label{
+
+  display:none;
+
+ }
+
+ .page-intro{
+
+  align-items:flex-start;
+  flex-direction:column;
+
+ }
+
+ .page-title{
+
+  font-size:48px;
+
+ }
+
+ .workspace{
+
+  padding:17px;
+
+ }
+
+ .progress-panel{
+
+  grid-template-columns:1fr;
+
+ }
+
+ .task-row{
+
+  gap:9px;
+  padding:14px 7px;
+
+ }
+
+ .task-priority{
+
+  padding:5px 8px;
+  font-size:9px;
+
+ }
+
+ .icon-button{
+
+  width:27px;
+
+ }
+
+}
+
+@media(max-width:420px){
+
+ .stats-grid{
+
+  gap:10px;
+
+ }
+
+ .stat-card{
+
+  padding:14px;
+  min-height:135px;
+
+ }
+
+ .stat-label{
+
+  font-size:10px;
+
+ }
+
+ .stat-value{
+
+  font-size:32px;
+
+ }
+
+ .filter-button{
+
+  padding:8px 11px;
+
+ }
+
+ .workspace-title{
+
+  font-size:23px;
+
+ }
+
+ .task-meta{
+
+  gap:4px;
+
+ }
+
+ .meta-tag{
+
+  font-size:9px;
+
+ }
+
+ .modal{
+
+  padding:22px;
+
+ }
+
+}
+
+@media(prefers-reduced-motion:reduce){
+
+ *,
+ *::before,
+ *::after{
+
+  animation-duration:.01ms!important;
+  transition-duration:.01ms!important;
+
+ }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- =================================
+     SIDEBAR
+================================== -->
+
+<aside class="sidebar" id="sidebar">
+
+<a class="logo" href="index.html">
+
+<span class="logo-name">
+
+LUMEN<span class="logo-dot">.</span>
+
+</span>
+
+<span class="logo-tag">
+
+MAKE TIME FOR WHAT MATTERS
+
+</span>
+
+<span class="logo-hover">
+
+DESIGNED BY HANIYEH SARKOOB
+
+</span>
+
+</a>
+
+<div class="nav-label" data-i18n="workspace">
+
+Workspace
+
+</div>
+
+<nav class="nav">
+
+<a class="nav-link" href="overview.html">
+
+<span class="nav-icon">⌂</span>
+
+<span data-i18n="overview">Overview</span>
+
+</a>
+
+<a class="nav-link active" href="tasks.html">
+
+<span class="nav-icon">☰</span>
+
+<span data-i18n="tasks">My tasks</span>
+
+</a>
+
+<a class="nav-link" href="planner.html">
+
+<span class="nav-icon">▦</span>
+
+<span data-i18n="planner">Planner</span>
+
+</a>
+
+<a class="nav-link" href="focus.html">
+
+<span class="nav-icon">◷</span>
+
+<span data-i18n="focus">Focus room</span>
+
+</a>
+
+<a class="nav-link" href="goals.html">
+
+<span class="nav-icon">◎</span>
+
+<span data-i18n="goals">Goals</span>
+
+</a>
+
+<a class="nav-link" href="insights.html">
+
+<span class="nav-icon">↗</span>
+
+<span data-i18n="insights">Insights</span>
+
+</a>
+
+<a class="nav-link" href="journal.html">
+
+<span class="nav-icon">✎</span>
+
+<span data-i18n="journal">Journal</span>
+
+</a>
+
+<a class="nav-link" href="settings.html">
+
+<span class="nav-icon">⚙</span>
+
+<span data-i18n="settings">Settings</span>
+
+</a>
+
+</nav>
+
+<div class="sidebar-bottom">
+
+<div class="profile">
+
+<div class="avatar">H</div>
+
+<div>
+
+<strong>Haniyeh Sarkoob</strong>
+
+<small data-i18n="creator">
+
+LUMEN creator
+
+</small>
+
+</div>
+
+</div>
+
+</div>
+
+</aside>
+
+<!-- =================================
+     MAIN
+================================== -->
+
+<main class="main">
+
+<div class="container">
+
+<!-- TOP BAR -->
+
+<header class="topbar">
+
+<div>
+
+<div class="top-caption" data-i18n="topCaption">
+
+SMALL STEPS. BIG CHANGES.
+
+</div>
+
+<div class="top-date" id="todayDate"></div>
+
+</div>
+
+<div class="top-actions">
+
+<button class="control mobile-toggle"
+id="menuToggle"
+aria-label="Menu">
+
+☰
+
+</button>
+
+<div class="control language-control">
+
+<button data-lang="en">EN</button>
+
+<button data-lang="fa">FA</button>
+
+<button data-lang="ko">한국어</button>
+
+</div>
+
+<button class="control" id="themeToggle">
+
+<span id="themeIcon">☼</span>
+
+<span class="theme-label" id="themeLabel">
+
+Light
+
+</span>
+
+</button>
+
+</div>
+
+</header>
+
+<!-- PAGE INTRO -->
+
+<section class="page-intro">
+
+<div>
+
+<div class="page-eyebrow" data-i18n="eyebrow">
+
+ORGANIZE YOUR LITTLE UNIVERSE
+
+</div>
+
+<h1 class="page-title">
+
+<span data-i18n="pageTitle">My tasks</span><span>.</span>
+
+</h1>
+
+<p class="page-description"
+data-i18n="pageDescription">
+
+One thing at a time is enough.
+
+</p>
+
+</div>
+
+<button class="primary-button"
+id="addTaskButton">
+
+<span class="plus-icon">+</span>
+
+<span data-i18n="newTask">
+
+Add new task
+
+</span>
+
+</button>
+
+</section>
+
+<!-- =================================
+     STATISTICS
+================================== -->
+
+<section class="stats-grid">
+
+<article class="stat-card">
+
+<div class="stat-top">
+
+<span class="stat-label"
+data-i18n="allTasks">
+
+All tasks
+
+</span>
+
+<span class="stat-icon">☰</span>
+
+</div>
+
+<div class="stat-value" id="totalTasks">
+
+00
+
+</div>
+
+<div class="stat-note"
+data-i18n="allSteps">
+
+All your little steps
+
+</div>
+
+</article>
+
+<article class="stat-card">
+
+<div class="stat-top">
+
+<span class="stat-label"
+data-i18n="completed">
+
+Completed
+
+</span>
+
+<span class="stat-icon">✓</span>
+
+</div>
+
+<div class="stat-value" id="completedTasks">
+
+00
+
+</div>
+
+<div class="stat-note"
+data-i18n="completedNote">
+
+Look how far you've come
+
+</div>
+
+</article>
+
+<article class="stat-card">
+
+<div class="stat-top">
+
+<span class="stat-label"
+data-i18n="inProgress">
+
+In progress
+
+</span>
+
+<span class="stat-icon">◷</span>
+
+</div>
+
+<div class="stat-value" id="pendingTasks">
+
+00
+
+</div>
+
+<div class="stat-note"
+data-i18n="pendingNote">
+
+Still growing
+
+</div>
+
+</article>
+
+<article class="stat-card">
+
+<div class="stat-top">
+
+<span class="stat-label"
+data-i18n="highPriority">
+
+High priority
+
+</span>
+
+<span class="stat-icon">!</span>
+
+</div>
+
+<div class="stat-value" id="priorityTasks">
+
+00
+
+</div>
+
+<div class="stat-note"
+data-i18n="priorityNote">
+
+What needs attention
+
+</div>
+
+</article>
+
+</section>
+
+<!-- =================================
+     TASK WORKSPACE
+================================== -->
+
+<section class="workspace">
+
+<div class="workspace-header">
+
+<div>
+
+<h2 class="workspace-title"
+data-i18n="littleSteps">
+
+Your little steps
+
+</h2>
+
+<p class="workspace-subtitle"
+data-i18n="littleStepsNote">
+
+Progress, not perfection.
+
+</p>
+
+</div>
+
+<div class="task-count-label"
+id="visibleCount">
+
+0 tasks
+
+</div>
+
+</div>
+
+<!-- FILTERS -->
+
+<div class="toolbar">
+
+<div class="filters">
+
+<button class="filter-button active"
+data-filter="all"
+data-i18n="all">
+
+All tasks
+
+</button>
+
+<button class="filter-button"
+data-filter="today"
+data-i18n="today">
+
+Today
+
+</button>
+
+<button class="filter-button"
+data-filter="upcoming"
+data-i18n="upcoming">
+
+Upcoming
+
+</button>
+
+<button class="filter-button"
+data-filter="completed"
+data-i18n="completed">
+
+Completed
+
+</button>
+
+</div>
+
+<div class="toolbar-right">
+
+<div class="search-box">
+
+<span class="search-icon">⌕</span>
+
+<input
+type="search"
+id="searchInput"
+data-placeholder="search"
+placeholder="Search your tasks...">
+
+</div>
+
+<select class="sort-select"
+id="sortSelect">
+
+<option value="newest"
+data-i18n="newest">
+
+Newest first
+
+</option>
+
+<option value="priority"
+data-i18n="sortPriority">
+
+Sort by priority
+
+</option>
+
+<option value="date"
+data-i18n="sortDate">
+
+Sort by date
+
+</option>
+
+</select>
+
+</div>
+
+</div>
+
+<!-- TASK LIST -->
+
+<div class="task-list" id="taskList">
+
+<!-- Tasks generated by JavaScript -->
+
+</div>
+
+<!-- EMPTY STATE -->
+
+<div class="empty-state" id="emptyState">
+
+<div class="empty-icon">✧</div>
+
+<h3 class="empty-title"
+data-i18n="emptyTitle">
+
+A fresh little beginning.
+
+</h3>
+
+<p class="empty-description"
+data-i18n="emptyDescription">
+
+No tasks here yet. Start with one small step.
+
+</p>
+
+</div>
+
+</section>
+
+<!-- =================================
+     PROGRESS AND MOTIVATION
+================================== -->
+
+<section class="progress-panel">
+
+<article class="progress-card">
+
+<h2 data-i18n="yourProgress">
+
+Your progress
+
+</h2>
+
+<p data-i18n="progressDescription">
+
+Small efforts become something beautiful.
+
+</p>
+
+<div class="progress-top">
+
+<span data-i18n="completionRate">
+
+Completion rate
+
+</span>
+
+<strong id="progressPercent">0%</strong>
+
+</div>
+
+<div class="progress-track">
+
+<div class="progress-fill"
+id="progressFill">
+
+</div>
+
+</div>
+
+</article>
+
+<article class="progress-card motivation-card">
+
+<div class="motivation-tag"
+data-i18n="gentleReminder">
+
+A GENTLE REMINDER
+
+</div>
+
+<h2 data-i18n="motivationTitle">
+
+Small steps are still steps.
+
+</h2>
+
+<p data-i18n="motivationText">
+
+You don't have to finish everything today.
+
+Just keep moving in the direction of your dreams.
+
+</p>
+
+</article>
+
+</section>
+
+<footer class="footer">
+
+<span>
+
+LUMEN © <span id="currentYear"></span>
+
+</span>
+
+<span>
+
+<span data-i18n="designedBy">
+
+Designed by
+
+</span>
+
+<strong>Haniyeh Sarkoob</strong>
+
+</span>
+
+</footer>
+
+</div>
+
+</main>
+
+</div>
+
+<!-- =================================
+     ADD AND EDIT TASK MODAL
+================================== -->
+
+<div class="modal-overlay" id="taskModal">
+
+<div class="modal">
+
+<div class="modal-top">
+
+<h2 id="modalTitle">
+
+Add a little step.
+
+</h2>
+
+<button class="close-modal"
+id="closeModal"
+aria-label="Close">
+
+×
+
+</button>
+
+</div>
+
+<p class="modal-description"
+data-i18n="modalDescription">
+
+Every big dream begins with something small.
+
+</p>
+
+<form id="taskForm">
+
+<!-- TASK NAME -->
+
+<div class="form-group">
+
+<label class="form-label"
+for="taskName"
+data-i18n="taskName">
+
+Task name
+
+</label>
+
+<input
+class="form-input"
+id="taskName"
+type="text"
+maxlength="120"
+data-placeholder="taskPlaceholder"
+placeholder="What would you like to do?"
+required>
+
+</div>
+
+<!-- CATEGORY -->
+
+<div class="form-group">
+
+<label class="form-label"
+for="taskCategory"
+data-i18n="category">
+
+Category
+
+</label>
+
+<input
+class="form-input"
+id="taskCategory"
+type="text"
+maxlength="50"
+data-placeholder="categoryPlaceholder"
+placeholder="Study, Korean, Personal...">
+
+</div>
+
+<!-- DATE AND PRIORITY -->
+
+<div class="form-grid">
+
+<div class="form-group">
+
+<label class="form-label"
+for="taskDate"
+data-i18n="dueDate">
+
+Due date
+
+</label>
+
+<input
+class="form-input"
+id="taskDate"
+type="date">
+
+</div>
+
+<div class="form-group">
+
+<label class="form-label"
+for="taskPriority"
+data-i18n="priority">
+
+Priority
+
+</label>
+
+<select
+class="form-input"
+id="taskPriority">
+
+<option value="low"
+data-i18n="low">
+
+Low priority
+
+</option>
+
+<option value="medium"
+data-i18n="medium">
+
+Medium priority
+
+</option>
+
+<option value="high"
+data-i18n="high">
+
+High priority
+
+</option>
+
+</select>
+
+</div>
+
+</div>
+
+<!-- DESCRIPTION -->
+
+<div class="form-group">
+
+<label class="form-label"
+for="taskDescription"
+data-i18n="description">
+
+Description
+
+</label>
+
+<textarea
+class="form-input"
+id="taskDescription"
+maxlength="500"
+data-placeholder="descriptionPlaceholder"
+placeholder="Write a little more about this task...">
+
+</textarea>
+
+</div>
+
+<button
+type="submit"
+class="submit-button"
+id="submitTask">
+
+Save my little step ↗
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+<div class="toast"
+id="toast"
+role="status">
+
+</div>
+
+<script>
+
+/* ===================================
+   01. TRANSLATIONS
+=================================== */
+
+const keys=[
+
+"workspace",
+"overview",
+"tasks",
+"planner",
+"focus",
+"goals",
+"insights",
+"journal",
+"settings",
+"creator",
+"topCaption",
+"eyebrow",
+"pageTitle",
+"pageDescription",
+"newTask",
+"allTasks",
+"allSteps",
+"completed",
+"completedNote",
+"inProgress",
+"pendingNote",
+"highPriority",
+"priorityNote",
+"littleSteps",
+"littleStepsNote",
+"all",
+"today",
+"upcoming",
+"search",
+"newest",
+"sortPriority",
+"sortDate",
+"emptyTitle",
+"emptyDescription",
+"yourProgress",
+"progressDescription",
+"completionRate",
+"gentleReminder",
+"motivationTitle",
+"motivationText",
+"designedBy",
+"addTask",
+"editTask",
+"modalDescription",
+"taskName",
+"taskPlaceholder",
+"category",
+"categoryPlaceholder",
+"dueDate",
+"priority",
+"low",
+"medium",
+"high",
+"description",
+"descriptionPlaceholder",
+"saveTask",
+"updateTask",
+"taskAdded",
+"taskUpdated",
+"taskDeleted",
+"taskCompleted",
+"taskPending",
+"light",
+"dark",
+"taskCount",
+"edit",
+"delete"
+
+];
+
+const languageData={
+
+en:[
+
+"Workspace",
+"Overview",
+"My tasks",
+"Planner",
+"Focus room",
+"Goals",
+"Insights",
+"Journal",
+"Settings",
+"LUMEN creator",
+"Small steps. Big changes.",
+"Organize your little universe",
+"My tasks",
+"One thing at a time is enough.",
+"Add new task",
+"All tasks",
+"All your little steps",
+"Completed",
+"Look how far you've come",
+"In progress",
+"Still growing",
+"High priority",
+"What needs attention",
+"Your little steps",
+"Progress, not perfection.",
+"All tasks",
+"Today",
+"Upcoming",
+"Search your tasks...",
+"Newest first",
+"Sort by priority",
+"Sort by date",
+"A fresh little beginning.",
+"No tasks here yet. Start with one small step.",
+"Your progress",
+"Small efforts become something beautiful.",
+"Completion rate",
+"A gentle reminder",
+"Small steps are still steps.",
+"You don't have to finish everything today. Just keep moving in the direction of your dreams.",
+"Designed by",
+"Add a little step.",
+"Edit your little step.",
+"Every big dream begins with something small.",
+"Task name",
+"What would you like to do?",
+"Category",
+"Study, Korean, Personal...",
+"Due date",
+"Priority",
+"Low priority",
+"Medium priority",
+"High priority",
+"Description",
+"Write a little more about this task...",
+"Save my little step ↗",
+"Update my little step ↗",
+"Your task has been added.",
+"Your task has been updated.",
+"Task deleted.",
+"One step closer to your goal.",
+"Task marked as incomplete.",
+"Light",
+"Dark",
+"tasks",
+"Edit",
+"Delete"
+
+],
+
+fa:[
+
+"فضای کاری",
+"نمای کلی",
+"کارهای من",
+"برنامه‌ریزی",
+"اتاق تمرکز",
+"هدف‌ها",
+"آمار و پیشرفت",
+"دفتر شخصی",
+"تنظیمات",
+"طراح LUMEN",
+"قدم‌های کوچک، تغییرات بزرگ.",
+"دنیای کوچک خودت رو مرتب کن",
+"کارهای من",
+"هر بار انجام یک کار کافیه.",
+"اضافه کردن کار جدید",
+"همه کارها",
+"تمام قدم‌های کوچکت",
+"تکمیل‌شده",
+"ببین چقدر پیش اومدی",
+"در حال انجام",
+"هنوز در مسیر رشد",
+"اولویت بالا",
+"چیزهایی که به توجه نیاز دارن",
+"قدم‌های کوچک تو",
+"پیشرفت، نه بی‌نقص بودن.",
+"همه کارها",
+"امروز",
+"آینده",
+"جست‌وجوی کارها...",
+"جدیدترین",
+"مرتب‌سازی بر اساس اولویت",
+"مرتب‌سازی بر اساس تاریخ",
+"یک شروع کوچک و تازه.",
+"هنوز کاری اینجا نیست. با یک قدم کوچک شروع کن.",
+"پیشرفت تو",
+"تلاش‌های کوچک چیزهای زیبایی می‌سازن.",
+"درصد تکمیل",
+"یک یادآوری آرام",
+"قدم‌های کوچک هم قدم محسوب می‌شن.",
+"لازم نیست امروز همه چیز رو تموم کنی. فقط در مسیر رویا‌هات به حرکت ادامه بده.",
+"طراحی‌شده توسط",
+"یک قدم کوچک اضافه کن.",
+"قدم کوچکت رو ویرایش کن.",
+"هر رویای بزرگی با یک چیز کوچک شروع می‌شه.",
+"نام کار",
+"دوست داری چه کاری انجام بدی؟",
+"دسته‌بندی",
+"مطالعه، کره‌ای، شخصی...",
+"تاریخ انجام",
+"اولویت",
+"اولویت کم",
+"اولویت متوسط",
+"اولویت زیاد",
+"توضیحات",
+"کمی بیشتر درباره این کار بنویس...",
+"ذخیره قدم کوچک من ↗",
+"به‌روزرسانی کار ↗",
+"کار جدیدت اضافه شد.",
+"کار به‌روزرسانی شد.",
+"کار حذف شد.",
+"یک قدم به هدفت نزدیک‌تر شدی.",
+"کار دوباره در حال انجام قرار گرفت.",
+"روشن",
+"تاریک",
+"کار",
+"ویرایش",
+"حذف"
+
+],
+
+ko:[
+
+"작업 공간",
+"대시보드",
+"나의 할 일",
+"플래너",
+"집중 공간",
+"목표",
+"성장 기록",
+"다이어리",
+"설정",
+"LUMEN 제작자",
+"작은 발걸음, 큰 변화.",
+"나만의 작은 세상을 정리해요",
+"나의 할 일",
+"한 번에 한 가지면 충분해요.",
+"새 작업 추가하기",
+"모든 작업",
+"나의 작은 발걸음",
+"완료",
+"얼마나 성장했는지 확인해요",
+"진행 중",
+"계속 성장하는 중",
+"높은 우선순위",
+"먼저 집중해야 할 일",
+"나의 작은 발걸음",
+"완벽함보다 꾸준한 성장.",
+"전체",
+"오늘",
+"예정",
+"작업 검색...",
+"최신순",
+"우선순위순",
+"날짜순",
+"새로운 작은 시작.",
+"아직 작업이 없어요. 작은 발걸음부터 시작해 보세요.",
+"나의 진행 상황",
+"작은 노력이 모여 아름다운 변화를 만들어요.",
+"완료율",
+"따뜻한 한마디",
+"작은 발걸음도 소중한 발걸음이에요.",
+"오늘 모든 것을 끝내지 않아도 괜찮아요. 꿈을 향해 계속 나아가세요.",
+"디자인 및 개발",
+"작은 발걸음 추가하기.",
+"작은 발걸음 수정하기.",
+"큰 꿈은 작은 것에서 시작돼요.",
+"작업 이름",
+"어떤 일을 하고 싶나요?",
+"카테고리",
+"공부, 한국어, 개인...",
+"마감일",
+"우선순위",
+"낮은 우선순위",
+"보통 우선순위",
+"높은 우선순위",
+"설명",
+"이 작업에 대해 조금 더 적어 보세요...",
+"작은 발걸음 저장하기 ↗",
+"작업 수정하기 ↗",
+"새 작업이 추가되었어요.",
+"작업이 수정되었어요.",
+"작업이 삭제되었어요.",
+"목표에 한 걸음 더 가까워졌어요.",
+"작업이 미완료로 변경되었어요.",
+"라이트",
+"다크",
+"개",
+"수정",
+"삭제"
+
+]
+
+};
+
+const translations={};
+
+Object.keys(languageData).forEach(lang=>{
+
+ translations[lang]=Object.fromEntries(
+
+  keys.map((key,index)=>[
+
+   key,
+   languageData[lang][index] || languageData.en[index]
+
+  ])
+
+ );
+
+});
+
+/* ===================================
+   02. STORAGE
+=================================== */
+
+const Storage={
+
+ get(key,fallback){
+
+  try{
+
+   const value=localStorage.getItem(key);
+
+   return value===null
+    ?fallback
+    :JSON.parse(value);
+
+  }catch(error){
+
+   return fallback;
+
+  }
+
+ },
+
+ set(key,value){
+
+  try{
+
+   localStorage.setItem(
+    key,
+    JSON.stringify(value)
+   );
+
+   return true;
+
+  }catch(error){
+
+   return false;
+
+  }
+
+ }
+
+};
+
+/* ===================================
+   03. STATE
+=================================== */
+
+const root=document.documentElement;
+
+let language=Storage.get(
+ "lumen_language",
+ "en"
+);
+
+let theme=Storage.get(
+ "lumen_theme",
+ "light"
+);
+
+let tasks=Storage.get(
+ "lumen_tasks",
+ []
+);
+
+let activeFilter="all";
+
+let editingId=null;
+
+let toastTimer;
+
+if(!translations[language]){
+
+ language="en";
+
+}
+
+if(!["light","dark"].includes(theme)){
+
+ theme="light";
+
+}
+
+if(!Array.isArray(tasks)){
+
+ tasks=[];
+
+}
+
+function t(key){
+
+ return translations[language][key] || key;
+
+}
+
+function localDate(date=new Date()){
+
+ const year=date.getFullYear();
+
+ const month=String(
+  date.getMonth()+1
+ ).padStart(2,"0");
+
+ const day=String(
+  date.getDate()
+ ).padStart(2,"0");
+
+ return `${year}-${month}-${day}`;
+
+}
+
+function formatNumber(number){
+
+ const locale={
+
+  en:"en-US",
+  fa:"fa-IR",
+  ko:"ko-KR"
+
+ };
+
+ return new Intl.NumberFormat(
+
+  locale[language]
+
+ ).format(number);
+
+}
+
+function saveTasks(){
+
+ Storage.set("lumen_tasks",tasks);
+
+}
+
+function makeId(){
+
+ if(window.crypto &&
+    window.crypto.randomUUID){
+
+  return window.crypto.randomUUID();
+
+ }
+
+ return Date.now()+"-"+Math.random();
+
+}
+
+/* ===================================
+   04. LANGUAGE SYSTEM
+=================================== */
+
+function setLanguage(lang){
+
+ if(!translations[lang]) return;
+
+ language=lang;
+
+ root.lang=lang;
+
+ root.dir=lang==="fa"
+  ?"rtl"
+  :"ltr";
+
+ Storage.set(
+  "lumen_language",
+  lang
+ );
+
+ document.querySelectorAll(
+  "[data-i18n]"
+ ).forEach(element=>{
+
+  element.textContent=t(
+
+   element.dataset.i18n
+
+  );
+
+ });
+
+ document.querySelectorAll(
+  "[data-placeholder]"
+ ).forEach(element=>{
+
+  element.placeholder=t(
+
+   element.dataset.placeholder
+
+  );
+
+ });
+
+ document.querySelectorAll(
+  "[data-lang]"
+ ).forEach(button=>{
+
+  button.classList.toggle(
+
+   "active",
+
+   button.dataset.lang===lang
+
+  );
+
+ });
+
+ updateThemeLabel();
+
+ updateDate();
+
+ updateModalLanguage();
+
+ renderTasks();
+
+ updateStats();
+
+}
+
+document.querySelectorAll(
+ "[data-lang]"
+).forEach(button=>{
+
+ button.addEventListener(
+
+  "click",
+
+  ()=>setLanguage(
+
+   button.dataset.lang
+
+  )
+
+ );
+
+});
+
+/* ===================================
+   05. THEME
+=================================== */
+
+function updateThemeLabel(){
+
+ document.getElementById(
+
+  "themeLabel"
+
+ ).textContent=t(theme);
+
+ document.getElementById(
+
+  "themeIcon"
+
+ ).textContent=
+
+ theme==="light"
+
+ ?"☼"
+
+ :"☾";
+
+}
+
+function applyTheme(){
+
+ root.dataset.theme=theme;
+
+ Storage.set(
+
+  "lumen_theme",
+
+  theme
+
+ );
+
+ updateThemeLabel();
+
+}
+
+document.getElementById(
+
+ "themeToggle"
+
+).addEventListener(
+
+ "click",
+
+ ()=>{
+
+  theme=theme==="light"
+
+   ?"dark"
+
+   :"light";
+
+  applyTheme();
+
+ }
+
+);
+
+/* ===================================
+   06. DATE
+=================================== */
+
+function updateDate(){
+
+ const locale={
+
+  en:"en-US",
+  fa:"fa-IR",
+  ko:"ko-KR"
+
+ };
+
+ document.getElementById(
+
+  "todayDate"
+
+ ).textContent=
+
+ new Intl.DateTimeFormat(
+
+  locale[language],
+
+  {
+
+   weekday:"long",
+
+   year:"numeric",
+
+   month:"long",
+
+   day:"numeric"
+
+  }
+
+ ).format(new Date());
+
+}
+
+/* ===================================
+   07. FILTER AND SEARCH
+=================================== */
+
+const taskList=
+
+ document.getElementById("taskList");
+
+const emptyState=
+
+ document.getElementById("emptyState");
+
+const searchInput=
+
+ document.getElementById("searchInput");
+
+const sortSelect=
+
+ document.getElementById("sortSelect");
+
+const priorityRank={
+
+ high:3,
+
+ medium:2,
+
+ low:1
+
+};
+
+function getFilteredTasks(){
+
+ const today=localDate();
+
+ const search=searchInput.value
+
+  .trim()
+
+  .toLocaleLowerCase();
+
+ let result=tasks.filter(task=>{
+
+  if(activeFilter==="today"){
+
+   return task.date===today;
+
+  }
+
+  if(activeFilter==="upcoming"){
+
+   return task.date &&
+          task.date>today &&
+          !task.completed;
+
+  }
+
+  if(activeFilter==="completed"){
+
+   return task.completed;
+
+  }
+
+  return true;
+
+ });
+
+ if(search){
+
+  result=result.filter(task=>{
+
+   const content=[
+
+    task.title,
+
+    task.category,
+
+    task.description
+
+   ]
+
+   .filter(Boolean)
+
+   .join(" ")
+
+   .toLocaleLowerCase();
+
+   return content.includes(search);
+
+  });
+
+ }
+
+ if(sortSelect.value==="priority"){
+
+  result.sort((a,b)=>
+
+   (priorityRank[b.priority] || 1)
+
+   -
+
+   (priorityRank[a.priority] || 1)
+
+  );
+
+ }else if(sortSelect.value==="date"){
+
+  result.sort((a,b)=>
+
+   (a.date || "9999-12-31")
+
+   .localeCompare(
+
+    b.date || "9999-12-31"
+
+   )
+
+  );
+
+ }else{
+
+  result.reverse();
+
+ }
+
+ return result;
+
+}
+
+document.querySelectorAll(
+
+ "[data-filter]"
+
+).forEach(button=>{
+
+ button.addEventListener(
+
+  "click",
+
+  ()=>{
+
+   activeFilter=button.dataset.filter;
+
+   document.querySelectorAll(
+
+    "[data-filter]"
+
+   ).forEach(item=>{
+
+    item.classList.toggle(
+
+     "active",
+
+     item===button
+
+    );
+
+   });
+
+   renderTasks();
+
+  }
+
+ );
+
+});
+
+searchInput.addEventListener(
+
+ "input",
+
+ renderTasks
+
+);
+
+sortSelect.addEventListener(
+
+ "change",
+
+ renderTasks
+
+);
+
+/* ===================================
+   08. CREATE TASK ELEMENT
+=================================== */
+
+function createTaskElement(task){
+
+ const row=document.createElement("article");
+
+ row.className=
+
+  "task-row"+
+
+  (task.completed?" done":"");
+
+ const checkbox=document.createElement("input");
+
+ checkbox.type="checkbox";
+
+ checkbox.className="task-check";
+
+ checkbox.checked=Boolean(task.completed);
+
+ checkbox.setAttribute(
+
+  "aria-label",
+
+  task.title
+
+ );
+
+ const content=document.createElement("div");
+
+ content.className="task-content";
+
+ const title=document.createElement("div");
+
+ title.className="task-title";
+
+ title.textContent=task.title;
+
+ content.appendChild(title);
+
+ if(task.description){
+
+  const description=
+
+   document.createElement("div");
+
+  description.className="task-description";
+
+  description.textContent=task.description;
+
+  content.appendChild(description);
+
+ }
+
+ const meta=document.createElement("div");
+
+ meta.className="task-meta";
+
+ if(task.category){
+
+  const category=
+
+   document.createElement("span");
+
+  category.className="meta-tag";
+
+  category.textContent=task.category;
+
+  meta.appendChild(category);
+
+ }
+
+ if(task.date){
+
+  const date=document.createElement("span");
+
+  date.className="meta-tag";
+
+  date.textContent="◷ "+task.date;
+
+  meta.appendChild(date);
+
+ }
+
+ content.appendChild(meta);
+
+ const priority=document.createElement("span");
+
+ priority.className=
+
+  "task-priority priority-"+
+
+  (task.priority || "low");
+
+ priority.textContent=t(
+
+  task.priority || "low"
+
+ );
+
+ const actions=document.createElement("div");
+
+ actions.className="task-actions";
+
+ const edit=document.createElement("button");
+
+ edit.type="button";
+
+ edit.className="icon-button";
+
+ edit.textContent="✎";
+
+ edit.title=t("edit");
+
+ edit.setAttribute(
+
+  "aria-label",
+
+  t("edit")
+
+ );
+
+ const remove=document.createElement("button");
+
+ remove.type="button";
+
+ remove.className=
+
+  "icon-button delete-button";
+
+ remove.textContent="×";
+
+ remove.title=t("delete");
+
+ remove.setAttribute(
+
+  "aria-label",
+
+  t("delete")
+
+ );
+
+ checkbox.addEventListener(
+
+  "change",
+
+  ()=>{
+
+   task.completed=checkbox.checked;
+
+   saveTasks();
+
+   renderTasks();
+
+   updateStats();
+
+   showToast(
+
+    task.completed
+
+    ?t("taskCompleted")
+
+    :t("taskPending")
+
+   );
+
+  }
+
+ );
+
+ edit.addEventListener(
+
+  "click",
+
+  ()=>openTaskModal(task)
+
+ );
+
+ remove.addEventListener(
+
+  "click",
+
+  ()=>{
+
+   tasks=tasks.filter(item=>
+
+    item.id!==task.id
+
+   );
+
+   saveTasks();
+
+   renderTasks();
+
+   updateStats();
+
+   showToast(t("taskDeleted"));
+
+  }
+
+ );
+
+ actions.append(edit,remove);
+
+ row.append(
+
+  checkbox,
+
+  content,
+
+  priority,
+
+  actions
+
+ );
+
+ return row;
+
+}
+
+/* ===================================
+   09. RENDER TASKS
+=================================== */
+
+function renderTasks(){
+
+ taskList.innerHTML="";
+
+ const filtered=getFilteredTasks();
+
+ filtered.forEach(task=>{
+
+  taskList.appendChild(
+
+   createTaskElement(task)
+
+  );
+
+ });
+
+ emptyState.hidden=filtered.length!==0;
+
+ emptyState.style.display=
+
+  filtered.length===0
+
+  ?"block"
+
+  :"none";
+
+ document.getElementById(
+
+  "visibleCount"
+
+ ).textContent=
+
+ formatNumber(filtered.length)
+
+ +" "
+
+ +t("taskCount");
+
+}
+
+/* ===================================
+   10. STATISTICS
+=================================== */
+
+function animateNumber(element,target){
+
+ const start=performance.now();
+
+ const duration=600;
+
+ const previous=Number(
+
+  element.dataset.value || 0
+
+ );
+
+ element.dataset.value=target;
+
+ function frame(now){
+
+  const progress=Math.min(
+
+   (now-start)/duration,
+
+   1
+
+  );
+
+  const easing=1-Math.pow(
+
+   1-progress,
+
+   3
+
+  );
+
+  const value=Math.round(
+
+   previous+
+
+   (target-previous)*easing
+
+  );
+
+  element.textContent=
+
+   formatNumber(value);
+
+  if(progress<1 &&
+
+     Number(element.dataset.value)===target){
+
+   requestAnimationFrame(frame);
+
+  }
+
+ }
+
+ requestAnimationFrame(frame);
+
+}
+
+function updateStats(){
+
+ const total=tasks.length;
+
+ const completed=tasks.filter(
+
+  task=>task.completed
+
+ ).length;
+
+ const pending=total-completed;
+
+ const highPriority=tasks.filter(
+
+  task=>task.priority==="high" &&
+
+  !task.completed
+
+ ).length;
+
+ const percentage=total===0
+
+  ?0
+
+  :Math.round(completed/total*100);
+
+ animateNumber(
+
+  document.getElementById("totalTasks"),
+
+  total
+
+ );
+
+ animateNumber(
+
+  document.getElementById("completedTasks"),
+
+  completed
+
+ );
+
+ animateNumber(
+
+  document.getElementById("pendingTasks"),
+
+  pending
+
+ );
+
+ animateNumber(
+
+  document.getElementById("priorityTasks"),
+
+  highPriority
+
+ );
+
+ document.getElementById(
+
+  "progressPercent"
+
+ ).textContent=
+
+ formatNumber(percentage)+"%";
+
+ document.getElementById(
+
+  "progressFill"
+
+ ).style.width=
+
+ percentage+"%";
+
+}
+
+/* ===================================
+   11. MODAL SYSTEM
+=================================== */
+
+const modal=
+
+ document.getElementById("taskModal");
+
+const taskForm=
+
+ document.getElementById("taskForm");
+
+const taskName=
+
+ document.getElementById("taskName");
+
+const taskCategory=
+
+ document.getElementById("taskCategory");
+
+const taskDate=
+
+ document.getElementById("taskDate");
+
+const taskPriority=
+
+ document.getElementById("taskPriority");
+
+const taskDescription=
+
+ document.getElementById("taskDescription");
+
+function updateModalLanguage(){
+
+ document.getElementById(
+
+  "modalTitle"
+
+ ).textContent=
+
+ editingId===null
+
+ ?t("addTask")
+
+ :t("editTask");
+
+ document.getElementById(
+
+  "submitTask"
+
+ ).textContent=
+
+ editingId===null
+
+ ?t("saveTask")
+
+ :t("updateTask");
+
+}
+
+function openTaskModal(task=null){
+
+ taskForm.reset();
+
+ editingId=task?task.id:null;
+
+ if(task){
+
+  taskName.value=task.title || "";
+
+  taskCategory.value=task.category || "";
+
+  taskDate.value=task.date || "";
+
+  taskPriority.value=task.priority || "low";
+
+  taskDescription.value=
+
+   task.description || "";
+
+ }else{
+
+  taskDate.value=localDate();
+
+  taskPriority.value="medium";
+
+ }
+
+ updateModalLanguage();
+
+ modal.classList.add("open");
+
+ document.body.style.overflow="hidden";
+
+ setTimeout(
+
+  ()=>taskName.focus(),
+
+  200
+
+ );
+
+}
+
+function closeTaskModal(){
+
+ modal.classList.remove("open");
+
+ document.body.style.overflow="";
+
+ editingId=null;
+
+}
+
+document.getElementById(
+
+ "addTaskButton"
+
+).addEventListener(
+
+ "click",
+
+ ()=>openTaskModal()
+
+);
+
+document.getElementById(
+
+ "closeModal"
+
+).addEventListener(
+
+ "click",
+
+ closeTaskModal
+
+);
+
+modal.addEventListener(
+
+ "click",
+
+ event=>{
+
+  if(event.target===modal){
+
+   closeTaskModal();
+
+  }
+
+ }
+
+);
+
+document.addEventListener(
+
+ "keydown",
+
+ event=>{
+
+  if(event.key==="Escape"){
+
+   closeTaskModal();
+
+  }
+
+ }
+
+);
+
+/* ===================================
+   12. ADD AND UPDATE TASKS
+=================================== */
+
+taskForm.addEventListener(
+
+ "submit",
+
+ event=>{
+
+  event.preventDefault();
+
+  const title=taskName.value.trim();
+
+  if(!title) return;
+
+  const values={
+
+   title:title,
+
+   category:taskCategory.value.trim(),
+
+   date:taskDate.value,
+
+   priority:taskPriority.value,
+
+   description:taskDescription.value.trim()
+
+  };
+
+  const isEditing=editingId!==null;
+
+  if(isEditing){
+
+   const task=tasks.find(
+
+    item=>item.id===editingId
+
+   );
+
+   if(task){
+
+    Object.assign(task,values);
+
+   }
+
+  }else{
+
+   tasks.push({
+
+    id:makeId(),
+
+    ...values,
+
+    completed:false
+
+   });
+
+  }
+
+  saveTasks();
+
+  renderTasks();
+
+  updateStats();
+
+  closeTaskModal();
+
+  showToast(
+
+   isEditing
+
+   ?t("taskUpdated")
+
+   :t("taskAdded")
+
+  );
+
+ }
+
+);
+
+/* ===================================
+   13. MOBILE MENU
+=================================== */
+
+const sidebar=
+
+ document.getElementById("sidebar");
+
+const menuToggle=
+
+ document.getElementById("menuToggle");
+
+menuToggle.addEventListener(
+
+ "click",
+
+ ()=>{
+
+  sidebar.classList.toggle("open");
+
+ }
+
+);
+
+document.addEventListener(
+
+ "click",
+
+ event=>{
+
+  if(
+
+   window.innerWidth<=720 &&
+
+   !sidebar.contains(event.target) &&
+
+   !menuToggle.contains(event.target)
+
+  ){
+
+   sidebar.classList.remove("open");
+
+  }
+
+ }
+
+);
+
+/* ===================================
+   14. NOTIFICATIONS
+=================================== */
+
+function showToast(message){
+
+ const toast=document.getElementById("toast");
+
+ toast.textContent=message;
+
+ toast.classList.add("show");
+
+ clearTimeout(toastTimer);
+
+ toastTimer=setTimeout(
+
+  ()=>{
+
+   toast.classList.remove("show");
+
+  },
+
+  2800
+
+ );
+
+}
+
+/* ===================================
+   15. INITIALIZE
+=================================== */
+
+document.getElementById(
+
+ "currentYear"
+
+).textContent=
+
+ new Date().getFullYear();
+
+applyTheme();
+
+setLanguage(language);
+
+window.addEventListener(
+
+ "storage",
+
+ ()=>{
+
+  const updated=Storage.get(
+
+   "lumen_tasks",
+
+   []
+
+  );
+
+  tasks=Array.isArray(updated)
+
+   ?updated
+
+   :[];
+
+  renderTasks();
+
+  updateStats();
+
+ }
+
+);
+
+</script>
+
+</body>
+</html>
